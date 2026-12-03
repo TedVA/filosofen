@@ -1,0 +1,51 @@
+name: Bouw en publiceer
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Alle gegevens opnieuw ophalen bij Wikidata"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 5 1 * *"   # elke 1e van de maand: gegevens vernieuwen
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Pagina bouwen
+        env:
+          WIKIDATA_USER_AGENT: "filosofen-visualisatie/1.0 (https://github.com/${{ github.repository }})"
+        run: python build.py ${{ (github.event_name == 'schedule' || inputs.refresh) && '--refresh' || '' }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
