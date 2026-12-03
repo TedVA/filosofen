@@ -36,7 +36,7 @@ API_URL = "https://www.wikidata.org/w/api.php"
 # Wikimedia vraagt om een herkenbare User-Agent met contactgegevens.
 USER_AGENT = os.environ.get(
     "WIKIDATA_USER_AGENT",
-    "filosofen-visualisatie/1.0 (https://github.com/JOUW-GEBRUIKERSNAAM/filosofen)")
+    "filosofen-visualisatie/1.0 (https://github.com/tedva/filosofen)")
 
 WD = Namespace("http://www.wikidata.org/entity/")
 WDT = Namespace("http://www.wikidata.org/prop/direct/")
