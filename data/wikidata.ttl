@@ -8,6 +8,15 @@
 @prefix wikibase: <http://wikiba.se/ontology#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+wd:Q123041 rdfs:label "Germaine de Staël"@en,
+        "Madame de Staël"@nl ;
+    p:P569 wds:Q123041-16F9F6DD-2F24-462A-807F-4F6C9FAF1032,
+        wds:q123041-DA4B8DE5-84EA-4513-9CB3-52B48D273A99 ;
+    p:P570 wds:Q123041-F5477189-AD0B-4FF4-9FCA-29B8AC434070,
+        wds:q123041-2F375775-0C39-48E7-A181-A8666A3F5E44 ;
+    wdt:P19 wd:Q90 ;
+    wdt:P20 wd:Q90 .
+
 wd:Q1246390 rdfs:label "John Witherspoon"@en,
         "John Witherspoon"@nl ;
     p:P569 wds:Q1246390-A2210753-3B3D-42B3-B2D5-64BE5C19829B,
@@ -38,6 +47,23 @@ wd:Q1375105 rdfs:label "François Hemsterhuis"@en,
     wdt:P19 wd:Q41974 ;
     wdt:P20 wd:Q36600 .
 
+wd:Q1399 rdfs:label "Niccolò Machiavelli"@en ;
+    p:P569 wds:Q1399-D51EBAC1-6D96-4169-8EB8-2F049E2DBFD0 ;
+    p:P570 wds:Q1399-E426A9CD-4969-4010-A9A3-EA1D0589316E,
+        wds:Q1399-c0305314-8252-4bc7-b47d-5c3695f536b0 ;
+    wdt:P19 wd:Q2044 ;
+    wdt:P20 wd:Q2044,
+        wd:Q2509922 .
+
+wd:Q154959 rdfs:label "Hugo Grotius"@en,
+        "Hugo de Groot"@nl ;
+    p:P569 wds:Q154959-FEA47EEB-D83D-4F5D-902D-FE6DD5432A2F,
+        wds:q154959-6343D0C5-014A-46A2-97DA-43A78BD21116 ;
+    p:P570 wds:Q154959-62ACA51B-CD7F-4A76-861B-A0DEA2E0369D,
+        wds:q154959-F8A8366D-1696-432F-8C7E-2C49E7AE21EE ;
+    wdt:P19 wd:Q690 ;
+    wdt:P20 wd:Q2861 .
+
 wd:Q155547 rdfs:label "Johann Gottfried Herder"@en,
         "Johann Gottfried von Herder"@nl ;
     p:P569 wds:Q155547-210E57A2-4BB5-49CE-9DE5-271B732191C6,
@@ -47,19 +73,27 @@ wd:Q155547 rdfs:label "Johann Gottfried Herder"@en,
     wdt:P19 wd:Q139725 ;
     wdt:P20 wd:Q3955 .
 
-wd:Q158252 rdfs:label "Elizabeth Stuart, Queen of Bohemia"@en,
-        "Elizabeth Stuart"@nl ;
-    p:P569 wds:q158252-D8963650-8980-4F80-9442-23B9C87B365A ;
-    p:P570 wds:q158252-E47B399C-5064-41AC-8ABF-9C79885AB378 ;
-    wdt:P19 wd:Q201149,
-        wd:Q565345 ;
-    wdt:P20 wd:Q84 .
-
 wd:Q15975 rdfs:label "Charles de Montesquieu"@nl ;
     p:P569 wds:q15975-193C5915-CB96-40AE-9DF9-DFB511069064 ;
     p:P570 wds:q15975-0C6F05FA-3F2B-45DA-8579-D2BEFFECD772 ;
     wdt:P19 wd:Q1859459 ;
     wdt:P20 wd:Q90 .
+
+wd:Q181707 rdfs:label "Charles Fourier"@en,
+        "Charles Fourier"@nl ;
+    p:P569 wds:Q181707-89E01862-9C1D-422B-88AD-E890CFA33327,
+        wds:q181707-75AEAC30-7D5E-46AC-A0A2-A5DDE99465CA ;
+    p:P570 wds:Q181707-D0F57D35-95E8-4F36-82EF-563192347C66,
+        wds:q181707-5AA71C5D-DA78-41B7-9BF2-5195C453F4E2 ;
+    wdt:P19 wd:Q37776 ;
+    wdt:P20 wd:Q90 .
+
+wd:Q182128 rdfs:label "Giovanni Pico della Mirandola"@en,
+        "Giovanni Pico della Mirandola"@nl ;
+    p:P569 wds:q182128-00C58C5C-80A6-4A1C-B44F-BBC3FA124B57 ;
+    p:P570 wds:q182128-3D43409D-2484-48FF-BABE-2F03FCFF4A44 ;
+    wdt:P19 wd:Q100065 ;
+    wdt:P20 wd:Q2044 .
 
 wd:Q183074 rdfs:label "Sor Juana Inés"@en,
         "Juana Inés de la Cruz"@nl ;
@@ -79,6 +113,12 @@ wd:Q192315 rdfs:label "Pierre Gassendi"@en,
     wdt:P19 wd:Q865757 ;
     wdt:P20 wd:Q90 .
 
+wd:Q19756233 rdfs:label "Josina Carolina van Lynden"@en,
+        "Josina Carolina van Lynden"@nl ;
+    p:P569 wds:Q19756233-141C8D90-046D-427F-9DE9-39DDD31B91CC ;
+    p:P570 wds:Q19756233-310f517e-485a-1475-ed0a-9becc89e92c9 ;
+    wdt:P20 wd:Q727 .
+
 wd:Q206972 rdfs:label "Olympe de Gouges"@en,
         "Olympe de Gouges"@nl ;
     p:P569 wds:q206972-347433C8-4964-4B99-93A9-DB7D6CB8D31F ;
@@ -94,6 +134,25 @@ wd:Q214816 rdfs:label "Pierre Bayle"@en,
         wds:q214816-B97138FA-F7B7-405D-808C-76644E0EA0FB ;
     wdt:P19 wd:Q475374 ;
     wdt:P20 wd:Q34370 .
+
+wd:Q2196759 rdfs:label "Johannes Kinker"@en,
+        "Johannes Kinker"@nl ;
+    p:P569 wds:Q2196759-7F560900-932C-4C33-BDD2-705F3178EA8A ;
+    p:P570 wds:Q2196759-DEC33465-3ABA-4D1D-9259-9F66A0B0CB09 ;
+    wdt:P19 wd:Q2226170 ;
+    wdt:P20 wd:Q727 .
+
+wd:Q22670 rdfs:label "Friedrich Schiller"@en,
+        "Friedrich Schiller"@nl ;
+    p:P569 wds:q22670-271B02DE-780C-4B5F-9289-3058C6DD2EB0 ;
+    p:P570 wds:q22670-6497D295-9DB8-415D-A489-31D149600BB2 ;
+    wdt:P19 wd:Q61890 ;
+    wdt:P20 wd:Q3955 .
+
+wd:Q2332520 p:P569 wds:Q2332520-EF13AFB3-C02E-436B-981B-8FD0D2A9D15E ;
+    p:P570 wds:Q2332520-06BDE71F-9276-4B43-9778-B2DE0BD129D6 ;
+    wdt:P19 wd:Q350 ;
+    wdt:P20 wd:Q84 .
 
 wd:Q234570 rdfs:label "Harriet Martineau"@en,
         "Harriet Martineau"@nl ;
@@ -116,6 +175,21 @@ wd:Q240782 rdfs:label "Harriet Taylor Mill"@en,
     wdt:P19 wd:Q84 ;
     wdt:P20 wd:Q6397 .
 
+wd:Q242640 rdfs:label "Margaret Cavendish, Duchess of Newcastle-upon-Tyne"@en,
+        "Margaret Cavendish"@nl ;
+    p:P569 wds:Q242640-4128CBD3-88BD-4D5D-AE44-6982C779032A,
+        wds:Q242640-D63EA159-6FE6-4A54-BBE3-9CA1AA56D5F3 ;
+    p:P570 wds:q242640-450C522C-A13B-4866-8F89-2B78D0B9F5CB ;
+    wdt:P19 wd:Q184163 ;
+    wdt:P20 wd:Q179876 .
+
+wd:Q254068 rdfs:label "Flora Tristan"@en,
+        "Flora Tristan"@nl ;
+    p:P569 wds:Q254068-336D1A56-BE54-474D-849F-4FA4520DA5E5 ;
+    p:P570 wds:Q254068-E4ED64D8-8FDA-4EDF-BEA8-D7A482BC31AA ;
+    wdt:P19 wd:Q90 ;
+    wdt:P20 wd:Q1479 .
+
 wd:Q255261 rdfs:label "Anna Maria van Schurman"@en,
         "Anna Maria van Schurman"@nl ;
     p:P569 wds:Q255261-F2FB49FA-186B-4854-BE83-844BD7D45F55 ;
@@ -136,6 +210,13 @@ wd:Q290227 rdfs:label "Étienne de La Boétie"@en,
     p:P570 wds:Q290227-7D5C823B-2596-4BE6-8D63-BD9E86D1E167 ;
     wdt:P19 wd:Q6381 ;
     wdt:P20 wd:Q1004131 .
+
+wd:Q307 rdfs:label "Galileo Galilei"@en,
+        "Galileo Galilei"@nl ;
+    p:P569 wds:Q307-DE30DF75-9641-4286-9F32-4B3F5531A556 ;
+    p:P570 wds:q307-D1A8AF17-F089-435B-AD89-B44CFFF37FE7 ;
+    wdt:P19 wd:Q13375 ;
+    wdt:P20 wd:Q2031761 .
 
 wd:Q3198622 rdfs:label "Kondiaronk"@en,
         "Kondiaronk"@nl ;
@@ -160,12 +241,27 @@ wd:Q378462 rdfs:label "Wang Yangming"@en,
     wdt:P19 wd:Q1011201 ;
     wdt:P20 wd:Q363166 .
 
+wd:Q379912 rdfs:label "Bernard Mandeville"@en,
+        "Bernard Mandeville"@nl ;
+    p:P569 wds:Q379912-396A6ACB-28A7-48F8-9A4F-3C2E99E47E4F ;
+    p:P570 wds:Q379912-D4DEAF91-2B76-4DE8-924E-2B06F8AB6908 ;
+    wdt:P19 wd:Q34370 ;
+    wdt:P20 wd:Q58888182 .
+
 wd:Q38193 rdfs:label "Arthur Schopenhauer"@en,
         "Arthur Schopenhauer"@nl ;
     p:P569 wds:q38193-14DAA7E0-A69D-4F53-9541-44703E0E612C ;
     p:P570 wds:q38193-5C4EE1D4-874B-4F56-A4DA-9BE965A4BCEA ;
     wdt:P19 wd:Q1792 ;
     wdt:P20 wd:Q1794 .
+
+wd:Q41568 rdfs:label "Michel de Montaigne"@en,
+        "Michel de Montaigne"@nl ;
+    p:P569 wds:Q41568-071901b1-463d-bf34-d9f0-0a7ebd716c38 ;
+    p:P570 wds:Q41568-c69aa391-fa06-4b2f-9b46-16dbdec96cbc,
+        wds:q41568-6C64640C-DC31-4D16-9F8A-8924DBB7D5F8 ;
+    wdt:P19 wd:Q1333383 ;
+    wdt:P20 wd:Q1333383 .
 
 wd:Q43499 rdfs:label "Erasmus"@en,
         "Desiderius Erasmus"@nl ;
@@ -184,6 +280,14 @@ wd:Q444628 rdfs:label "Tullia d'Aragona"@en,
     p:P570 wds:Q444628-0DBFE186-9569-4A6E-A40D-57261BB613C9 ;
     wdt:P19 wd:Q220 ;
     wdt:P20 wd:Q220 .
+
+wd:Q465763 rdfs:label "Salomon Maimon"@en,
+        "Salomon Maimon"@nl ;
+    p:P569 wds:Q465763-825E2E28-294A-4DE3-954A-EF23B1972CE3 ;
+    p:P570 wds:Q465763-CA19875D-3271-40A5-93C9-EF0C7CE8F534 ;
+    wdt:P19 wd:Q2250761 ;
+    wdt:P20 wd:Q2603120,
+        wd:Q692363 .
 
 wd:Q47152 rdfs:label "Mary Shelley"@en,
         "Mary Shelley"@nl ;
@@ -208,6 +312,28 @@ wd:Q50020 rdfs:label "John Stuart Mill"@en,
     wdt:P19 wd:Q124237 ;
     wdt:P20 wd:Q6397 .
 
+wd:Q518623 rdfs:label "Jacob Moleschott"@en,
+        "Jacob Moleschott"@nl ;
+    p:P569 wds:Q518623-23688C75-263D-4F66-9012-2ABCAB361468 ;
+    p:P570 wds:Q518623-E475314E-246D-4879-91A4-0CE308948D59 ;
+    wdt:P19 wd:Q2766547,
+        wd:Q39 ;
+    wdt:P20 wd:Q220 .
+
+wd:Q531606 rdfs:label "Edwin Abbott Abbott"@en,
+        "Edwin Abbott Abbott"@nl ;
+    p:P569 wds:q531606-5ABE888C-8D69-48F6-B3B5-236B20034304 ;
+    p:P570 wds:q531606-EFCD8EE1-554E-432C-93E1-7CCB65FFE19D ;
+    wdt:P19 wd:Q123634 ;
+    wdt:P20 wd:Q25610 .
+
+wd:Q5749 rdfs:label "Pierre-Joseph Proudhon"@en,
+        "Pierre-Joseph Proudhon"@nl ;
+    p:P569 wds:q5749-36AF8627-D5DE-4E5A-830B-DD7A940DCCC5 ;
+    p:P570 wds:q5749-CEED4951-DF9C-44C6-A2E0-2B72E8EC91A7 ;
+    wdt:P19 wd:Q37776 ;
+    wdt:P20 wd:Q1241308 .
+
 wd:Q595486 rdfs:label "Anton Wilhelm Amo"@en,
         "Antonius Guilielmus Amo Afer"@nl ;
     p:P569 wds:Q595486-8BF189D2-A547-467C-B8BA-0384F52FCA40,
@@ -215,6 +341,13 @@ wd:Q595486 rdfs:label "Anton Wilhelm Amo"@en,
     p:P570 wds:Q595486-7FAC66D7-4190-4501-B7C6-67D0C84A8B5F ;
     wdt:P19 wd:Q792509 ;
     wdt:P20 wd:Q23498721 .
+
+wd:Q60070 rdfs:label "Friedrich Wilhelm Joseph Schelling"@en,
+        "Friedrich von Schelling"@nl ;
+    p:P569 wds:q60070-E13211E8-8892-4C8E-BD29-80311A291FAF ;
+    p:P570 wds:q60070-2907FE60-B6D8-4AD6-B69E-2C459B7D25AA ;
+    wdt:P19 wd:Q7010 ;
+    wdt:P20 wd:Q95759 .
 
 wd:Q60887 rdfs:label "Jeremy Bentham"@en,
         "Jeremy Bentham"@nl ;
@@ -226,6 +359,14 @@ wd:Q60887 rdfs:label "Jeremy Bentham"@en,
         wd:Q84 ;
     wdt:P20 wd:Q84 .
 
+wd:Q61389 rdfs:label "Elisabeth of the Palatinate"@en,
+        "Elisabeth van de Palts"@nl ;
+    p:P569 wds:q61389-9331DBD1-F3BC-4920-BCD8-2DBEE8AF00AC ;
+    p:P570 wds:Q61389-7761B50C-3876-43F6-B6E5-B7B9CBB28C57,
+        wds:q61389-84131338-E9C2-4CC4-AF6C-EA29164EBE8D ;
+    wdt:P19 wd:Q2966 ;
+    wdt:P20 wd:Q316174 .
+
 wd:Q62831 rdfs:label "Ludwig Büchner"@en,
         "Ludwig Büchner"@nl ;
     p:P569 wds:Q62831-E66ED008-667C-43D5-9479-A742FA4A9C68,
@@ -234,6 +375,13 @@ wd:Q62831 rdfs:label "Ludwig Büchner"@en,
         wds:q62831-9383E9B0-9785-4638-A586-E4ACA3EF0B53 ;
     wdt:P19 wd:Q2973 ;
     wdt:P20 wd:Q2973 .
+
+wd:Q6512 rdfs:label "Søren Kierkegaard"@en,
+        "Søren Kierkegaard"@nl ;
+    p:P569 wds:q6512-E7B8E904-9DA7-47C9-8612-7B95DC85009B ;
+    p:P570 wds:q6512-285487CC-BCDE-42E0-84E8-FB8E201C3464 ;
+    wdt:P19 wd:Q1748 ;
+    wdt:P20 wd:Q1748 .
 
 wd:Q6527 rdfs:label "Jean-Jacques Rousseau"@en ;
     p:P569 wds:q6527-3BEB59AF-58FC-48FA-AB81-09DF507C242D ;
@@ -248,6 +396,17 @@ wd:Q7068 rdfs:label "Julien Offray de La Mettrie"@en,
     p:P570 wds:q7068-E94DC318-5FAC-478A-98CF-884F446AA6BD ;
     wdt:P19 wd:Q163108 ;
     wdt:P20 wd:Q1711 .
+
+wd:Q7104 rdfs:label "Baron d'Holbach"@en,
+        "Paul Henri Thiry d'Holbach"@nl ;
+    p:P569 wds:Q7104-049EB251-8420-4D61-BDBD-C2975799C537,
+        wds:Q7104-9B4633B1-7820-4B96-B440-C996C5C700AE,
+        wds:q7104-C0551C60-0B49-4F32-A34F-3B0CAF335647 ;
+    p:P570 wds:Q7104-D8E48AF3-C31A-4800-9AD9-4F8909F9473D,
+        wds:Q7104-c5367527-470e-abc3-9084-90db855a5823,
+        wds:q7104-70D7B955-95AF-4A5C-90CC-A0E8673E3DA6 ;
+    wdt:P19 wd:Q23022 ;
+    wdt:P20 wd:Q90 .
 
 wd:Q7186 p:P569 wds:q7186-a5299bea-4071-6b8e-4430-aaf7be169a79 ;
     p:P570 wds:q7186-2b3fd16b-46a9-2069-60d4-ec24bece1264 ;
@@ -279,6 +438,15 @@ wd:Q77017 rdfs:label "Jakob Böhme"@en,
     wdt:P19 wd:Q9344380 ;
     wdt:P20 wd:Q4077 .
 
+wd:Q78484 rdfs:label "Rudolf Steiner"@en,
+        "Rudolf Steiner"@nl ;
+    p:P569 wds:Q78484-E779E78D-D32D-4B64-BE26-DC0BB5E8990F,
+        wds:q78484-26AEFC89-7FBA-4073-9889-E85F901AF53C ;
+    p:P570 wds:q78484-C9FF4C2F-C94D-4729-A1FF-75B787C6F4BC ;
+    wdt:P19 wd:Q109566736,
+        wd:Q746303 ;
+    wdt:P20 wd:Q64694 .
+
 wd:Q9381 rdfs:label "Adam Smith"@en ;
     p:P569 wds:Q9381-5E37AA0B-B63E-485A-8E53-C3BFC0DF279B,
         wds:Q9381-F33533D4-605C-4692-A19B-BE73B3720C8D,
@@ -286,6 +454,11 @@ wd:Q9381 rdfs:label "Adam Smith"@en ;
     p:P570 wds:q9381-FAA1E5A0-AC95-4447-8544-CD1B147186A0 ;
     wdt:P19 wd:Q691685 ;
     wdt:P20 wd:Q23436 .
+
+wd:Q100065 rdfs:label "Mirandola"@en,
+        "Mirandola"@nl ;
+    wdt:P17 wd:Q38 ;
+    wdt:P625 "Point(11.06603 44.88727)"^^geo:wktLiteral .
 
 wd:Q1004131 rdfs:label "Le Taillan-Médoc"@en,
         "Le Taillan-Médoc"@nl ;
@@ -297,6 +470,11 @@ wd:Q1011201 rdfs:label "Yuyao City"@en,
     wdt:P17 wd:Q148 ;
     wdt:P625 "Point(121.15463 30.037195)"^^geo:wktLiteral .
 
+wd:Q109566736 rdfs:label "Kraljevec"@en,
+        "Kraljevec"@nl ;
+    wdt:P17 wd:Q224 ;
+    wdt:P625 "Point(15.9660309 45.8341061)"^^geo:wktLiteral .
+
 wd:Q111362759 rdfs:label "birth house of Blaise Pascal"@en ;
     wdt:P17 wd:Q142 ;
     wdt:P625 "Point(3.08526 45.77841)"^^geo:wktLiteral .
@@ -306,6 +484,16 @@ wd:Q117 rdfs:label "Ghana"@en,
 
 wd:Q1206012 rdfs:label "German Reich"@en,
         "Duitse Rijk"@nl .
+
+wd:Q123634 rdfs:label "Marylebone"@en,
+        "Marylebone"@nl ;
+    wdt:P17 wd:Q145 ;
+    wdt:P625 "Point(-0.147 51.5177)"^^geo:wktLiteral .
+
+wd:Q1241308 rdfs:label "Passy"@en,
+        "Passy"@nl ;
+    wdt:P17 wd:Q142 ;
+    wdt:P625 "Point(2.284136111 48.857111111)"^^geo:wktLiteral .
 
 wd:Q124237 rdfs:label "Pentonville"@en,
         "Pentonville"@nl ;
@@ -325,6 +513,11 @@ wd:Q130191 rdfs:label "Norwich"@en,
     wdt:P17 wd:Q145 ;
     wdt:P625 "Point(1.292777777 52.628611111)"^^geo:wktLiteral .
 
+wd:Q13375 rdfs:label "Pisa"@en,
+        "Pisa"@nl ;
+    wdt:P17 wd:Q38 ;
+    wdt:P625 "Point(10.4 43.716666666)"^^geo:wktLiteral .
+
 wd:Q139725 rdfs:label "Morąg"@en,
         "Morąg"@nl ;
     wdt:P17 wd:Q36 ;
@@ -336,6 +529,11 @@ wd:Q1425428 rdfs:label "Newcastle upon Tyne"@en ;
 
 wd:Q146246 rdfs:label "Francia"@en,
         "Frankische Rijk"@nl .
+
+wd:Q1479 rdfs:label "Bordeaux"@en,
+        "Bordeaux"@nl ;
+    wdt:P17 wd:Q142 ;
+    wdt:P625 "Point(-0.579444444 44.837777777)"^^geo:wktLiteral .
 
 wd:Q1489 rdfs:label "Mexico City"@en,
         "Mexico-Stad"@nl ;
@@ -397,6 +595,18 @@ wd:Q1794 rdfs:label "Frankfurt"@en,
         wd:Q7318 ;
     wdt:P625 "Point(8.682222222 50.110555555)"^^geo:wktLiteral .
 
+wd:Q179876 rdfs:label "Kingdom of England"@en,
+        "Koninkrijk Engeland"@nl ;
+    wdt:P625 "Point(-1.316666666 52.066666666)"^^geo:wktLiteral .
+
+wd:Q184 rdfs:label "Belarus"@en,
+        "Wit-Rusland"@nl .
+
+wd:Q184163 rdfs:label "Colchester"@en,
+        "Colchester"@nl ;
+    wdt:P17 wd:Q145 ;
+    wdt:P625 "Point(0.903611 51.888611)"^^geo:wktLiteral .
+
 wd:Q1859459 rdfs:label "Château de la Brède"@en,
         "Kasteel van La Brède"@nl ;
     wdt:P17 wd:Q142 ;
@@ -406,15 +616,30 @@ wd:Q20011474 rdfs:label "Tusculum"@en ;
     wdt:P17 wd:Q30 ;
     wdt:P625 "Point(-74.6712 40.3657)"^^geo:wktLiteral .
 
-wd:Q201149 rdfs:label "Fife"@en,
-        "Fife"@nl ;
-    wdt:P17 wd:Q145 ;
-    wdt:P625 "Point(-3.2 56.25)"^^geo:wktLiteral .
+wd:Q2031761 rdfs:label "Arcetri"@en,
+        "Arcetri"@nl ;
+    wdt:P17 wd:Q38 ;
+    wdt:P625 "Point(11.2518 43.75485)"^^geo:wktLiteral .
 
 wd:Q208794 rdfs:label "Lunéville"@en,
         "Lunéville"@nl ;
     wdt:P17 wd:Q142 ;
     wdt:P625 "Point(6.501666666 48.589444444)"^^geo:wktLiteral .
+
+wd:Q2226170 rdfs:label "Nieuwer-Amstel"@en,
+        "Nieuwer-Amstel"@nl ;
+    wdt:P17 wd:Q55 ;
+    wdt:P625 "Point(4.906944 52.353333)"^^geo:wktLiteral .
+
+wd:Q2250761 rdfs:label "Žukaŭ Barok"@en,
+        "Žukaŭ Barok"@nl ;
+    wdt:P17 wd:Q184 ;
+    wdt:P625 "Point(26.5807 53.5433)"^^geo:wktLiteral .
+
+wd:Q23022 rdfs:label "Edesheim"@en,
+        "Edesheim"@nl ;
+    wdt:P17 wd:Q183 ;
+    wdt:P625 "Point(8.134444444 49.264166666)"^^geo:wktLiteral .
 
 wd:Q23436 rdfs:label "Edinburgh"@en,
         "Edinburgh"@nl ;
@@ -433,10 +658,25 @@ wd:Q2364887 rdfs:label "Sancellemoz"@en,
 wd:Q2415901 rdfs:label "allied-occupied Germany"@en,
         "geallieerde bezettingszones in Duitsland"@nl .
 
+wd:Q2509922 rdfs:label "Sant'Andrea in Percussina"@en,
+        "Sant'Andrea in Percussina"@nl ;
+    wdt:P17 wd:Q38 ;
+    wdt:P625 "Point(11.19722222 43.68277778)"^^geo:wktLiteral .
+
 wd:Q2526406 rdfs:label "Hardwick Hall"@en,
         "Hardwick Hall"@nl ;
     wdt:P17 wd:Q145 ;
     wdt:P625 "Point(-1.308742 53.168777)"^^geo:wktLiteral .
+
+wd:Q25610 rdfs:label "Hampstead"@en,
+        "Hampstead"@nl ;
+    wdt:P17 wd:Q145 ;
+    wdt:P625 "Point(-0.1744 51.5541)"^^geo:wktLiteral .
+
+wd:Q2603120 rdfs:label "Zebrzydowa"@en,
+        "Zebrzydowa"@nl ;
+    wdt:P17 wd:Q36 ;
+    wdt:P625 "Point(15.3886 51.23022)"^^geo:wktLiteral .
 
 wd:Q2654295 rdfs:label "Wiuwert"@en,
         "Wieuwerd"@nl ;
@@ -451,15 +691,42 @@ wd:Q270 rdfs:label "Warsaw"@en,
 wd:Q27306 rdfs:label "Kingdom of Prussia"@en,
         "Koninkrijk Pruisen"@nl .
 
+wd:Q2766547 rdfs:label "'s-Hertogenbosch"@nl ;
+    wdt:P17 wd:Q55 ;
+    wdt:P625 "Point(5.316666666 51.7)"^^geo:wktLiteral .
+
+wd:Q2861 rdfs:label "Rostock"@en,
+        "Rostock"@nl ;
+    wdt:P17 wd:Q183 ;
+    wdt:P625 "Point(12.133333333 54.083333333)"^^geo:wktLiteral .
+
 wd:Q2962865 rdfs:label "Chester Square"@en,
         "Chester Square"@nl ;
     wdt:P17 wd:Q145 ;
     wdt:P625 "Point(-0.149722222 51.495277777)"^^geo:wktLiteral .
 
+wd:Q2966 rdfs:label "Heidelberg"@en,
+        "Heidelberg"@nl ;
+    wdt:P17 wd:Q183 ;
+    wdt:P625 "Point(8.694724 49.4093582)"^^geo:wktLiteral .
+
+wd:Q316174 rdfs:label "Herford Abbey"@en,
+        "Sticht Herford"@nl ;
+    wdt:P17 wd:Q183 ;
+    wdt:P625 "Point(8.67028 52.1131)"^^geo:wktLiteral .
+
 wd:Q340 rdfs:label "Montreal"@en,
         "Montréal"@nl ;
     wdt:P17 wd:Q16 ;
     wdt:P625 "Point(-73.5868411 45.5033426)"^^geo:wktLiteral .
+
+wd:Q35 rdfs:label "Denmark"@en,
+        "Denemarken"@nl .
+
+wd:Q350 rdfs:label "Cambridge"@en,
+        "Cambridge"@nl ;
+    wdt:P17 wd:Q145 ;
+    wdt:P625 "Point(0.1225 52.208055555)"^^geo:wktLiteral .
 
 wd:Q363166 rdfs:label "Ganzhou"@en,
         "Ganzhou"@nl ;
@@ -476,9 +743,6 @@ wd:Q370648 rdfs:label "Fort Michilimackinac"@en,
     wdt:P17 wd:Q30 ;
     wdt:P625 "Point(-84.735978 45.786667)"^^geo:wktLiteral .
 
-wd:Q38 rdfs:label "Italy"@en,
-        "Italië"@nl .
-
 wd:Q391805 rdfs:label "Ambleside"@en,
         "Ambleside"@nl ;
     wdt:P17 wd:Q145 ;
@@ -493,11 +757,6 @@ wd:Q3947701 rdfs:label "Nepantla de Sor Juana Inés de la Cruz"@en,
         "San Miguel Nepantla"@nl ;
     wdt:P17 wd:Q96 ;
     wdt:P625 "Point(-98.8408 18.9803)"^^geo:wktLiteral .
-
-wd:Q3955 rdfs:label "Weimar"@en,
-        "Weimar"@nl ;
-    wdt:P17 wd:Q183 ;
-    wdt:P625 "Point(11.329444444 50.981111111)"^^geo:wktLiteral .
 
 wd:Q4077 rdfs:label "Görlitz"@en,
         "Görlitz"@nl ;
@@ -527,28 +786,51 @@ wd:Q5559899 rdfs:label "Gifford"@en,
     wdt:P17 wd:Q145 ;
     wdt:P625 "Point(-2.745 55.903)"^^geo:wktLiteral .
 
-wd:Q565345 rdfs:label "Falkland Palace"@en,
-        "Falkland Palace"@nl ;
+wd:Q58888182 rdfs:label "Hackney"@en ;
     wdt:P17 wd:Q145 ;
-    wdt:P625 "Point(-3.20609 56.2548)"^^geo:wktLiteral .
+    wdt:P625 "Point(-0.059486 51.543307)"^^geo:wktLiteral .
 
 wd:Q5913262 rdfs:label "Houndsditch"@en ;
     wdt:P17 wd:Q145 ;
     wdt:P625 "Point(-0.0787 51.5153)"^^geo:wktLiteral .
+
+wd:Q61890 rdfs:label "Marbach am Neckar"@en,
+        "Marbach am Neckar"@nl ;
+    wdt:P17 wd:Q183 ;
+    wdt:P625 "Point(9.2575 48.940555555)"^^geo:wktLiteral .
 
 wd:Q6381 rdfs:label "Sarlat-la-Canéda"@en,
         "Sarlat-la-Canéda"@nl ;
     wdt:P17 wd:Q142 ;
     wdt:P625 "Point(1.216666666 44.89)"^^geo:wktLiteral .
 
+wd:Q64694 rdfs:label "Dornach"@en,
+        "Dornach"@nl ;
+    wdt:P17 wd:Q39 ;
+    wdt:P625 "Point(7.618055555 47.478888888)"^^geo:wktLiteral .
+
+wd:Q690 rdfs:label "Delft"@en,
+        "Delft"@nl ;
+    wdt:P17 wd:Q55 ;
+    wdt:P625 "Point(4.359166666 52.011666666)"^^geo:wktLiteral .
+
 wd:Q691685 rdfs:label "Kirkcaldy"@en,
         "Kirkcaldy"@nl ;
     wdt:P17 wd:Q145 ;
     wdt:P625 "Point(-3.167369444 56.110730555)"^^geo:wktLiteral .
 
+wd:Q692363 rdfs:label "Podbrzezie Dolne"@en ;
+    wdt:P17 wd:Q36 ;
+    wdt:P625 "Point(15.6 51.75)"^^geo:wktLiteral .
+
 wd:Q6948294 rdfs:label "Wheeler-Minot Farmhouse"@en ;
     wdt:P17 wd:Q30 ;
     wdt:P625 "Point(-71.311389 42.469444)"^^geo:wktLiteral .
+
+wd:Q7010 rdfs:label "Leonberg"@en,
+        "Leonberg"@nl ;
+    wdt:P17 wd:Q183 ;
+    wdt:P625 "Point(9.013055555 48.801388888)"^^geo:wktLiteral .
 
 wd:Q704300 rdfs:label "Free City of Frankfurt"@en,
         "Vrije Stad Frankfurt"@nl .
@@ -568,6 +850,11 @@ wd:Q745956 rdfs:label "Westport"@en,
         "Westport, Wiltshire"@nl ;
     wdt:P17 wd:Q145 ;
     wdt:P625 "Point(-2.10135 51.5854)"^^geo:wktLiteral .
+
+wd:Q746303 rdfs:label "Donji Kraljevec"@en,
+        "Donji Kraljevec"@nl ;
+    wdt:P17 wd:Q224 ;
+    wdt:P625 "Point(16.65 46.37)"^^geo:wktLiteral .
 
 wd:Q78 rdfs:label "Basel"@en,
         "Bazel"@nl ;
@@ -592,11 +879,37 @@ wd:Q9344380 rdfs:label "Stary Zawidów"@en ;
     wdt:P17 wd:Q36 ;
     wdt:P625 "Point(15.082294722 51.024331388)"^^geo:wktLiteral .
 
+wd:Q95759 rdfs:label "Bad Ragaz"@en,
+        "Bad Ragaz"@nl ;
+    wdt:P17 wd:Q39 ;
+    wdt:P625 "Point(9.5 46.999722222)"^^geo:wktLiteral .
+
+wds:Q123041-16F9F6DD-2F24-462A-807F-4F6C9FAF1032 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1766-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q123041-F5477189-AD0B-4FF4-9FCA-29B8AC434070 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1817-01-01T00:00:00+00:00"^^xsd:dateTime .
+
 wds:Q1246390-A2210753-3B3D-42B3-B2D5-64BE5C19829B wikibase:rank wikibase:NormalRank ;
     ps:P569 "1722-01-01T00:00:00+00:00"^^xsd:dateTime .
 
 wds:Q1246390-EBDD7795-BFB6-494C-80C3-2C7E57E36332 wikibase:rank wikibase:NormalRank ;
     ps:P570 "1794-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q1399-D51EBAC1-6D96-4169-8EB8-2F049E2DBFD0 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1469-05-12T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q1399-E426A9CD-4969-4010-A9A3-EA1D0589316E wikibase:rank wikibase:PreferredRank ;
+    ps:P570 "1527-07-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q1399-c0305314-8252-4bc7-b47d-5c3695f536b0 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1527-07-02T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q154959-62ACA51B-CD7F-4A76-861B-A0DEA2E0369D wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1645-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q154959-FEA47EEB-D83D-4F5D-902D-FE6DD5432A2F wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1583-01-01T00:00:00+00:00"^^xsd:dateTime .
 
 wds:Q155547-210E57A2-4BB5-49CE-9DE5-271B732191C6 wikibase:rank wikibase:NormalRank ;
     ps:P569 "1744-01-01T00:00:00+00:00"^^xsd:dateTime .
@@ -606,6 +919,12 @@ wds:Q155547-4618E7B8-9892-4D2F-8230-92503C1A1AB2 wikibase:rank wikibase:Preferre
 
 wds:Q155547-DDE0E7E0-EFEC-48FA-83C1-EECF794110D3 wikibase:rank wikibase:NormalRank ;
     ps:P570 "1803-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q181707-89E01862-9C1D-422B-88AD-E890CFA33327 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1772-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q181707-D0F57D35-95E8-4F36-82EF-563192347C66 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1837-01-01T00:00:00+00:00"^^xsd:dateTime .
 
 wds:Q183074-04ee29da-41a3-ce0d-50ff-4bcfb3bd4af0 wikibase:rank wikibase:NormalRank ;
     ps:P569 "1648-01-01T00:00:00+00:00"^^xsd:dateTime .
@@ -625,11 +944,29 @@ wds:Q192315-31C088CC-89DA-486E-9194-12F068A9F670 wikibase:rank wikibase:NormalRa
 wds:Q192315-E684ED88-D2AF-44EB-B4A7-C3F6F4509A42 wikibase:rank wikibase:NormalRank ;
     ps:P570 "1655-01-01T00:00:00+00:00"^^xsd:dateTime .
 
+wds:Q19756233-141C8D90-046D-427F-9DE9-39DDD31B91CC wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1717-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q19756233-310f517e-485a-1475-ed0a-9becc89e92c9 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1791-10-06T00:00:00+00:00"^^xsd:dateTime .
+
 wds:Q214816-58B92AC0-470B-4243-8388-DE6BE524B53A wikibase:rank wikibase:NormalRank ;
     ps:P570 "1706-01-01T00:00:00+00:00"^^xsd:dateTime .
 
 wds:Q214816-D954E2A2-6C5C-4036-A938-4C3861F936FB wikibase:rank wikibase:NormalRank ;
     ps:P569 "1647-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q2196759-7F560900-932C-4C33-BDD2-705F3178EA8A wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1764-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q2196759-DEC33465-3ABA-4D1D-9259-9F66A0B0CB09 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1845-09-16T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q2332520-06BDE71F-9276-4B43-9778-B2DE0BD129D6 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1708-04-20T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q2332520-EF13AFB3-C02E-436B-981B-8FD0D2A9D15E wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1659-01-18T00:00:00+00:00"^^xsd:dateTime .
 
 wds:Q2359434-0CA9360D-F58D-45DA-B107-4985AB6A2E25 wikibase:rank wikibase:NormalRank ;
     ps:P569 "1666-11-12T00:00:00+00:00"^^xsd:dateTime .
@@ -642,6 +979,18 @@ wds:Q240782-819FFC64-F544-44F6-9628-8FA60F482FD4 wikibase:rank wikibase:NormalRa
 
 wds:Q240782-A86F4D13-1EC1-4CDB-98BC-30CBA106BAA0 wikibase:rank wikibase:NormalRank ;
     ps:P569 "1807-10-08T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q242640-4128CBD3-88BD-4D5D-AE44-6982C779032A wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1623-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q242640-D63EA159-6FE6-4A54-BBE3-9CA1AA56D5F3 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1617-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q254068-336D1A56-BE54-474D-849F-4FA4520DA5E5 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1803-04-07T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q254068-E4ED64D8-8FDA-4EDF-BEA8-D7A482BC31AA wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1844-11-14T00:00:00+00:00"^^xsd:dateTime .
 
 wds:Q255261-7890A69A-29BD-416E-BE34-89FC7E6B379E wikibase:rank wikibase:NormalRank ;
     ps:P570 "1678-05-04T00:00:00+00:00"^^xsd:dateTime .
@@ -661,6 +1010,9 @@ wds:Q290227-7D5C823B-2596-4BE6-8D63-BD9E86D1E167 wikibase:rank wikibase:NormalRa
 wds:Q290227-9583A5F6-3ECF-4E9C-B213-1806EBDE3DBC wikibase:rank wikibase:NormalRank ;
     ps:P569 "1530-11-11T00:00:00+00:00"^^xsd:dateTime .
 
+wds:Q307-DE30DF75-9641-4286-9F32-4B3F5531A556 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1564-02-25T00:00:00+00:00"^^xsd:dateTime .
+
 wds:Q3198622-7A57F216-D868-4301-AAD6-3E36F7013774 wikibase:rank wikibase:NormalRank ;
     ps:P569 "1649-01-01T00:00:00+00:00"^^xsd:dateTime .
 
@@ -678,6 +1030,18 @@ wds:Q378462-66D10508-4BBE-49D3-9AD7-24A4185440BA wikibase:rank wikibase:NormalRa
 
 wds:Q378462-74BDB78B-5E41-466A-BEDF-E986F5423FFB wikibase:rank wikibase:NormalRank ;
     ps:P569 "1472-11-09T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q379912-396A6ACB-28A7-48F8-9A4F-3C2E99E47E4F wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1670-11-15T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q379912-D4DEAF91-2B76-4DE8-924E-2B06F8AB6908 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1733-01-21T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q41568-071901b1-463d-bf34-d9f0-0a7ebd716c38 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1533-03-10T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q41568-c69aa391-fa06-4b2f-9b46-16dbdec96cbc wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1592-09-12T00:00:00+00:00"^^xsd:dateTime .
 
 wds:Q43499-0A824717-B3F4-44A7-BF01-6B4415663A90 wikibase:rank wikibase:NormalRank ;
     ps:P570 "1536-07-12T00:00:00+00:00"^^xsd:dateTime .
@@ -703,6 +1067,12 @@ wds:Q444628-0DBFE186-9569-4A6E-A40D-57261BB613C9 wikibase:rank wikibase:NormalRa
 wds:Q444628-9719ADD6-EA3D-4D5C-BFA3-9F2042D27CFF wikibase:rank wikibase:NormalRank ;
     ps:P569 "1510-01-01T00:00:00+00:00"^^xsd:dateTime .
 
+wds:Q465763-825E2E28-294A-4DE3-954A-EF23B1972CE3 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1754-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q465763-CA19875D-3271-40A5-93C9-EF0C7CE8F534 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1800-11-22T00:00:00+00:00"^^xsd:dateTime .
+
 wds:Q47152-8B000098-999F-40BA-9395-945E48776FA5 wikibase:rank wikibase:NormalRank ;
     ps:P570 "1851-02-01T00:00:00+00:00"^^xsd:dateTime .
 
@@ -717,6 +1087,12 @@ wds:Q4718454-5EC971EE-92CA-4C7F-99C0-BB29957A1E29 wikibase:rank wikibase:NormalR
 
 wds:Q50020-7E4C92E5-49CD-4D76-B223-E7D3AB0C83BA wikibase:rank wikibase:PreferredRank ;
     ps:P570 "1873-05-07T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q518623-23688C75-263D-4F66-9012-2ABCAB361468 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1822-08-09T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q518623-E475314E-246D-4879-91A4-0CE308948D59 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1893-05-20T00:00:00+00:00"^^xsd:dateTime .
 
 wds:Q595486-7FAC66D7-4190-4501-B7C6-67D0C84A8B5F wikibase:rank wikibase:NormalRank ;
     ps:P570 "1759-01-01T00:00:00+00:00"^^xsd:dateTime .
@@ -733,6 +1109,9 @@ wds:Q60887-479042F5-BAFA-4BC2-943C-FA6D83DFF300 wikibase:rank wikibase:NormalRan
 wds:Q60887-ADBD4DB1-38D9-43DE-AFE9-C512C8436F01 wikibase:rank wikibase:NormalRank ;
     ps:P569 "1749-02-15T00:00:00+00:00"^^xsd:dateTime .
 
+wds:Q61389-7761B50C-3876-43F6-B6E5-B7B9CBB28C57 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1680-02-08T00:00:00+00:00"^^xsd:dateTime .
+
 wds:Q62831-9C491CC1-8063-473B-A9EC-A3A8B320BCAB wikibase:rank wikibase:NormalRank ;
     ps:P570 "1899-01-01T00:00:00+00:00"^^xsd:dateTime .
 
@@ -741,6 +1120,18 @@ wds:Q62831-E66ED008-667C-43D5-9479-A742FA4A9C68 wikibase:rank wikibase:NormalRan
 
 wds:Q7068-44B400E2-D6DC-42B4-B05F-225BC084937D wikibase:rank wikibase:NormalRank ;
     ps:P569 "1709-12-25T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q7104-049EB251-8420-4D61-BDBD-C2975799C537 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1723-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q7104-9B4633B1-7820-4B96-B440-C996C5C700AE wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1723-12-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q7104-D8E48AF3-C31A-4800-9AD9-4F8909F9473D wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1789-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q7104-c5367527-470e-abc3-9084-90db855a5823 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1789-06-21T00:00:00+00:00"^^xsd:dateTime .
 
 wds:Q76568-02D10F92-8533-4798-8F69-7145740A07BF wikibase:rank wikibase:PreferredRank ;
     ps:P570 "1535-02-28T00:00:00+00:00"^^xsd:dateTime .
@@ -757,11 +1148,20 @@ wds:Q77017-4C58DB17-A214-46EE-A74C-4D37A5591EA7 wikibase:rank wikibase:NormalRan
 wds:Q77017-5c7d7ce6-4305-0e34-5300-c0517be4f8cc wikibase:rank wikibase:NormalRank ;
     ps:P570 "1624-11-18T00:00:00+00:00"^^xsd:dateTime .
 
+wds:Q78484-E779E78D-D32D-4B64-BE26-DC0BB5E8990F wikibase:rank wikibase:PreferredRank ;
+    ps:P569 "1861-02-27T00:00:00+00:00"^^xsd:dateTime .
+
 wds:Q9381-5E37AA0B-B63E-485A-8E53-C3BFC0DF279B wikibase:rank wikibase:PreferredRank ;
     ps:P569 "1723-06-01T00:00:00+00:00"^^xsd:dateTime .
 
 wds:Q9381-F33533D4-605C-4692-A19B-BE73B3720C8D wikibase:rank wikibase:DeprecatedRank ;
     ps:P569 "1723-06-05T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q123041-2F375775-0C39-48E7-A181-A8666A3F5E44 wikibase:rank wikibase:PreferredRank ;
+    ps:P570 "1817-07-14T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q123041-DA4B8DE5-84EA-4513-9CB3-52B48D273A99 wikibase:rank wikibase:PreferredRank ;
+    ps:P569 "1766-04-22T00:00:00+00:00"^^xsd:dateTime .
 
 wds:q1246390-3ABE8D68-06F6-4C19-AE49-6D6ED4E048F7 wikibase:rank wikibase:PreferredRank ;
     ps:P569 "1723-02-05T00:00:00+00:00"^^xsd:dateTime .
@@ -787,20 +1187,32 @@ wds:q1375105-614DFCB5-826A-479D-9479-ABA0DCDE2472 wikibase:rank wikibase:NormalR
 wds:q1375105-858F01DE-0C83-42FF-809B-058A1CC1E491 wikibase:rank wikibase:NormalRank ;
     ps:P569 "1721-12-27T00:00:00+00:00"^^xsd:dateTime .
 
+wds:q154959-6343D0C5-014A-46A2-97DA-43A78BD21116 wikibase:rank wikibase:PreferredRank ;
+    ps:P569 "1583-04-10T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q154959-F8A8366D-1696-432F-8C7E-2C49E7AE21EE wikibase:rank wikibase:PreferredRank ;
+    ps:P570 "1645-08-28T00:00:00+00:00"^^xsd:dateTime .
+
 wds:q155547-96C1555D-7083-4596-8019-8893160E16ED wikibase:rank wikibase:PreferredRank ;
     ps:P570 "1803-12-18T00:00:00+00:00"^^xsd:dateTime .
-
-wds:q158252-D8963650-8980-4F80-9442-23B9C87B365A wikibase:rank wikibase:NormalRank ;
-    ps:P569 "1596-08-19T00:00:00+00:00"^^xsd:dateTime .
-
-wds:q158252-E47B399C-5064-41AC-8ABF-9C79885AB378 wikibase:rank wikibase:NormalRank ;
-    ps:P570 "1662-02-13T00:00:00+00:00"^^xsd:dateTime .
 
 wds:q15975-0C6F05FA-3F2B-45DA-8579-D2BEFFECD772 wikibase:rank wikibase:NormalRank ;
     ps:P570 "1755-02-10T00:00:00+00:00"^^xsd:dateTime .
 
 wds:q15975-193C5915-CB96-40AE-9DF9-DFB511069064 wikibase:rank wikibase:NormalRank ;
     ps:P569 "1689-01-18T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q181707-5AA71C5D-DA78-41B7-9BF2-5195C453F4E2 wikibase:rank wikibase:PreferredRank ;
+    ps:P570 "1837-10-10T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q181707-75AEAC30-7D5E-46AC-A0A2-A5DDE99465CA wikibase:rank wikibase:PreferredRank ;
+    ps:P569 "1772-04-07T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q182128-00C58C5C-80A6-4A1C-B44F-BBC3FA124B57 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1463-03-05T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q182128-3D43409D-2484-48FF-BABE-2F03FCFF4A44 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1494-11-26T00:00:00+00:00"^^xsd:dateTime .
 
 wds:q192315-598F023A-CF3B-4293-A145-E24F08764BE6 wikibase:rank wikibase:PreferredRank ;
     ps:P570 "1655-10-24T00:00:00+00:00"^^xsd:dateTime .
@@ -820,11 +1232,23 @@ wds:q214816-B97138FA-F7B7-405D-808C-76644E0EA0FB wikibase:rank wikibase:Preferre
 wds:q214816-D58652DC-C691-4680-A30E-096CDA91E9F8 wikibase:rank wikibase:PreferredRank ;
     ps:P569 "1647-11-18T00:00:00+00:00"^^xsd:dateTime .
 
+wds:q22670-271B02DE-780C-4B5F-9289-3058C6DD2EB0 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1759-11-10T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q22670-6497D295-9DB8-415D-A489-31D149600BB2 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1805-05-09T00:00:00+00:00"^^xsd:dateTime .
+
 wds:q234570-0B45C83C-B06A-4D74-B81E-30006422E5CA wikibase:rank wikibase:NormalRank ;
     ps:P570 "1876-06-27T00:00:00+00:00"^^xsd:dateTime .
 
 wds:q234570-35BB6274-9384-4218-946A-2ADD02F21387 wikibase:rank wikibase:NormalRank ;
     ps:P569 "1802-06-12T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q242640-450C522C-A13B-4866-8F89-2B78D0B9F5CB wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1673-12-15T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q307-D1A8AF17-F089-435B-AD89-B44CFFF37FE7 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1642-01-08T00:00:00+00:00"^^xsd:dateTime .
 
 wds:q37621-28915B96-ECA2-49DC-B83D-C00DCDB1D7E8 wikibase:rank wikibase:PreferredRank ;
     ps:P570 "1679-12-04T00:00:00+00:00"^^xsd:dateTime .
@@ -838,11 +1262,32 @@ wds:q38193-14DAA7E0-A69D-4F53-9541-44703E0E612C wikibase:rank wikibase:NormalRan
 wds:q38193-5C4EE1D4-874B-4F56-A4DA-9BE965A4BCEA wikibase:rank wikibase:NormalRank ;
     ps:P570 "1860-09-21T00:00:00+00:00"^^xsd:dateTime .
 
+wds:q41568-6C64640C-DC31-4D16-9F8A-8924DBB7D5F8 wikibase:rank wikibase:PreferredRank ;
+    ps:P570 "1592-09-13T00:00:00+00:00"^^xsd:dateTime .
+
 wds:q50020-11766012-1A2B-4526-AA4E-91A1A5CD2409 wikibase:rank wikibase:PreferredRank ;
     ps:P570 "1873-05-08T00:00:00+00:00"^^xsd:dateTime .
 
 wds:q50020-DA67E315-42BA-40FE-8974-5054A02C4583 wikibase:rank wikibase:PreferredRank ;
     ps:P569 "1806-05-20T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q531606-5ABE888C-8D69-48F6-B3B5-236B20034304 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1838-12-20T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q531606-EFCD8EE1-554E-432C-93E1-7CCB65FFE19D wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1926-10-12T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q5749-36AF8627-D5DE-4E5A-830B-DD7A940DCCC5 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1809-01-15T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q5749-CEED4951-DF9C-44C6-A2E0-2B72E8EC91A7 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1865-01-19T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q60070-2907FE60-B6D8-4AD6-B69E-2C459B7D25AA wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1854-08-20T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q60070-E13211E8-8892-4C8E-BD29-80311A291FAF wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1775-01-27T00:00:00+00:00"^^xsd:dateTime .
 
 wds:q60887-B870472B-F811-4EFD-BB50-0D0049D36310 wikibase:rank wikibase:NormalRank ;
     ps:P570 "1832-06-06T00:00:00+00:00"^^xsd:dateTime .
@@ -850,11 +1295,23 @@ wds:q60887-B870472B-F811-4EFD-BB50-0D0049D36310 wikibase:rank wikibase:NormalRan
 wds:q60887-E553D149-35D2-4901-8002-AEBB881B7946 wikibase:rank wikibase:PreferredRank ;
     ps:P569 "1748-02-15T00:00:00+00:00"^^xsd:dateTime .
 
+wds:q61389-84131338-E9C2-4CC4-AF6C-EA29164EBE8D wikibase:rank wikibase:PreferredRank ;
+    ps:P570 "1680-02-11T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q61389-9331DBD1-F3BC-4920-BCD8-2DBEE8AF00AC wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1618-12-26T00:00:00+00:00"^^xsd:dateTime .
+
 wds:q62831-9383E9B0-9785-4638-A586-E4ACA3EF0B53 wikibase:rank wikibase:PreferredRank ;
     ps:P570 "1899-05-01T00:00:00+00:00"^^xsd:dateTime .
 
 wds:q62831-BD7D878E-00A9-4878-81A9-397EA390272B wikibase:rank wikibase:PreferredRank ;
     ps:P569 "1824-03-29T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q6512-285487CC-BCDE-42E0-84E8-FB8E201C3464 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1855-11-11T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q6512-E7B8E904-9DA7-47C9-8612-7B95DC85009B wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1813-05-05T00:00:00+00:00"^^xsd:dateTime .
 
 wds:q6527-3BEB59AF-58FC-48FA-AB81-09DF507C242D wikibase:rank wikibase:NormalRank ;
     ps:P569 "1712-06-28T00:00:00+00:00"^^xsd:dateTime .
@@ -867,6 +1324,12 @@ wds:q7068-6D0D9E37-BAF4-4CCF-8D8B-4EA2D0E7BB7A wikibase:rank wikibase:NormalRank
 
 wds:q7068-E94DC318-5FAC-478A-98CF-884F446AA6BD wikibase:rank wikibase:NormalRank ;
     ps:P570 "1751-11-11T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q7104-70D7B955-95AF-4A5C-90CC-A0E8673E3DA6 wikibase:rank wikibase:PreferredRank ;
+    ps:P570 "1789-01-21T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q7104-C0551C60-0B49-4F32-A34F-3B0CAF335647 wikibase:rank wikibase:PreferredRank ;
+    ps:P569 "1723-12-08T00:00:00+00:00"^^xsd:dateTime .
 
 wds:q7186-2b3fd16b-46a9-2069-60d4-ec24bece1264 wikibase:rank wikibase:NormalRank ;
     ps:P570 "1934-07-04T00:00:00+00:00"^^xsd:dateTime .
@@ -889,54 +1352,102 @@ wds:q77017-42B5F494-7A32-4E2B-8EA8-BA8BF8CD1BC1 wikibase:rank wikibase:Preferred
 wds:q77017-6212EC14-F9CD-4B13-9840-F3D55C97C475 wikibase:rank wikibase:PreferredRank ;
     ps:P570 "1624-11-17T00:00:00+00:00"^^xsd:dateTime .
 
+wds:q78484-26AEFC89-7FBA-4073-9889-E85F901AF53C wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1861-02-25T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q78484-C9FF4C2F-C94D-4729-A1FF-75B787C6F4BC wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1925-03-30T00:00:00+00:00"^^xsd:dateTime .
+
 wds:q9381-EC473F9F-60D7-4541-8EB4-3D665B7DD407 wikibase:rank wikibase:NormalRank ;
     ps:P569 "1723-06-16T00:00:00+00:00"^^xsd:dateTime .
 
 wds:q9381-FAA1E5A0-AC95-4447-8544-CD1B147186A0 wikibase:rank wikibase:NormalRank ;
     ps:P570 "1790-07-17T00:00:00+00:00"^^xsd:dateTime .
 
+wd:Q1333383 rdfs:label "Château de Montaigne"@en,
+        "Château de Montaigne"@nl ;
+    wdt:P17 wd:Q142 ;
+    wdt:P625 "Point(0.03 44.878333333)"^^geo:wktLiteral .
+
 wd:Q148 rdfs:label "People's Republic of China"@en,
         "Volksrepubliek China"@nl .
 
-wd:Q220 rdfs:label "Rome"@en,
-        "Rome"@nl ;
-    wdt:P17 wd:Q38 ;
-    wdt:P625 "Point(12.482777777 41.893055555)"^^geo:wktLiteral .
+wd:Q1748 rdfs:label "Copenhagen"@en,
+        "Kopenhagen"@nl ;
+    wdt:P17 wd:Q35 ;
+    wdt:P625 "Point(12.568888888 55.676111111)"^^geo:wktLiteral .
+
+wd:Q224 rdfs:label "Croatia"@en,
+        "Kroatië"@nl .
 
 wd:Q2973 rdfs:label "Darmstadt"@en,
         "Darmstadt"@nl ;
     wdt:P17 wd:Q183 ;
     wdt:P625 "Point(8.65 49.866666666)"^^geo:wktLiteral .
 
-wd:Q34370 rdfs:label "Rotterdam"@en,
-        "Rotterdam"@nl ;
-    wdt:P17 wd:Q55 ;
-    wdt:P625 "Point(4.48 51.92)"^^geo:wktLiteral .
-
 wd:Q365 rdfs:label "Cologne"@en,
         "Keulen"@nl ;
     wdt:P17 wd:Q183 ;
     wdt:P625 "Point(6.957777777 50.942222222)"^^geo:wktLiteral .
 
-wd:Q39 rdfs:label "Switzerland"@en,
-        "Zwitserland"@nl .
+wd:Q37776 rdfs:label "Besançon"@en,
+        "Besançon"@nl ;
+    wdt:P17 wd:Q142 ;
+    wdt:P625 "Point(6.021388888 47.242222222)"^^geo:wktLiteral .
+
+wd:Q3955 rdfs:label "Weimar"@en,
+        "Weimar"@nl ;
+    wdt:P17 wd:Q183 ;
+    wdt:P625 "Point(11.329444444 50.981111111)"^^geo:wktLiteral .
 
 wd:Q6397 rdfs:label "Avignon"@en,
         "Avignon"@nl ;
     wdt:P17 wd:Q142 ;
     wdt:P625 "Point(4.808333333 43.948611111)"^^geo:wktLiteral .
 
+wd:Q727 rdfs:label "Amsterdam"@en,
+        "Amsterdam"@nl ;
+    wdt:P17 wd:Q55 ;
+    wdt:P625 "Point(4.883333333 52.366666666)"^^geo:wktLiteral .
+
 wd:Q96 rdfs:label "Mexico"@en,
         "Mexico"@nl .
+
+wd:Q2044 rdfs:label "Florence"@en,
+        "Florence"@nl ;
+    wdt:P17 wd:Q38 ;
+    wdt:P625 "Point(11.254166666 43.771388888)"^^geo:wktLiteral .
+
+wd:Q220 rdfs:label "Rome"@en,
+        "Rome"@nl ;
+    wdt:P17 wd:Q38 ;
+    wdt:P625 "Point(12.482777777 41.893055555)"^^geo:wktLiteral .
+
+wd:Q34370 rdfs:label "Rotterdam"@en,
+        "Rotterdam"@nl ;
+    wdt:P17 wd:Q55 ;
+    wdt:P625 "Point(4.48 51.92)"^^geo:wktLiteral .
 
 wd:Q30 rdfs:label "United States"@en,
         "Verenigde Staten"@nl .
 
+wd:Q39 rdfs:label "Switzerland"@en,
+        "Zwitserland"@nl ;
+    wdt:P625 "Point(8.231973 46.798562)"^^geo:wktLiteral .
+
 wd:Q36 rdfs:label "Poland"@en,
         "Polen"@nl .
 
+wd:Q38 rdfs:label "Italy"@en,
+        "Italië"@nl .
+
 wd:Q55 rdfs:label "Netherlands"@en,
         "Nederland"@nl .
+
+wd:Q84 rdfs:label "London"@en,
+        "Londen"@nl ;
+    wdt:P17 wd:Q145 ;
+    wdt:P625 "Point(-0.1275 51.507222222)"^^geo:wktLiteral .
 
 wd:Q90 rdfs:label "Paris"@en,
         "Parijs"@nl ;
@@ -945,11 +1456,6 @@ wd:Q90 rdfs:label "Paris"@en,
 
 wd:Q183 rdfs:label "Germany"@en,
         "Duitsland"@nl .
-
-wd:Q84 rdfs:label "London"@en,
-        "Londen"@nl ;
-    wdt:P17 wd:Q145 ;
-    wdt:P625 "Point(-0.1275 51.507222222)"^^geo:wktLiteral .
 
 wd:Q142 rdfs:label "France"@en,
         "Frankrijk"@nl .
