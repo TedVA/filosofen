@@ -1,59 +1,61 @@
-Filosoof,wikidata_id,wikidata_label,bron
-Ludwig Büchner,Q62831,Ludwig Büchner,automatisch
-Johann Gottfried von Herder,Q155547,Johann Gottfried von Herder,automatisch
-Étienne de La Boétie,Q290227,Étienne de la Boétie,automatisch
-Montesquieu,Q15975,Charles de Montesquieu,automatisch
-Jeremy Bentham,Q60887,Jeremy Bentham,automatisch
-John Witherspoon,Q1246390,John Witherspoon,automatisch
-Alexander Bryan Johnson,Q4718454,Alexander Bryan Johnson,automatisch
-Olympe de Gouges,Q206972,Olympe de Gouges,automatisch
-Frans Hemsterhuis,Q1375105,Frans Hemsterhuis,automatisch
-Mary Astell,Q2359434,Mary Astell,automatisch
-Marie Curie,Q7186,,automatisch
-Blaise Pascal,Q1290,Blaise Pascal,automatisch
-Pierre Bayle,Q214816,Pierre Bayle,automatisch
-Anne Conway,Q260404,Anne Conway,automatisch
-Harriet Taylor Mill,Q240782,Harriet Taylor Mill dik bil,automatisch
-Jean-Jacques Rousseau,Q6527,Jean-Jacques Rousseau,automatisch
-Julien Offray de La Mettrie,Q7068,Julien Offray de La Mettrie,automatisch
-Pierre Gassendi,Q192315,Pierre Gassendi,automatisch
-Anna Maria van Schurman,Q255261,Anna Maria van Schurman,automatisch
-Mary Wollstonecraft,Q47152,Mary Shelley,automatisch
-Émilie du Chatelet,Q7286,Émilie du Châtelet,automatisch
-Harriet Martineau,Q234570,Harriet Martineau,automatisch
-Arthur Schopenhauer,Q38193,Arthur Schopenhauer,automatisch
-Anton Wilhelm Amo,Q595486,Antonius Guilielmus Amo Afer,automatisch
-Wang Yangming,Q378462,Wang Yangming,automatisch
-Erasmus van Rotterdam,Q43499,Desiderius Erasmus,automatisch
-Thomas Hobbes,Q37621,Thomas Hobbes,automatisch
-Jacob Boëhme,Q77017,Jakob Böhme,automatisch
-John Stuart Mill,Q50020,John Stuart Mill,automatisch
-Kandiaronk,Q3198622,Kondiaronk,automatisch
-Henry David Thoreau,Q131149,Henry David Thoreau,automatisch
-Adam Smith,Q9381,Adam Smith,automatisch
-Juana Inés de la Cruz,Q183074,Juana Inés de la Cruz,automatisch
-Tullia D'Aragona,Q444628,Tullia d'Aragona,automatisch
-Heinrich Cornelius Agrippa von Nettesheim,Q76568,Heinrich Cornelius Agrippa von Nettesheim,automatisch
-Elisabeth van de Palts,Q61389,Elisabeth van de Palts,automatisch
-Edwin Abbott Abbott,Q531606,Edwin Abbott Abbott,automatisch
-Friedrich von Schelling,Q60070,Friedrich von Schelling,automatisch
-Germaine de Staël,Q123041,Madame de Staël,automatisch
-Josina Carolina van Lynden,Q19756233,Josina Carolina van Lynden,automatisch
-Baron d'Holbach,Q7104,Paul Henri Thiry d'Holbach,automatisch
-Bernard Mandeville,Q379912,Bernard Mandeville,automatisch
-Charles Fourier,Q181707,Charles Fourier,automatisch
-Damaris Masham,Q2332520,,automatisch
-Flora Tristan,Q254068,Flora Tristan,automatisch
-Friedrich Schiller,Q22670,Friedrich Schiller,automatisch
-Galileo Galilei,Q307,Galileo Galilei,automatisch
-Giovanni Pico della Mirandola,Q182128,Giovanni Pico della Mirandola,automatisch
-Hugo Grotius,Q154959,Hugo de Groot,automatisch
-Jacob Moleschott,Q518623,Jacob Moleschott,automatisch
-Johannes Kinker,Q2196759,Johannes Kinker,automatisch
-Margaret Cavendish,Q242640,Margaret Cavendish,automatisch
-Michel de Montaigne,Q41568,Michel de Montaigne,automatisch
-Niccolò Machiavelli,Q1399,Niccolò Machiavelli,automatisch
-Pierre-Joseph Proudhon,Q5749,Pierre-Joseph Proudhon,automatisch
-Rudolf Steiner,Q78484,Rudolf Steiner,automatisch
-Salomon Maimon,Q465763,Salomon Maimon,automatisch
-Søren Kierkegaard,Q6512,Søren Kierkegaard,automatisch
+Filosoof,wikidata_id,wikidata_label,omschrijving,gecontroleerd,status,kandidaat_id
+Ludwig Büchner,Q62831,Ludwig Büchner,Duits schrijver,nee,ok,
+Johann Gottfried von Herder,Q155547,Johann Gottfried von Herder,Duits filosoof,nee,ok,
+Étienne de La Boétie,Q290227,Étienne de la Boétie,Frans filosoof,nee,ok,
+Montesquieu,Q15975,Charles de Montesquieu,Frans filosoof (1689-1755),nee,ok,
+Jeremy Bentham,Q60887,Jeremy Bentham,Brits filosoof,nee,ok,
+Elisabeth van de Palts,Q61389,Elisabeth van de Palts,"Duitse prinses en filosoof, 1618-1680",nee,ok,
+John Witherspoon,Q1246390,John Witherspoon,Amerikaans politicus (1723-1794),nee,ok,
+Alexander Bryan Johnson,Q4718454,Alexander Bryan Johnson,Amerikaans filosoof (1786-1867),nee,ok,
+Olympe de Gouges,Q206972,Olympe de Gouges,Frans journaliste en feminist (1748-1793),nee,ok,
+Frans Hemsterhuis,Q1375105,Frans Hemsterhuis,Nederlands filosoof (1721-1790),nee,ok,
+Mary Astell,Q2359434,Mary Astell,Brits schrijfster (1666 - 1731),nee,ok,
+Marie Curie,Q7186,,In Polen geboren Franse natuur- en scheikundige en winnaar Nobelprijs (1867–1934),nee,ok,
+Blaise Pascal,Q1290,Blaise Pascal,"Frans filosoof, natuurkundige, theoloog en wiskundige (1623-1662)",nee,ok,
+Pierre Bayle,Q214816,Pierre Bayle,Frans filosoof (1647–1706),nee,ok,
+Anne Conway,Q260404,Anne Conway,Brits filosoof,nee,ok,
+Harriet Taylor Mill,Q240782,Harriet Taylor Mill dik bil,Brits filosoof,nee,ok,
+Jean-Jacques Rousseau,Q6527,Jean-Jacques Rousseau,Frans filosoof (1712-1778),nee,ok,
+Julien Offray de La Mettrie,Q7068,Julien Offray de La Mettrie,Frans filosoof (1709-1751),nee,ok,
+Pierre Gassendi,Q192315,Pierre Gassendi,Frans filosoof,nee,ok,
+Anna Maria van Schurman,Q255261,Anna Maria van Schurman,"Nederlandse kunstenaar, wetenschapper en filosofe (1607-1678)",nee,ok,
+Mary Wollstonecraft,Q101638,Mary Wollstonecraft,Brits schrijfster en voorvechter voor vrouwenrechten (1759-1797),nee,ok,
+Émilie du Chatelet,Q7286,Émilie du Châtelet,Frans wis- en natuurkundige (1706-1749),nee,ok,
+Harriet Martineau,Q234570,Harriet Martineau,Brits journaliste en sociologe,nee,ok,
+Arthur Schopenhauer,Q38193,Arthur Schopenhauer,Duits filosoof (1788-1860),nee,ok,
+Anton Wilhelm Amo,Q595486,Antonius Guilielmus Amo Afer,filosoof uit Ghana (1703-1753),nee,ok,
+Wang Yangming,Q378462,Wang Yangming,filosoof uit China (1472-1529),nee,ok,
+Erasmus van Rotterdam,Q43499,Desiderius Erasmus,"Nederlands theoloog, filosoof, schrijver en humanist (1466-1536)",nee,ok,
+Thomas Hobbes,Q37621,Thomas Hobbes,Brits filosoof (1588–1679),nee,ok,
+Jacob Boëhme,Q77017,Jakob Böhme,Duits filosoof (1575–1624),nee,ok,
+John Stuart Mill,Q50020,John Stuart Mill,Brits filosoof (1806-1873),nee,ok,
+Kandiaronk,Q3198622,Kondiaronk,Wyandot leader,nee,ok,
+Henry David Thoreau,Q131149,Henry David Thoreau,Amerikaans schrijver (1817-1862),nee,ok,
+Adam Smith,Q9381,Adam Smith,Schotse filosoof en econoom (1723-1790),nee,ok,
+Juana Inés de la Cruz,Q183074,Juana Inés de la Cruz,Mexicaans auteur,nee,ok,
+Tullia D'Aragona,,Tullia d'Aragona,Italiaans salonnière (1510-1556),nee,afwijkende_jaren,Q444628
+Heinrich Cornelius Agrippa von Nettesheim,Q76568,Heinrich Cornelius Agrippa von Nettesheim,"Duits magiër, occult schrijver, theoloog, astroloog en alchemist (1486-1535)",nee,ok,
+Edwin Abbott Abbott,,Edwin Abbott Abbott,Brits schrijver,nee,geen_filosoof,Q531606
+Friedrich von Schelling,Q60070,Friedrich von Schelling,Duits filosoof,nee,ok,
+Germaine de Staël,Q123041,Madame de Staël,"Frans schrijfster (1766-1817), barones",nee,ok,
+Josina Carolina van Lynden,Q19756233,Josina Carolina van Lynden,Nederlands filosoof 1717-1791,nee,ok,
+Baron d'Holbach,Q7104,Paul Henri Thiry d'Holbach,"filosoof behorende tot de Verlichting, encyclopedist (1723–1789)",nee,ok,
+Bernard Mandeville,Q379912,Bernard Mandeville,Nederlands filosoof,nee,ok,
+Charles Fourier,Q181707,Charles Fourier,Frans filosoof (1772-1837),nee,ok,
+Damaris Masham,Q2332520,,Brits filosofe (1659-1708),nee,ok,
+Flora Tristan,Q254068,Flora Tristan,Frans auteur (1803-1844),nee,ok,
+Friedrich Schiller,Q22670,Friedrich Schiller,Duits filosoof (1759-1805),nee,ok,
+Galileo Galilei,Q307,Galileo Galilei,"Italiaans astronoom, natuurkundige, wiskundige en filosoof (1564-1642)",nee,ok,
+George Eliot (Mary Ann Evans),,,,nee,niet_gevonden,
+Giovanni Pico della Mirandola,Q182128,Giovanni Pico della Mirandola,Italiaans filosoof (1463-1494),nee,ok,
+Hugo Grotius,Q154959,Hugo de Groot,Nederlands rechtsgeleerde (1583-1645),nee,ok,
+Jacob Moleschott,Q518623,Jacob Moleschott,Nederlands filosoof (1822-1893),nee,ok,
+Johannes Kinker,Q2196759,Johannes Kinker,"Nederlands dichter, filosoof en advocaat (1764-1845)",nee,ok,
+Margaret Cavendish,Q242640,Margaret Cavendish,Brits filosoof,nee,ok,
+Michel de Montaigne,Q41568,Michel de Montaigne,Frans filosoof (1533–1592),nee,ok,
+Niccolò Machiavelli,Q1399,Niccolò Machiavelli,Italiaans schrijver (1469–1527),nee,ok,
+Philippe Mainländer,,,,nee,niet_gevonden,
+Pierre-Joseph Proudhon,Q5749,Pierre-Joseph Proudhon,Frans politicus (1809-1865),nee,ok,
+Rudolf Steiner,Q78484,Rudolf Steiner,grondlegger van de antroposofie (1861–1925),nee,ok,
+Salomon Maimon,Q465763,Salomon Maimon,Duits filosoof,nee,ok,
+Søren Kierkegaard,Q6512,Søren Kierkegaard,Deens filosoof (1813-1855),nee,ok,
