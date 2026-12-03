@@ -12,11 +12,13 @@ Gebruik:
     python build.py --telling jaren   # elk verschillend jaar telt één keer (standaard: elke regel)
 """
 import argparse
+import io
 import math
 import os
 import re
 import sys
 import time
+import unicodedata
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -51,13 +53,29 @@ PS = Namespace("http://www.wikidata.org/prop/statement/")
 WIKIBASE = Namespace("http://wikiba.se/ontology#")
 
 TAAL_VOORKEUR = ("nl", "en")
-ID_KOLOMMEN = ["Filosoof", "wikidata_id", "wikidata_label", "bron"]
+ID_KOLOMMEN = ["Filosoof", "wikidata_id", "wikidata_label", "omschrijving",
+               "gecontroleerd", "status", "kandidaat_id"]
+JAAR_MARGE = 5   # grotere afwijking in geboorte-/sterfjaar t.o.v. onze eigen gegevens = verdacht
+AMBIGU_VERHOUDING = 0.5  # tweede kandidaat met >= zoveel Wikipedia-artikelen als de eerste = ambigu
 MAX_AFSTAND_KM = 100  # groter verschil met de handmatige gegevens komt in controle.csv
 
 
 # --------------------------------------------------------------------------- #
 # Wikidata ophalen
 # --------------------------------------------------------------------------- #
+def lees_csv(pad):
+    """Leest een CSV ook als regels in verschillende tekstcodering staan (UTF-8 en
+    Windows-1252 door elkaar, zoals Excel soms oplevert) en normaliseert accenten."""
+    regels = []
+    for regel in pad.read_bytes().splitlines():
+        try:
+            regels.append(regel.decode("utf-8-sig"))
+        except UnicodeDecodeError:
+            regels.append(regel.decode("cp1252"))
+    tekst = unicodedata.normalize("NFC", "\n".join(regels))
+    return pd.read_csv(io.StringIO(tekst), dtype=str, keep_default_na=False)
+
+
 def _sessie():
     s = requests.Session()
     s.headers["User-Agent"] = USER_AGENT
@@ -106,65 +124,145 @@ def zoek_kandidaten(sessie, naam):
     return ids
 
 
-def kies_mensen(sessie, kandidaten_per_naam):
-    """Kiest per naam de mens met de meeste Wikipedia-artikelen (één SPARQL-aanvraag)."""
+def _norm(tekst):
+    """Hoofdletters, accenten en leestekens negeren bij het vergelijken van namen."""
+    t = unicodedata.normalize("NFKD", tekst or "")
+    t = "".join(c for c in t if not unicodedata.combining(c)).casefold()
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+
+def haal_kandidaten_op(sessie, kandidaten_per_naam):
+    """Haalt van alle kandidaat-items label, omschrijving, jaren en beroep op (1 aanvraag)."""
     alle = sorted({q for lijst in kandidaten_per_naam.values() for q in lijst})
     if not alle:
         return {}
     waarden = " ".join(f"wd:{q}" for q in alle)
     q = f"""PREFIX wd: <{WD}> PREFIX wdt: <{WDT}> PREFIX wikibase: <{WIKIBASE}>
-    PREFIX rdfs: <{RDFS}>
-    SELECT ?item ?label ?links WHERE {{
+    PREFIX rdfs: <{RDFS}> PREFIX schema: <http://schema.org/>
+    SELECT ?item ?label ?omschr ?links ?geb ?ov ?filosoof WHERE {{
       VALUES ?item {{ {waarden} }}
       ?item wdt:P31 wd:Q5 ; wikibase:sitelinks ?links .
       OPTIONAL {{ ?item rdfs:label ?label . FILTER(LANG(?label) IN ("nl","en")) }}
+      OPTIONAL {{ ?item schema:description ?omschr . FILTER(LANG(?omschr) IN ("nl","en")) }}
+      OPTIONAL {{ ?item wdt:P569 ?geb }}
+      OPTIONAL {{ ?item wdt:P570 ?ov }}
+      BIND(EXISTS {{ ?item wdt:P106 ?beroep . ?beroep wdt:P279* wd:Q4964182 }} AS ?filosoof)
     }}"""
     r = _verzoek(sessie, "POST", SPARQL_URL, data={"query": q, "format": "json"},
                  headers={"Accept": "application/sparql-results+json"})
-    mensen = {}  # qid -> (aantal sitelinks, label)
+    mensen = {}
     for rij in r.json()["results"]["bindings"]:
         qid = rij["item"]["value"].rsplit("/", 1)[-1]
-        label = rij.get("label", {})
-        if qid not in mensen or label.get("xml:lang") == "nl":
-            mensen[qid] = (int(rij["links"]["value"]), label.get("value", ""))
-    keuze = {}
-    for naam, lijst in kandidaten_per_naam.items():
-        mens = [(mensen[q][0], q) for q in lijst if q in mensen]
-        if mens:
-            qid = max(mens)[1]
-            keuze[naam] = (qid, mensen[qid][1])
-    return keuze
+        m = mensen.setdefault(qid, {"id": qid, "label": "", "omschrijving": "", "links": 0,
+                                    "geb": None, "ov": None, "filosoof": False})
+        m["links"] = int(rij["links"]["value"])
+        for sleutel, veld in (("label", "label"), ("omschr", "omschrijving")):
+            if sleutel in rij and (not m[veld] or rij[sleutel].get("xml:lang") == "nl"):
+                m[veld] = rij[sleutel]["value"]
+        if "geb" in rij:
+            m["geb"] = _jaar(rij["geb"]["value"])
+        if "ov" in rij:
+            m["ov"] = _jaar(rij["ov"]["value"])
+        m["filosoof"] = rij.get("filosoof", {}).get("value") == "true"
+    return mensen
 
 
-def bepaal_ids(namen, offline):
-    """Leest data/wikidata_ids.csv en vult ontbrekende namen aan via de Wikidata-API.
+def beoordeel(naam, kandidaten, verwacht):
+    """Kiest de beste kandidaat voor een naam en geeft ook de reden als het niet zeker is.
 
-    Dit bestand is tegelijk cache en correctieplek: pas een Q-nummer daar met de hand
-    aan en zet bij 'bron' het woord 'handmatig'; het script overschrijft dat nooit.
+    Voorkeur, in deze volgorde: (1) levensjaren passen bij onze eigen gegevens (als die er zijn),
+    (2) Wikidata noemt de persoon filosoof, (3) het label is precies de gezochte naam,
+    (4) de meeste Wikipedia-artikelen. Is de koppeling niet duidelijk, dan wordt er GEEN
+    koppeling gemaakt maar wel de beste kandidaat getoond ter controle.
+
+    Geeft (kandidaat of None, status) terug; status 'ok' betekent: veilig te gebruiken.
     """
-    ids = (pd.read_csv(CSV_IDS, dtype=str, keep_default_na=False)
-           if CSV_IDS.exists() else pd.DataFrame(columns=ID_KOLOMMEN))
-    bekend = set(ids.loc[ids["wikidata_id"] != "", "Filosoof"])
-    ontbreekt = [n for n in namen if n not in bekend]
+    if not kandidaten:
+        return None, "niet_gevonden"
+    for c in kandidaten:
+        c["exact"] = _norm(c["label"]) == _norm(naam)
+        c["plausibel"] = False
+        if verwacht:
+            paren = [(cj, vj) for cj, vj in ((c["geb"], verwacht[0]), (c["ov"], verwacht[1]))
+                     if cj is not None]
+            c["plausibel"] = bool(paren) and all(abs(cj - vj) <= JAAR_MARGE for cj, vj in paren)
+
+    def sleutel(c):
+        return (c["plausibel"], c["filosoof"], c["exact"])
+
+    gerangschikt = sorted(kandidaten, key=lambda c: (sleutel(c), c["links"]), reverse=True)
+    beste = gerangschikt[0]
+    if verwacht and not beste["plausibel"]:
+        return beste, "afwijkende_jaren"
+    if not verwacht and not beste["filosoof"]:
+        return beste, "geen_filosoof"
+    if (len(gerangschikt) > 1 and sleutel(gerangschikt[1]) == sleutel(beste)
+            and gerangschikt[1]["links"] >= AMBIGU_VERHOUDING * beste["links"]):
+        return beste, "ambigu"
+    return beste, "ok"
+
+
+def lees_ids():
+    """Leest data/wikidata_ids.csv (ook het oude formaat) in het huidige formaat."""
+    if not CSV_IDS.exists():
+        return pd.DataFrame(columns=ID_KOLOMMEN)
+    ids = lees_csv(CSV_IDS)
+    if "status" not in ids.columns:      # oud formaat: alleen handmatige rijen zijn betrouwbaar
+        vast = ids.get("bron", pd.Series("", index=ids.index)) == "handmatig"
+        ids = ids[vast].copy()
+        ids["gecontroleerd"], ids["status"] = "ja", "ok"
+    for kolom in ID_KOLOMMEN:
+        if kolom not in ids.columns:
+            ids[kolom] = ""
+    ids = ids[ID_KOLOMMEN].copy()
+    # Heeft iemand zelf een Q-nummer ingevuld bij een niet-gekoppelde rij? Dan geldt dat als vast.
+    zelf = (ids["wikidata_id"] != "") & (ids["status"] != "ok")
+    ids.loc[zelf, ["gecontroleerd", "status"]] = ["ja", "ok"]
+    return ids
+
+
+def bepaal_ids(namen, offline, verwacht=None):
+    """Zoekt per naam het Wikidata-item en bewaart het resultaat in data/wikidata_ids.csv.
+
+    - gecontroleerd = ja: door jou vastgezet; het script verandert dit nooit.
+    - gecontroleerd = nee, status = ok: automatisch gekoppeld, nog niet door jou bekeken.
+    - status = anders: geen koppeling gemaakt; 'kandidaat_id' toont de beste gok. Klopt die?
+      Zet het Q-nummer dan in 'wikidata_id' (het script zet het dan zelf op 'ja').
+    Geeft ({naam: qid}, tabel) terug.
+    """
+    verwacht = verwacht or {}
+    ids = lees_ids()
+    gebruikbaar = set(ids.loc[(ids["wikidata_id"] != ""), "Filosoof"])
+    ontbreekt = [n for n in namen if n not in gebruikbaar]
     if ontbreekt and not offline:
         sessie = _sessie()
         print(f"Wikidata-nummers zoeken voor {len(ontbreekt)} namen...")
-        kandidaten = {}
-        for naam in ontbreekt:
-            kandidaten[naam] = zoek_kandidaten(sessie, naam)
-        gekozen = kies_mensen(sessie, kandidaten)
+        kandidaten = {naam: zoek_kandidaten(sessie, naam) for naam in ontbreekt}
+        mensen = haal_kandidaten_op(sessie, kandidaten)
         nieuw = []
         for naam in ontbreekt:
-            if naam in gekozen:
-                nieuw.append([naam, gekozen[naam][0], gekozen[naam][1], "automatisch"])
-                print(f"  {naam} -> {gekozen[naam][0]} ({gekozen[naam][1]})")
-            else:
-                print(f"  WAARSCHUWING: geen Wikidata-item gevonden voor '{naam}'",
+            beste, status = beoordeel(
+                naam, [dict(mensen[q]) for q in kandidaten[naam] if q in mensen],
+                verwacht.get(naam))
+            if beste is None:
+                nieuw.append([naam, "", "", "", "nee", status, ""])
+                print(f"  WAARSCHUWING: geen geschikt Wikidata-item voor '{naam}'",
                       file=sys.stderr)
-        ids = pd.concat([ids[ids["Filosoof"].isin(namen) | (ids["bron"] == "handmatig")],
+            elif status == "ok":
+                nieuw.append([naam, beste["id"], beste["label"], beste["omschrijving"],
+                              "nee", "ok", ""])
+                print(f"  {naam} -> {beste['id']} ({beste['label']}; {beste['omschrijving']})")
+            else:
+                nieuw.append([naam, "", beste["label"], beste["omschrijving"],
+                              "nee", status, beste["id"]])
+                print(f"  WAARSCHUWING: '{naam}' niet gekoppeld ({status}); beste gok "
+                      f"{beste['id']} ({beste['label']})", file=sys.stderr)
+        ids = pd.concat([ids[~ids["Filosoof"].isin(ontbreekt)],
                          pd.DataFrame(nieuw, columns=ID_KOLOMMEN)], ignore_index=True)
-        ids.drop_duplicates("Filosoof", keep="first").to_csv(CSV_IDS, index=False)
-    return {r.Filosoof: r.wikidata_id for r in ids.itertuples() if r.wikidata_id}
+    if not offline:
+        ids = ids[ids["Filosoof"].isin(namen) | (ids["gecontroleerd"] == "ja")]
+        ids.to_csv(CSV_IDS, index=False)
+    return ({r.Filosoof: r.wikidata_id for r in ids.itertuples() if r.wikidata_id}, ids)
 
 
 def construct_query(qids):
@@ -281,7 +379,7 @@ def afstand_km(lat1, lon1, lat2, lon2):
     return 12742 * math.asin(math.sqrt(a))
 
 
-def stel_personen_samen(namen, ids, g, fallback, varianten=None):
+def stel_personen_samen(namen, ids, g, fallback, varianten=None, vertrouwd=frozenset()):
     """Combineert Wikidata en fallback tot één rij per filosoof, plus een controlelijst."""
     rijen, controle = [], []
     for naam in namen:
@@ -290,6 +388,20 @@ def stel_personen_samen(namen, ids, g, fallback, varianten=None):
         fb = fallback.loc[bron_naam] if bron_naam else None
         wd = wikidata_gegevens(g, ids[naam]) if naam in ids else None
         wd = wd if wd and wd["label"] else None
+        # Tweede vangnet: lijken de levensjaren in Wikidata sterk op niets van wat wij weten,
+        # dan is waarschijnlijk de verkeerde persoon gekoppeld. Alleen een door jou vastgezet
+        # nummer (gecontroleerd = ja) wordt altijd vertrouwd.
+        if wd and fb is not None and naam not in vertrouwd:
+            verschil = [(w, int(fb[k])) for w, k in ((wd["geboortejaar"], "geboortejaar"),
+                                                     (wd["sterfjaar"], "sterfjaar"))
+                        if w is not None and abs(w - int(fb[k])) > JAAR_MARGE]
+            if verschil:
+                controle.append([naam, "Wikidata-gegevens afgewezen (afwijkende jaren)",
+                                 f"{ids[naam]}: {wd['label']} ({wd['geboortejaar']}-{wd['sterfjaar']})",
+                                 f"handmatig ({fb['geboortejaar']}-{fb['sterfjaar']})", ""])
+                print(f"WAARSCHUWING: Wikidata-item {ids[naam]} voor '{naam}' wijkt sterk af van "
+                      f"onze gegevens en is niet gebruikt", file=sys.stderr)
+                wd = None
         rij = {"Filosoof": naam, "wikidata_id": ids.get(naam, ""),
                "wikidata_label": wd["label"] if wd else "", "bronnen": [],
                "opmerking": " | ".join(wd["opmerkingen"]) if wd else ""}
@@ -323,7 +435,7 @@ def stel_personen_samen(namen, ids, g, fallback, varianten=None):
 
         if fb is not None and fb["opmerking"]:
             rij["opmerking"] = " | ".join(x for x in (rij["opmerking"], fb["opmerking"]) if x)
-        rij["bronnen"] = "; ".join(rij["bronnen"]) or "wikidata"
+        rij["bronnen"] = "; ".join(rij["bronnen"]) or ("wikidata" if wd else "geen")
         rijen.append(rij)
     return pd.DataFrame(rijen), pd.DataFrame(
         controle, columns=["Filosoof", "Veld", "Wikidata", "Handmatig", "Verschil"])
@@ -523,6 +635,60 @@ def schrijf_html(selecties, extra, pad, bron_tekst):
 
 
 # --------------------------------------------------------------------------- #
+def toon_overzicht(ids_tabel, controle):
+    """Schrijft op wat jij nog moet nakijken: in het logboek en in de samenvatting van de Action."""
+    def link(q):
+        return f"[{q}](https://www.wikidata.org/wiki/{q})" if q else ""
+
+    def cel(t):
+        return str(t).replace("|", "/").replace("\n", " ")
+
+    zonder_koppeling = ids_tabel[ids_tabel["wikidata_id"] == ""]
+    nog_te_controleren = ids_tabel[(ids_tabel["wikidata_id"] != "")
+                                   & (ids_tabel["gecontroleerd"] != "ja")]
+    afgewezen = controle[controle["Veld"].str.startswith("Wikidata-gegevens afgewezen")]
+
+    blokken = []
+    if len(zonder_koppeling):
+        regels = ["### Geen koppeling gemaakt", "",
+                  "Zet bij een juiste gok het Q-nummer in `wikidata_id` (data/wikidata_ids.csv), "
+                  "of zoek zelf het juiste item op Wikidata.", "",
+                  "| Filosoof | Reden | Beste gok | Omschrijving |", "|---|---|---|---|"]
+        regels += [f"| {cel(r.Filosoof)} | {r.status} | {link(r.kandidaat_id)} "
+                   f"{cel(r.wikidata_label)} | {cel(r.omschrijving)} |"
+                   for r in zonder_koppeling.itertuples()]
+        blokken.append("\n".join(regels))
+    if len(afgewezen):
+        regels = ["### Wikidata-gegevens afgewezen (levensjaren wijken sterk af)", "",
+                  "Waarschijnlijk is de verkeerde persoon gekoppeld. Zet in "
+                  "data/wikidata_ids.csv het juiste Q-nummer bij `wikidata_id` en `gecontroleerd` "
+                  "op `ja`. Klopt Wikidata wel en onze eigen gegevens niet? Zet dan alleen "
+                  "`gecontroleerd` op `ja`.", "",
+                  "| Filosoof | Wikidata | Eigen gegevens |", "|---|---|---|"]
+        regels += [f"| {cel(r.Filosoof)} | {cel(r.Wikidata)} | {cel(r.Handmatig)} |"
+                   for r in afgewezen.itertuples()]
+        blokken.append("\n".join(regels))
+    kort = "\n\n".join(blokken)
+    if kort:
+        print("\n" + kort + "\n", file=sys.stderr)
+
+    if len(nog_te_controleren):
+        regels = [f"### Automatisch gekoppeld, nog niet door jou gecontroleerd "
+                  f"({len(nog_te_controleren)})", "",
+                  "Klopt de koppeling? Zet `gecontroleerd` op `ja` in data/wikidata_ids.csv; "
+                  "dan blijft ze vastliggen en verdwijnt ze van deze lijst.", "",
+                  "| Filosoof | Wikidata | Omschrijving |", "|---|---|---|"]
+        regels += [f"| {cel(r.Filosoof)} | {link(r.wikidata_id)} {cel(r.wikidata_label)} "
+                   f"| {cel(r.omschrijving)} |" for r in nog_te_controleren.itertuples()]
+        blokken.append("\n".join(regels))
+        print(f"{len(nog_te_controleren)} automatische koppelingen wachten op jouw controle "
+              f"(zie de samenvatting van de run, of data/wikidata_ids.csv).")
+    pad = os.environ.get("GITHUB_STEP_SUMMARY")
+    if pad and blokken:
+        with open(pad, "a", encoding="utf-8") as f:
+            f.write("## Te controleren\n\n" + "\n\n".join(blokken) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -534,18 +700,21 @@ def main():
     ap.add_argument("--uitvoer", type=Path, default=ROOT / "docs" / "index.html")
     args = ap.parse_args()
 
-    rijen = pd.read_csv(CSV_FILOSOFEN, dtype=str, keep_default_na=False)
+    rijen = lees_csv(CSV_FILOSOFEN)
     rijen["Filosoof"] = rijen["Filosoof"].str.strip()
     rijen = rijen[rijen["Filosoof"] != ""].copy()
     if "Jaar" not in rijen.columns:
         rijen["Jaar"] = "Onbekend"
     rijen["Jaar"] = rijen["Jaar"].str.strip().replace("", "Onbekend")
     namen = list(dict.fromkeys(rijen["Filosoof"]))
-    fallback = pd.read_csv(CSV_FALLBACK, dtype=str, keep_default_na=False).set_index("Filosoof")
+    fallback = lees_csv(CSV_FALLBACK).set_index("Filosoof")
     jaren = sorted(set(rijen["Jaar"]), key=jaar_sleutel)
     print(f"{len(rijen)} regels, {len(namen)} verschillende namen, jaren: {', '.join(jaren)}")
 
-    ids = bepaal_ids(namen, args.offline)
+    verwacht = {n: (int(fallback.loc[n, "geboortejaar"]), int(fallback.loc[n, "sterfjaar"]))
+                for n in namen if n in fallback.index}
+    ids, ids_tabel = bepaal_ids(namen, args.offline, verwacht)
+    vertrouwd = set(ids_tabel.loc[ids_tabel["gecontroleerd"] == "ja", "Filosoof"])
 
     # Naamvarianten die naar hetzelfde Wikidata-item wijzen samenvoegen.
     eerste_naam, canon = {}, {}
@@ -564,10 +733,12 @@ def main():
     ids_canon = {c: ids[c] for c in uniek_namen if c in ids}
 
     g = haal_rdf(set(ids.values()), args.refresh, args.offline) if ids else Graph()
-    personen, controle = stel_personen_samen(uniek_namen, ids_canon, g, fallback, varianten)
+    personen, controle = stel_personen_samen(uniek_namen, ids_canon, g, fallback, varianten,
+                                                   vertrouwd)
     controle = pd.concat([controle, pd.DataFrame(samengevoegd, columns=controle.columns)],
                          ignore_index=True)
     controle.to_csv(CSV_CONTROLE, index=False)
+    toon_overzicht(ids_tabel, controle)
 
     uit_wikidata = (personen["bronnen"] == "wikidata").sum()
     print(f"{uit_wikidata}/{len(personen)} personen volledig uit Wikidata; "
