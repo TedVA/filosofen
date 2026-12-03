@@ -9,7 +9,7 @@ automatisch en publiceert hem op GitHub Pages.
 
 | Bestand | Inhoud |
 |---|---|
-| `data/filosofen.csv` | **Invoer.** Eén regel per voorkomen: `Filosoof`, `Subdiscipline`. Een filosoof die vaker voorkomt staat op meerdere regels (dat bepaalt de frequentie in de grafieken). |
+| `data/filosofen.csv` | **Invoer.** Eén regel per voorkomen: `Filosoof`, `Jaar`. Een filosoof die vaker voorkomt (ook binnen hetzelfde jaar) staat op meerdere regels; dat bepaalt de frequentie in de grafieken. Andere kolommen, zoals een oude `Subdiscipline`, worden genegeerd. |
 | `data/wikidata_ids.csv` | Q-nummer per filosoof. Wordt automatisch aangevuld. Klopt een koppeling niet? Pas het Q-nummer hier aan en zet bij `bron` het woord `handmatig`; het script overschrijft dat nooit. |
 | `data/wikidata.ttl` | Gecachte RDF uit Wikidata (Turtle). Zo is de bouw herhaalbaar en kun je zien waar de gegevens vandaan komen. |
 | `data/fallback_handmatig.csv` | Eerder met de hand verzamelde gegevens. Wordt alleen gebruikt als Wikidata een waarde mist. |
@@ -42,7 +42,29 @@ export WIKIDATA_USER_AGENT="filosofen-visualisatie/1.0 (https://github.com/jouw-
 4. Heeft Wikidata meerdere gelijkwaardige jaartallen (bijvoorbeeld bij Erasmus), dan wordt het
    **gemiddelde** genomen. Afgekeurde (deprecated) waarden tellen niet mee.
 
-De subdiscipline staat niet in Wikidata en blijft een eigen keuze in `filosofen.csv`.
+
+## Meerdere jaren
+
+Voeg lijsten van andere jaren toe door ze onder de bestaande regels in `data/filosofen.csv` te
+plakken, met het juiste jaartal in de kolom `Jaar`:
+
+```
+Filosoof,Jaar
+Mary Wollstonecraft,2026
+Blaise Pascal,2025
+```
+
+Bij meer dan één jaar komt bovenaan de pagina een keuzemenu: **Alle jaren** of één jaar. Kaart,
+staafdiagram en tijdlijn volgen de keuze. Bij "Alle jaren" is het staafdiagram per jaar
+gekleurd. Onderaan staat een grafiek met het aantal verschillende filosofen per jaar, en hoeveel
+daarvan al in een eerder jaar voorkwamen.
+
+- Verschillende spellingen van dezelfde filosoof die naar hetzelfde Wikidata-item wijzen, worden
+  samengevoegd. Dat staat in `data/controle.csv` ("Naamvariant samengevoegd").
+- Met `python build.py --telling jaren` telt een filosoof één keer per jaar, ongeacht hoe vaak die in
+  dat jaar op de lijst staat.
+- Mist Wikidata het geboorte- of sterfjaar van een nieuwe filosoof, dan ontbreekt die in de
+  tijdlijn (het script waarschuwt hiervoor). Vul het aan in `data/fallback_handmatig.csv`.
 
 ## Een filosoof toevoegen
 
