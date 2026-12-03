@@ -1,0 +1,4 @@
+pandas>=2.0
+plotly>=5.18
+rdflib>=7.0
+requests>=2.31
