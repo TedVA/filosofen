@@ -9,7 +9,6 @@ Gebruik:
     python build.py             # gebruikt de cache; haalt alleen op wat ontbreekt
     python build.py --refresh   # haalt alles opnieuw op bij Wikidata
     python build.py --offline   # geen internet; alleen cache + fallback
-    python build.py --telling jaren   # elk verschillend jaar telt één keer (standaard: elke regel)
 """
 import argparse
 import math
@@ -18,7 +17,6 @@ import re
 import sys
 import time
 from datetime import date
-from html import escape
 from pathlib import Path
 
 import pandas as pd
@@ -281,13 +279,11 @@ def afstand_km(lat1, lon1, lat2, lon2):
     return 12742 * math.asin(math.sqrt(a))
 
 
-def stel_personen_samen(namen, ids, g, fallback, varianten=None):
+def stel_personen_samen(namen, ids, g, fallback):
     """Combineert Wikidata en fallback tot één rij per filosoof, plus een controlelijst."""
     rijen, controle = [], []
     for naam in namen:
-        bron_naam = next((v for v in (varianten or {}).get(naam, [naam])
-                          if v in fallback.index), None)
-        fb = fallback.loc[bron_naam] if bron_naam else None
+        fb = fallback.loc[naam] if naam in fallback.index else None
         wd = wikidata_gegevens(g, ids[naam]) if naam in ids else None
         wd = wd if wd and wd["label"] else None
         rij = {"Filosoof": naam, "wikidata_id": ids.get(naam, ""),
@@ -332,33 +328,18 @@ def stel_personen_samen(namen, ids, g, fallback, varianten=None):
 # --------------------------------------------------------------------------- #
 # Grafieken
 # --------------------------------------------------------------------------- #
-ALLE = "Alle jaren"
-# Kleurenblind-vriendelijk (Okabe-Ito), per jaar vast zodat een jaar overal dezelfde kleur heeft
-KLEUREN_JAAR = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#D55E00",
-                "#56B4E9", "#F0E442", "#999999", "#8c564b", "#17becf"]
-
-
-def jaar_sleutel(j):
-    return (0, int(j)) if str(j).isdigit() else (1, str(j))
-
-
-def maak_figuren(df, label, jaren, telling):
-    """Kaart, staafdiagram en tijdlijn voor één selectie (df = de regels van die selectie)."""
+def maak_figuren(df):
+    """df: één rij per regel in filosofen.csv, met alle gegevens erbij."""
     df = df.copy()
-    meerdere = len(jaren) > 1
-    suffix = (f" – {label.lower() if label == ALLE else label}") if meerdere else ""
-    # Wat telt als 'één keer voorkomen': elke regel, of elk verschillend jaar.
-    tel = df.drop_duplicates(["Filosoof", "Jaar"]) if telling == "jaren" else df
-    aantallen = tel.groupby("Filosoof").size()
-    df["Aantal"] = df["Filosoof"].map(aantallen)
+    df["Aantal"] = df.groupby("Filosoof")["Filosoof"].transform("count")
     uniek = df.drop_duplicates("Filosoof")
 
     # 1. Kaart
     def laag(plaats, breed, lang, naam, kleur):
-        d = (tel.dropna(subset=[breed, lang]).groupby([plaats, breed, lang])
-                .agg(Rijen=("Filosoof", "size"),
-                     Filosofen=("Filosoof", lambda s: "<br>".join(sorted(set(s)))))
-                .reset_index())
+        d = (df.dropna(subset=[breed, lang]).groupby([plaats, breed, lang])
+               .agg(Rijen=("Filosoof", "size"),
+                    Filosofen=("Filosoof", lambda s: "<br>".join(sorted(set(s)))))
+               .reset_index())
         return go.Scattergeo(
             lat=d[breed], lon=d[lang], name=naam, mode="markers",
             marker=dict(size=6 + 5 * d["Rijen"] ** 0.7, color=kleur, opacity=0.75,
@@ -376,41 +357,22 @@ def maak_figuren(df, label, jaren, telling):
                       countrycolor="#bbbbbb", showland=True, landcolor="#f1efe9",
                       showocean=True, oceancolor="#e3eef6")
     kaart.update_layout(
-        title="Geboorteplaatsen (blauw) en sterfplaatsen (rood)" + suffix,
+        title="Geboorteplaatsen (blauw) en sterfplaatsen (rood) van de filosofen",
         height=620, margin=dict(l=10, r=10, t=60, b=10),
         legend=dict(orientation="h", y=0.02, x=0.02))
 
-    # 2. Staafdiagram (bij 'alle jaren' gestapeld per jaar)
-    totaal = uniek.set_index("Filosoof")["Aantal"]
-    volgorde = sorted(totaal.index, key=lambda n: (totaal[n], n))
-    staaf = go.Figure()
-    if label == ALLE and meerdere:
-        for i, j in enumerate(jaren):  # jaren staan chronologisch
-            per_jaar = tel[tel["Jaar"] == j].groupby("Filosoof").size()
-            if per_jaar.empty:
-                continue
-            staaf.add_bar(y=per_jaar.index, x=per_jaar.values, orientation="h", name=str(j),
-                          marker_color=KLEUREN_JAAR[i % len(KLEUREN_JAAR)],
-                          hovertemplate="<b>%{y}</b><br>" + str(j) + ": %{x}x<extra></extra>")
-        staaf.add_scatter(y=volgorde, x=[totaal[n] for n in volgorde], mode="text",
-                          text=[str(totaal[n]) for n in volgorde], textposition="middle right",
-                          showlegend=False, hoverinfo="skip")
-        staaf.update_layout(barmode="stack", legend_title_text="Jaar")
-    else:
-        staaf.add_bar(y=volgorde, x=[totaal[n] for n in volgorde], orientation="h",
-                      text=[totaal[n] for n in volgorde], textposition="outside",
-                      marker_color="#2c5f8a")
-    staaf.update_yaxes(categoryorder="array", categoryarray=volgorde)
-    staaf.update_layout(
-        title="Hoe vaak komt elke filosoof voor?" + suffix,
-        height=max(500, 22 * len(volgorde)),
-        xaxis_title=("Aantal verschillende jaren" if telling == "jaren"
-                     else "Aantal keer in de lijst(en)"),
-        xaxis=dict(dtick=1), margin=dict(l=10, r=30, t=60, b=40))
+    # 2. Staafdiagram
+    a = uniek[["Filosoof", "Aantal"]].sort_values(["Aantal", "Filosoof"],
+                                                 ascending=[True, False])
+    staaf = go.Figure(go.Bar(y=a["Filosoof"], x=a["Aantal"], orientation="h",
+                             text=a["Aantal"], textposition="outside",
+                             marker_color="#2c5f8a"))
+    staaf.update_layout(title="Hoe vaak komt elke filosoof voor in het bestand?",
+                        height=max(500, 22 * len(a)), xaxis_title="Aantal keer in het bestand",
+                        xaxis=dict(dtick=1), margin=dict(l=10, r=30, t=60, b=40))
 
-    # 3. Tijdlijn (filosofen zonder geboorte- of sterfjaar ontbreken hier)
-    t = uniek.dropna(subset=["Geboortejaar", "Sterfjaar"]).sort_values(
-        "Geboortejaar", ascending=False)
+    # 3. Tijdlijn
+    t = uniek.sort_values("Geboortejaar", ascending=False)
     levens = (t["Geboortejaar"].astype(int).astype(str) + " – "
               + t["Sterfjaar"].astype(int).astype(str))
     tijd = go.Figure(go.Bar(
@@ -418,65 +380,27 @@ def maak_figuren(df, label, jaren, telling):
         orientation="h",
         marker=dict(color=t["Aantal"],
                     colorscale=[[0, "#c5cdd6"], [0.15, "#f4c36b"], [1, "#b2182b"]],
-                    cmin=1, cmax=max(2, t["Aantal"].max()) if len(t) else 2,
+                    cmin=1, cmax=t["Aantal"].max(),
                     line=dict(width=0.5, color="#555555"),
-                    colorbar=dict(title="Aantal keer<br>voorgekomen", dtick=1, tickformat="d")),
+                    colorbar=dict(title="Aantal keer<br>in bestand")),
         customdata=pd.concat([levens, t["Aantal"]], axis=1).values,
         hovertemplate="<b>%{y}</b><br>%{customdata[0]}<br>"
                       "Komt %{customdata[1]}x voor<extra></extra>"))
-    tijd.update_layout(title="Tijdlijn van de filosofen (kleur = hoe vaak ze voorkomen)" + suffix,
+    tijd.update_layout(title="Tijdlijn van de filosofen (kleur = hoe vaak ze voorkomen)",
                        height=max(600, 22 * len(t)),
                        xaxis=dict(title="Jaar", gridcolor="#e5e5e5"),
                        yaxis=dict(type="category"), plot_bgcolor="white",
                        margin=dict(l=10, r=10, t=60, b=40))
     for f in (kaart, staaf, tijd):
         f.update_layout(autosize=True, width=None)
-    return [kaart, staaf, tijd]
+    return kaart, staaf, tijd
 
 
-def maak_overzicht(df, jaren):
-    """Per jaar: hoeveel verschillende filosofen, en hoeveel daarvan al eerder voorkwamen."""
-    gezien, nieuw, herhaald = set(), [], []
-    for j in jaren:
-        namen = set(df.loc[df["Jaar"] == j, "Filosoof"])
-        nieuw.append(len(namen - gezien))
-        herhaald.append(len(namen & gezien))
-        gezien |= namen
-    f = go.Figure([
-        go.Bar(x=[str(j) for j in jaren], y=nieuw, name="Nieuw (niet in een eerder jaar)",
-               marker_color="#2c5f8a"),
-        go.Bar(x=[str(j) for j in jaren], y=herhaald, name="Ook in een eerder jaar",
-               marker_color="#e8a33d")])
-    f.update_layout(barmode="stack", title="Verschillende filosofen per jaar",
-                    xaxis=dict(type="category", title="Jaar"),
-                    yaxis=dict(title="Aantal verschillende filosofen", dtick=1),
-                    plot_bgcolor="white", height=450, autosize=True, width=None,
-                    margin=dict(l=10, r=10, t=60, b=40), legend=dict(orientation="h", y=-0.25))
-    return f
-
-
-def schrijf_html(selecties, extra, pad, bron_tekst):
-    """selecties: [(label, [figuren])]; extra: losse figuren onder de selecties."""
-    config = {"responsive": True, "displaylogo": False}
-    eerste = True
-    blokken = []
-    for i, (label, figuren) in enumerate(selecties):
-        delen = []
-        for f in figuren:
-            delen.append("<section>" + f.to_html(
-                full_html=False, include_plotlyjs="cdn" if eerste else False,
-                config=config) + "</section>")
-            eerste = False
-        actief = " actief" if i == 0 else ""
-        blokken.append(f'<div class="selectie{actief}" data-index="{i}">{"".join(delen)}</div>')
-    extra_html = "".join("<section>" + f.to_html(
-        full_html=False, include_plotlyjs="cdn" if eerste else False, config=config)
-        + "</section>" for f in extra)
-    keuze = ""
-    if len(selecties) > 1:
-        opties = "".join(f'<option value="{i}">{escape(l)}</option>'
-                         for i, (l, _) in enumerate(selecties))
-        keuze = f'<p class="keuze"><label>Toon: <select id="jaar">{opties}</select></label></p>'
+def schrijf_html(figuren, pad, bron_tekst):
+    blokken = [f.to_html(full_html=False, include_plotlyjs="cdn" if i == 0 else False,
+                         config={"responsive": True, "displaylogo": False})
+               for i, f in enumerate(figuren)]
+    secties = "\n".join(f"<section>{b}</section>" for b in blokken)
     pad.parent.mkdir(parents=True, exist_ok=True)
     pad.write_text(f"""<!DOCTYPE html>
 <html lang="nl">
@@ -488,35 +412,12 @@ def schrijf_html(selecties, extra, pad, bron_tekst):
   body {{ font-family: Arial, Helvetica, sans-serif; margin: 0 auto; max-width: 1100px;
          padding: 16px; color: #222; background: #fff; }}
   section {{ margin-bottom: 48px; }}
-  .keuze select {{ font-size: 1rem; padding: 4px 8px; }}
-  .selecties {{ position: relative; }}
-  .selectie {{ position: absolute; top: 0; left: 0; width: 100%; height: 0;
-              overflow: hidden; visibility: hidden; }}
-  .selectie.actief {{ position: static; height: auto; overflow: visible; visibility: visible; }}
   footer {{ font-size: 0.85rem; color: #555; margin: 24px 0; }}
 </style>
 </head>
 <body>
-{keuze}
-<div class="selecties">{"".join(blokken)}</div>
-{extra_html}
+{secties}
 <footer>{bron_tekst}</footer>
-<script>
-(function () {{
-  var sel = document.getElementById('jaar');
-  if (!sel) return;
-  sel.addEventListener('change', function () {{
-    document.querySelectorAll('.selectie').forEach(function (b) {{
-      b.classList.toggle('actief', b.getAttribute('data-index') === sel.value);
-    }});
-    if (window.Plotly) {{
-      document.querySelectorAll('.selectie.actief .js-plotly-plot').forEach(function (g) {{
-        Plotly.Plots.resize(g);
-      }});
-    }}
-  }});
-}})();
-</script>
 </body>
 </html>
 """, encoding="utf-8")
@@ -528,63 +429,28 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--refresh", action="store_true", help="alles opnieuw ophalen")
     ap.add_argument("--offline", action="store_true", help="geen netwerk gebruiken")
-    ap.add_argument("--telling", choices=["regels", "jaren"], default="regels",
-                    help="'regels': elke regel telt mee (standaard); "
-                         "'jaren': elk verschillend jaar telt één keer")
     ap.add_argument("--uitvoer", type=Path, default=ROOT / "docs" / "index.html")
     args = ap.parse_args()
 
     rijen = pd.read_csv(CSV_FILOSOFEN, dtype=str, keep_default_na=False)
     rijen["Filosoof"] = rijen["Filosoof"].str.strip()
-    rijen = rijen[rijen["Filosoof"] != ""].copy()
-    if "Jaar" not in rijen.columns:
-        rijen["Jaar"] = "Onbekend"
-    rijen["Jaar"] = rijen["Jaar"].str.strip().replace("", "Onbekend")
+    rijen = rijen[rijen["Filosoof"] != ""]
     namen = list(dict.fromkeys(rijen["Filosoof"]))
     fallback = pd.read_csv(CSV_FALLBACK, dtype=str, keep_default_na=False).set_index("Filosoof")
-    jaren = sorted(set(rijen["Jaar"]), key=jaar_sleutel)
-    print(f"{len(rijen)} regels, {len(namen)} verschillende namen, jaren: {', '.join(jaren)}")
+    print(f"{len(rijen)} regels, {len(namen)} unieke filosofen")
 
     ids = bepaal_ids(namen, args.offline)
-
-    # Naamvarianten die naar hetzelfde Wikidata-item wijzen samenvoegen.
-    eerste_naam, canon = {}, {}
-    for naam in namen:
-        q = ids.get(naam)
-        canon[naam] = eerste_naam.setdefault(q, naam) if q else naam
-    varianten = {}
-    for n, c in canon.items():
-        varianten.setdefault(c, []).append(n)
-    samengevoegd = [[c, "Naamvariant samengevoegd", ids[n], n, ""]
-                    for n, c in canon.items() if n != c]
-    for rij in samengevoegd:
-        print(f"  Samengevoegd: '{rij[3]}' -> '{rij[0]}'")
-    rijen["Filosoof"] = rijen["Filosoof"].map(canon)
-    uniek_namen = list(dict.fromkeys(canon.values()))
-    ids_canon = {c: ids[c] for c in uniek_namen if c in ids}
-
     g = haal_rdf(set(ids.values()), args.refresh, args.offline) if ids else Graph()
-    personen, controle = stel_personen_samen(uniek_namen, ids_canon, g, fallback, varianten)
-    controle = pd.concat([controle, pd.DataFrame(samengevoegd, columns=controle.columns)],
-                         ignore_index=True)
+    personen, controle = stel_personen_samen(namen, ids, g, fallback)
     controle.to_csv(CSV_CONTROLE, index=False)
 
     uit_wikidata = (personen["bronnen"] == "wikidata").sum()
     print(f"{uit_wikidata}/{len(personen)} personen volledig uit Wikidata; "
-          f"{len(controle)} meldingen in {CSV_CONTROLE.name}")
-    zonder_jaren = personen[personen[["Geboortejaar", "Sterfjaar"]].isna().any(axis=1)]
-    for naam in zonder_jaren["Filosoof"]:
-        print(f"WAARSCHUWING: {naam} heeft geen geboorte- of sterfjaar en ontbreekt in de "
-              f"tijdlijn (vul aan in {CSV_FALLBACK.name})", file=sys.stderr)
+          f"{len(controle)} verschillen met handmatige gegevens (zie {CSV_CONTROLE.name})")
 
     df = rijen.merge(personen.drop(columns=["bronnen"]), on="Filosoof", how="left")
-
-    selecties = [(ALLE, maak_figuren(df, ALLE, jaren, args.telling))]
-    if len(jaren) > 1:
-        for j in sorted(jaren, key=jaar_sleutel, reverse=True):
-            selecties.append((j, maak_figuren(df[df["Jaar"] == j], j, jaren, args.telling)))
-    extra = [maak_overzicht(df, jaren)] if len(jaren) > 1 else []
-    schrijf_html(selecties, extra, args.uitvoer,
+    df = df.dropna(subset=["Geboortejaar", "Sterfjaar"])
+    schrijf_html(maak_figuren(df), args.uitvoer,
                  f"Gegevens: <a href='https://www.wikidata.org'>Wikidata</a> (CC0), "
                  f"waar nodig aangevuld met handmatige gegevens. Gebouwd op {date.today():%d-%m-%Y}.")
     print(f"Geschreven: {args.uitvoer}")
