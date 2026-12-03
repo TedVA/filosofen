@@ -10,7 +10,7 @@ automatisch en publiceert hem op GitHub Pages.
 | Bestand | Inhoud |
 |---|---|
 | `data/filosofen.csv` | **Invoer.** Eén regel per voorkomen: `Filosoof`, `Jaar`. Een filosoof die vaker voorkomt (ook binnen hetzelfde jaar) staat op meerdere regels; dat bepaalt de frequentie in de grafieken. Andere kolommen, zoals een oude `Subdiscipline`, worden genegeerd. |
-| `data/wikidata_ids.csv` | Q-nummer per filosoof. Wordt automatisch aangevuld. Klopt een koppeling niet? Pas het Q-nummer hier aan en zet bij `bron` het woord `handmatig`; het script overschrijft dat nooit. |
+| `data/wikidata_ids.csv` | Q-nummer per filosoof, met een omschrijving uit Wikidata, de kolom `gecontroleerd` (`ja` = door jou vastgezet; het script verandert dat nooit) en `status`. Zie hieronder. |
 | `data/wikidata.ttl` | Gecachte RDF uit Wikidata (Turtle). Zo is de bouw herhaalbaar en kun je zien waar de gegevens vandaan komen. |
 | `data/fallback_handmatig.csv` | Eerder met de hand verzamelde gegevens. Wordt alleen gebruikt als Wikidata een waarde mist. |
 | `data/controle.csv` | **Uitvoer.** Verschillen tussen Wikidata en de handmatige gegevens (jaar verschilt, plaats meer dan 100 km uit elkaar). Bekijk dit om foute koppelingen te vinden. |
@@ -33,8 +33,8 @@ export WIKIDATA_USER_AGENT="filosofen-visualisatie/1.0 (https://github.com/jouw-
 
 ## Zo werkt het ophalen
 
-1. Voor elke naam zoekt het script kandidaten via de Wikidata-API en kiest de **mens** met de
-   meeste Wikipedia-artikelen. Het resultaat komt in `data/wikidata_ids.csv`.
+1. Voor elke naam zoekt het script kandidaten via de Wikidata-API en kiest de beste (zie
+   "Verkeerde koppelingen voorkomen"). Het resultaat komt in `data/wikidata_ids.csv`.
 2. Eén SPARQL `CONSTRUCT`-query haalt voor alle Q-nummers de RDF op: geboorte- en
    sterfdatum (met rang van de statements), geboorte- en sterfplaats, hun coördinaten
    (P625) en land.
@@ -42,6 +42,29 @@ export WIKIDATA_USER_AGENT="filosofen-visualisatie/1.0 (https://github.com/jouw-
 4. Heeft Wikidata meerdere gelijkwaardige jaartallen (bijvoorbeeld bij Erasmus), dan wordt het
    **gemiddelde** genomen. Afgekeurde (deprecated) waarden tellen niet mee.
 
+
+## Verkeerde koppelingen voorkomen
+
+Namen zijn dubbelzinnig (Mary Wollstonecraft wordt ook gevonden als Mary Shelley, en er zijn
+meerdere personen met de naam Elisabeth van Bohemen). Daarom werkt het ophalen in lagen:
+
+1. **Slimme keuze.** Kandidaten worden gerangschikt op: levensjaren die passen bij
+   `data/fallback_handmatig.csv` (als die persoon daar staat), is volgens Wikidata filosoof,
+   label is precies de gezochte naam, aantal Wikipedia-artikelen. Is de keuze niet duidelijk
+   (`ambigu`, `geen_filosoof`, `afwijkende_jaren`, `niet_gevonden`), dan wordt **geen**
+   koppeling gemaakt. De beste gok staat dan in `kandidaat_id`.
+2. **Vangnet op de gegevens.** Wijken de levensjaren uit Wikidata meer dan 5 jaar af van onze eigen
+   gegevens, dan worden de Wikidata-gegevens van die persoon niet gebruikt en komt er een melding in
+   `data/controle.csv`.
+3. **Vastzetten.** Zet `gecontroleerd` op `ja` bij een koppeling die je hebt nagekeken: het script
+   verandert die nooit meer, en vertrouwt dan ook Wikidata boven onze eigen gegevens.
+4. **Overzicht.** Na elke bouw staat in de samenvatting van de run (Actions → de run → Summary)
+   wat je nog moet nakijken: koppelingen die niet gelukt zijn, afgewezen gegevens, en
+   automatische koppelingen die je nog niet hebt gecontroleerd, met een link naar het
+   Wikidata-item.
+
+Een koppeling corrigeren of aanvullen: zet het juiste Q-nummer in `wikidata_id` in
+`data/wikidata_ids.csv`. Het script zet `gecontroleerd` dan zelf op `ja`.
 
 ## Meerdere jaren
 
