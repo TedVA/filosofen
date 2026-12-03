@@ -15,6 +15,7 @@ import math
 import os
 import re
 import sys
+import time
 from datetime import date
 from pathlib import Path
 
@@ -34,9 +35,12 @@ CSV_CONTROLE = DATA / "controle.csv"
 SPARQL_URL = "https://query.wikidata.org/sparql"
 API_URL = "https://www.wikidata.org/w/api.php"
 # Wikimedia vraagt om een herkenbare User-Agent met contactgegevens.
+# In GitHub Actions wordt de repository automatisch ingevuld.
 USER_AGENT = os.environ.get(
     "WIKIDATA_USER_AGENT",
-    "filosofen-visualisatie/1.0 (https://github.com/tedva/filosofen)")
+    "filosofen-visualisatie/1.0 (https://github.com/"
+    + os.environ.get("GITHUB_REPOSITORY", "lokaal-gebruik") + ")")
+MAX_POGINGEN = 6
 
 WD = Namespace("http://www.wikidata.org/entity/")
 WDT = Namespace("http://www.wikidata.org/prop/direct/")
@@ -58,40 +62,76 @@ def _sessie():
     return s
 
 
+def _verzoek(sessie, methode, url, **kw):
+    """HTTP-verzoek met herhaalpogingen bij overbelasting (429) en serverfouten (5xx)."""
+    kw.setdefault("timeout", 120)
+    r, fout = None, None
+    for poging in range(1, MAX_POGINGEN + 1):
+        try:
+            r = sessie.request(methode, url, **kw)
+            fout = None
+            if r.status_code < 400:
+                return r
+            if r.status_code not in (429, 500, 502, 503, 504):
+                break
+            reden = f"HTTP {r.status_code}"
+        except requests.RequestException as e:
+            r, fout = None, str(e)
+            reden = fout
+        if poging < MAX_POGINGEN:
+            wacht = min(60, 5 * 2 ** (poging - 1))
+            if r is not None and r.headers.get("Retry-After", "").isdigit():
+                wacht = max(wacht, int(r.headers["Retry-After"]))
+            print(f"  Poging {poging} mislukt ({reden}); {wacht}s wachten...", file=sys.stderr)
+            time.sleep(wacht)
+    if r is not None:
+        print(f"FOUT {r.status_code} van {url}:\n{r.text[:500]}", file=sys.stderr)
+        r.raise_for_status()
+    raise RuntimeError(f"Verzoek aan {url} mislukt: {fout}")
+
+
 def zoek_kandidaten(sessie, naam):
     """Zoekt Q-nummers bij een naam (labels en aliassen, eerst NL dan EN)."""
     ids = []
     for taal in TAAL_VOORKEUR:
-        r = sessie.get(API_URL, timeout=60, params={
+        r = _verzoek(sessie, "GET", API_URL, params={
             "action": "wbsearchentities", "search": naam, "language": taal,
             "uselang": taal, "type": "item", "limit": 10, "format": "json"})
-        r.raise_for_status()
         for hit in r.json().get("search", []):
             if hit["id"] not in ids:
                 ids.append(hit["id"])
+        time.sleep(0.3)
     return ids
 
 
-def kies_mens(sessie, kandidaten):
-    """Kiest onder de kandidaten de mens met de meeste Wikipedia-artikelen."""
-    if not kandidaten:
-        return None
-    waarden = " ".join(f"wd:{q}" for q in kandidaten)
+def kies_mensen(sessie, kandidaten_per_naam):
+    """Kiest per naam de mens met de meeste Wikipedia-artikelen (één SPARQL-aanvraag)."""
+    alle = sorted({q for lijst in kandidaten_per_naam.values() for q in lijst})
+    if not alle:
+        return {}
+    waarden = " ".join(f"wd:{q}" for q in alle)
     q = f"""PREFIX wd: <{WD}> PREFIX wdt: <{WDT}> PREFIX wikibase: <{WIKIBASE}>
     PREFIX rdfs: <{RDFS}>
     SELECT ?item ?label ?links WHERE {{
       VALUES ?item {{ {waarden} }}
       ?item wdt:P31 wd:Q5 ; wikibase:sitelinks ?links .
       OPTIONAL {{ ?item rdfs:label ?label . FILTER(LANG(?label) IN ("nl","en")) }}
-    }} ORDER BY DESC(?links)"""
-    r = sessie.post(SPARQL_URL, data={"query": q, "format": "json"}, timeout=120,
-                    headers={"Accept": "application/sparql-results+json"})
-    r.raise_for_status()
-    rijen = r.json()["results"]["bindings"]
-    if not rijen:
-        return None
-    eerste = rijen[0]
-    return eerste["item"]["value"].rsplit("/", 1)[-1], eerste.get("label", {}).get("value", "")
+    }}"""
+    r = _verzoek(sessie, "POST", SPARQL_URL, data={"query": q, "format": "json"},
+                 headers={"Accept": "application/sparql-results+json"})
+    mensen = {}  # qid -> (aantal sitelinks, label)
+    for rij in r.json()["results"]["bindings"]:
+        qid = rij["item"]["value"].rsplit("/", 1)[-1]
+        label = rij.get("label", {})
+        if qid not in mensen or label.get("xml:lang") == "nl":
+            mensen[qid] = (int(rij["links"]["value"]), label.get("value", ""))
+    keuze = {}
+    for naam, lijst in kandidaten_per_naam.items():
+        mens = [(mensen[q][0], q) for q in lijst if q in mensen]
+        if mens:
+            qid = max(mens)[1]
+            keuze[naam] = (qid, mensen[qid][1])
+    return keuze
 
 
 def bepaal_ids(namen, offline):
@@ -106,12 +146,16 @@ def bepaal_ids(namen, offline):
     ontbreekt = [n for n in namen if n not in bekend]
     if ontbreekt and not offline:
         sessie = _sessie()
+        print(f"Wikidata-nummers zoeken voor {len(ontbreekt)} namen...")
+        kandidaten = {}
+        for naam in ontbreekt:
+            kandidaten[naam] = zoek_kandidaten(sessie, naam)
+        gekozen = kies_mensen(sessie, kandidaten)
         nieuw = []
         for naam in ontbreekt:
-            gevonden = kies_mens(sessie, zoek_kandidaten(sessie, naam))
-            if gevonden:
-                nieuw.append([naam, gevonden[0], gevonden[1], "automatisch"])
-                print(f"  {naam} -> {gevonden[0]} ({gevonden[1]})")
+            if naam in gekozen:
+                nieuw.append([naam, gekozen[naam][0], gekozen[naam][1], "automatisch"])
+                print(f"  {naam} -> {gekozen[naam][0]} ({gekozen[naam][1]})")
             else:
                 print(f"  WAARSCHUWING: geen Wikidata-item gevonden voor '{naam}'",
                       file=sys.stderr)
@@ -155,9 +199,9 @@ def haal_rdf(qids, refresh, offline):
     ontbreekt = [q for q in qids if (WD[q], RDFS.label, None) not in g]
     if (refresh or ontbreekt) and not offline:
         print(f"Wikidata ophalen als RDF ({len(qids)} personen)...")
-        r = _sessie().post(SPARQL_URL, data={"query": construct_query(sorted(qids))},
-                           headers={"Accept": "text/turtle"}, timeout=180)
-        r.raise_for_status()
+        r = _verzoek(_sessie(), "POST", SPARQL_URL,
+                     data={"query": construct_query(sorted(qids))},
+                     headers={"Accept": "text/turtle"}, timeout=180)
         g = Graph()
         g.parse(data=r.text, format="turtle")
         g.serialize(TTL_CACHE, format="turtle")
