@@ -13,7 +13,7 @@ on:
     - cron: "0 5 1 * *"   # elke 1e van de maand: gegevens vernieuwen
 
 permissions:
-  contents: read
+  contents: write   # nodig om de bijgewerkte gegevens terug te zetten
   pages: write
   id-token: write
 
@@ -35,6 +35,18 @@ jobs:
         env:
           WIKIDATA_USER_AGENT: "filosofen-visualisatie/1.0 (https://github.com/${{ github.repository }})"
         run: python build.py ${{ (github.event_name == 'schedule' || inputs.refresh) && '--refresh' || '' }}
+      - name: Gegevens terugzetten in de repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data
+          if git diff --cached --quiet; then
+            echo "Geen wijzigingen in data/"
+          else
+            git commit -m "Gegevens bijgewerkt door build"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
