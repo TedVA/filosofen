@@ -12,7 +12,7 @@ automatisch en publiceert hem op GitHub Pages.
 | `data/filosofen.csv` | **Invoer.** Eén regel per voorkomen: `Filosoof`, `Jaar`. Een filosoof die vaker voorkomt (ook binnen hetzelfde jaar) staat op meerdere regels; dat bepaalt de frequentie in de grafieken. Andere kolommen, zoals een oude `Subdiscipline`, worden genegeerd. |
 | `data/wikidata_ids.csv` | Q-nummer per filosoof, met een omschrijving uit Wikidata, de kolom `gecontroleerd` (`ja` = door jou vastgezet; het script verandert dat nooit) en `status`. Zie hieronder. |
 | `data/wikidata.ttl` | Gecachte RDF uit Wikidata (Turtle). Zo is de bouw herhaalbaar en kun je zien waar de gegevens vandaan komen. |
-| `data/fallback_handmatig.csv` | Eerder met de hand verzamelde gegevens. Wordt alleen gebruikt als Wikidata een waarde mist. |
+| `data/fallback_handmatig.csv` | Met de hand verzamelde gegevens (jaren, plaatsen, coördinaten, `gender`). Wordt alleen gebruikt als Wikidata een waarde mist, en dient als controle op Wikidata. |
 | `data/controle.csv` | **Uitvoer.** Verschillen tussen Wikidata en de handmatige gegevens (jaar verschilt, plaats meer dan 100 km uit elkaar). Bekijk dit om foute koppelingen te vinden. |
 | `docs/index.html` | **Uitvoer.** De pagina. |
 
@@ -42,6 +42,17 @@ export WIKIDATA_USER_AGENT="filosofen-visualisatie/1.0 (https://github.com/jouw-
 4. Heeft Wikidata meerdere gelijkwaardige jaartallen (bijvoorbeeld bij Erasmus), dan wordt het
    **gemiddelde** genomen. Afgekeurde (deprecated) waarden tellen niet mee.
 
+
+## Gender
+
+Het geslacht komt uit Wikidata (eigenschap P21): `Vrouw`, `Man`, `Anders` (elke andere waarde in
+Wikidata) of `Onbekend` (Wikidata heeft niets en `fallback_handmatig.csv` ook niet). De pagina
+toont twee taartdiagrammen die het keuzemenu volgen: het aantal **verschillende filosofen** en het
+aantal **keuzes** (elke regel in `filosofen.csv`; met `--telling jaren` telt een filosoof één keer per
+jaar). Verschilt Wikidata van `fallback_handmatig.csv`, dan staat dat in `data/controle.csv`.
+
+Een oude `data/wikidata.ttl` zonder gender wordt bij de volgende run automatisch opnieuw
+opgehaald (de cache heeft een versienummer).
 
 ## Verkeerde koppelingen voorkomen
 

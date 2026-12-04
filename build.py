@@ -25,8 +25,9 @@ from pathlib import Path
 
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 import requests
-from rdflib import RDFS, Graph, Namespace
+from rdflib import RDFS, Graph, Literal, Namespace, URIRef
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -57,6 +58,14 @@ ID_KOLOMMEN = ["Filosoof", "wikidata_id", "wikidata_label", "omschrijving",
                "gecontroleerd", "status", "kandidaat_id"]
 JAAR_MARGE = 5   # grotere afwijking in geboorte-/sterfjaar t.o.v. onze eigen gegevens = verdacht
 AMBIGU_VERHOUDING = 0.5  # tweede kandidaat met >= zoveel Wikipedia-artikelen als de eerste = ambigu
+# Versie van de RDF-cache. Verhogen als de CONSTRUCT-query meer gegevens ophaalt, zodat een
+# oude data/wikidata.ttl vanzelf opnieuw wordt opgehaald. (2 = met geslacht/gender, P21)
+CACHE_VERSIE = 2
+CACHE_ONDERWERP = URIRef("urn:filosofen:cache")
+CACHE_EIGENSCHAP = URIRef("urn:filosofen:versie")
+GENDER_QID = {"Q6581072": "Vrouw", "Q6581097": "Man"}   # alles anders in P21 = 'Anders'
+GENDER_VOLGORDE = ["Vrouw", "Man", "Anders", "Onbekend"]
+GENDER_KLEUR = {"Vrouw": "#E69F00", "Man": "#0072B2", "Anders": "#009E73", "Onbekend": "#999999"}
 MAX_AFSTAND_KM = 100  # groter verschil met de handmatige gegevens komt in controle.csv
 
 
@@ -73,7 +82,10 @@ def lees_csv(pad):
         except UnicodeDecodeError:
             regels.append(regel.decode("cp1252"))
     tekst = unicodedata.normalize("NFC", "\n".join(regels))
-    return pd.read_csv(io.StringIO(tekst), dtype=str, keep_default_na=False)
+    # Nederlandse Excel gebruikt een puntkomma als scheidingsteken; herken dat automatisch.
+    kop = regels[0] if regels else ""
+    sep = ";" if kop.count(";") > kop.count(",") else ","
+    return pd.read_csv(io.StringIO(tekst), dtype=str, keep_default_na=False, sep=sep)
 
 
 def _sessie():
@@ -271,7 +283,7 @@ def construct_query(qids):
     return f"""PREFIX wd: <{WD}> PREFIX wdt: <{WDT}> PREFIX p: <{P}> PREFIX ps: <{PS}>
 PREFIX wikibase: <{WIKIBASE}> PREFIX rdfs: <{RDFS}>
 CONSTRUCT {{
-  ?p rdfs:label ?pl ; p:P569 ?gs ; p:P570 ?os ; wdt:P19 ?gp ; wdt:P20 ?sp .
+  ?p rdfs:label ?pl ; p:P569 ?gs ; p:P570 ?os ; wdt:P19 ?gp ; wdt:P20 ?sp ; wdt:P21 ?gender .
   ?gs ps:P569 ?gsv ; wikibase:rank ?gsr .
   ?os ps:P570 ?osv ; wikibase:rank ?osr .
   ?plaats rdfs:label ?plaatslabel ; wdt:P625 ?coord ; wdt:P17 ?land .
@@ -283,6 +295,7 @@ CONSTRUCT {{
   UNION {{ ?p p:P570 ?os . ?os ps:P570 ?osv ; wikibase:rank ?osr . }}
   UNION {{ ?p wdt:P19 ?gp . }}
   UNION {{ ?p wdt:P20 ?sp . }}
+  UNION {{ ?p wdt:P21 ?gender . }}
   UNION {{ ?p (wdt:P19|wdt:P20) ?plaats .
            ?plaats rdfs:label ?plaatslabel . FILTER(LANG(?plaatslabel) IN ({taal})) }}
   UNION {{ ?p (wdt:P19|wdt:P20) ?plaats . ?plaats wdt:P625 ?coord . }}
@@ -297,13 +310,18 @@ def haal_rdf(qids, refresh, offline):
     if TTL_CACHE.exists():
         g.parse(TTL_CACHE, format="turtle")
     ontbreekt = [q for q in qids if (WD[q], RDFS.label, None) not in g]
-    if (refresh or ontbreekt) and not offline:
+    verouderd = len(g) > 0 and (CACHE_ONDERWERP, CACHE_EIGENSCHAP, Literal(CACHE_VERSIE)) not in g
+    if verouderd and offline:
+        print("Let op: de cache is van een oudere versie (zonder gender); draai eens zonder "
+              "--offline om hem te vernieuwen.")
+    if (refresh or ontbreekt or verouderd) and not offline:
         print(f"Wikidata ophalen als RDF ({len(qids)} personen)...")
         r = _verzoek(_sessie(), "POST", SPARQL_URL,
                      data={"query": construct_query(sorted(qids))},
                      headers={"Accept": "text/turtle"}, timeout=180)
         g = Graph()
         g.parse(data=r.text, format="turtle")
+        g.add((CACHE_ONDERWERP, CACHE_EIGENSCHAP, Literal(CACHE_VERSIE)))
         g.serialize(TTL_CACHE, format="turtle")
         print(f"  {len(g)} triples opgeslagen in {TTL_CACHE.name}")
     elif ontbreekt:
@@ -363,11 +381,22 @@ def _plaats(g, persoon, prop):
     return naam, float(m.group(2)), float(m.group(1))  # (naam, lat, lon)
 
 
+def _gender(g, persoon):
+    """'Vrouw', 'Man', 'Anders' (elke andere waarde in Wikidata) of None als er niets staat."""
+    waarden = {str(o).rsplit("/", 1)[-1] for o in g.objects(persoon, WDT.P21)}
+    if not waarden:
+        return None
+    if len(waarden) == 1:
+        return GENDER_QID.get(next(iter(waarden)), "Anders")
+    return "Anders"
+
+
 def wikidata_gegevens(g, qid):
     pers = WD[qid]
     gb, gb_opm = _jaren(g, pers, P.P569, PS.P569)
     st, st_opm = _jaren(g, pers, P.P570, PS.P570)
     return {"label": _label(g, pers), "geboortejaar": gb, "sterfjaar": st,
+            "gender": _gender(g, pers),
             "geboorte": _plaats(g, pers, WDT.P19), "sterf": _plaats(g, pers, WDT.P20),
             "opmerkingen": [o for o in (gb_opm and f"geboortejaar: {gb_opm}",
                                         st_opm and f"sterfjaar: {st_opm}") if o]}
@@ -432,6 +461,14 @@ def stel_personen_samen(namen, ids, g, fallback, varianten=None, vertrouwd=froze
                 km = afstand_km(w[1], w[2], h[1], h[2])
                 if km > MAX_AFSTAND_KM:
                     controle.append([naam, veld, w[0], h[0], f"{km:.0f} km"])
+
+        w = wd["gender"] if wd else None
+        h = (fb.get("gender") or None) if fb is not None else None
+        rij["Gender"] = w or h or "Onbekend"
+        if not w and h:
+            rij["bronnen"].append("Gender: handmatig")
+        if w and h and w != h:
+            controle.append([naam, "Gender", w, h, ""])
 
         if fb is not None and fb["opmerking"]:
             rij["opmerking"] = " | ".join(x for x in (rij["opmerking"], fb["opmerking"]) if x)
@@ -541,9 +578,34 @@ def maak_figuren(df, label, jaren, telling):
                        xaxis=dict(title="Jaar", gridcolor="#e5e5e5"),
                        yaxis=dict(type="category"), plot_bgcolor="white",
                        margin=dict(l=10, r=10, t=60, b=40))
-    for f in (kaart, staaf, tijd):
+    # 4. Gender: twee taartdiagrammen naast elkaar
+    def verdeling(serie):
+        n = serie.fillna("Onbekend").value_counts()
+        return [(k, int(n[k])) for k in GENDER_VOLGORDE if k in n.index]
+
+    tweede = ("Alle keuzes (elke regel)" if telling == "regels"
+              else "Alle keuzes (per jaar één keer)")
+    reeksen = [("Verschillende filosofen", verdeling(uniek["Gender"])),
+               (tweede, verdeling(tel["Gender"]))]
+    taart = make_subplots(rows=1, cols=2, specs=[[{"type": "domain"}, {"type": "domain"}]],
+                          subplot_titles=[f"{naam} (n = {sum(v for _, v in data)})"
+                                          for naam, data in reeksen])
+    for kolom, (naam, data) in enumerate(reeksen, start=1):
+        taart.add_trace(go.Pie(
+            labels=[k for k, _ in data], values=[v for _, v in data], sort=False,
+            marker=dict(colors=[GENDER_KLEUR[k] for k, _ in data],
+                        line=dict(color="white", width=2)),
+            texttemplate="%{value}<br>(%{percent:.0%})", textposition="inside",
+            hovertemplate="%{label}: %{value} (%{percent})<extra></extra>",
+            legendgroup="gender", showlegend=(kolom == 1), name=""), row=1, col=kolom)
+    taart.update_layout(title="Gender van de filosofen" + suffix, height=460,
+                        margin=dict(l=10, r=10, t=90, b=20),
+                        legend=dict(orientation="h", y=-0.02, x=0.5, xanchor="center"))
+
+    figuren = [kaart, staaf, tijd, taart]
+    for f in figuren:
         f.update_layout(autosize=True, width=None)
-    return [kaart, staaf, tijd]
+    return figuren
 
 
 def maak_overzicht(df, jaren):
@@ -747,6 +809,10 @@ def main():
     for naam in zonder_jaren["Filosoof"]:
         print(f"WAARSCHUWING: {naam} heeft geen geboorte- of sterfjaar en ontbreekt in de "
               f"tijdlijn (vul aan in {CSV_FALLBACK.name})", file=sys.stderr)
+
+    for naam in personen.loc[personen["Gender"] == "Onbekend", "Filosoof"]:
+        print(f"WAARSCHUWING: geen gender bekend voor {naam} (staat als 'Onbekend' in de "
+              f"taartdiagrammen; vul aan in {CSV_FALLBACK.name}, kolom gender)", file=sys.stderr)
 
     df = rijen.merge(personen.drop(columns=["bronnen"]), on="Filosoof", how="left")
 
