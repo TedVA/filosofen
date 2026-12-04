@@ -1,4 +1,5 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix ns1: <urn:filosofen:> .
 @prefix p: <http://www.wikidata.org/prop/> .
 @prefix ps: <http://www.wikidata.org/prop/statement/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -15,7 +16,8 @@ wd:Q101638 rdfs:label "Mary Wollstonecraft"@en,
     wdt:P19 wd:Q123219,
         wd:Q84 ;
     wdt:P20 wd:Q149573,
-        wd:Q84 .
+        wd:Q84 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q123041 rdfs:label "Germaine de Staël"@en,
         "Madame de Staël"@nl ;
@@ -24,7 +26,8 @@ wd:Q123041 rdfs:label "Germaine de Staël"@en,
     p:P570 wds:Q123041-F5477189-AD0B-4FF4-9FCA-29B8AC434070,
         wds:q123041-2F375775-0C39-48E7-A181-A8666A3F5E44 ;
     wdt:P19 wd:Q90 ;
-    wdt:P20 wd:Q90 .
+    wdt:P20 wd:Q90 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q1246390 rdfs:label "John Witherspoon"@en,
         "John Witherspoon"@nl ;
@@ -33,21 +36,24 @@ wd:Q1246390 rdfs:label "John Witherspoon"@en,
     p:P570 wds:Q1246390-EBDD7795-BFB6-494C-80C3-2C7E57E36332,
         wds:q1246390-3CA73233-3142-4E31-A0BE-DA41F122EA41 ;
     wdt:P19 wd:Q5559899 ;
-    wdt:P20 wd:Q20011474 .
+    wdt:P20 wd:Q20011474 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q1290 rdfs:label "Blaise Pascal"@en,
         "Blaise Pascal"@nl ;
     p:P569 wds:q1290-2A467274-CD69-4741-A63A-E33FBF847D7C ;
     p:P570 wds:q1290-2D4EE287-BB50-415C-AB43-DEAEAE239DDF ;
     wdt:P19 wd:Q111362759 ;
-    wdt:P20 wd:Q90 .
+    wdt:P20 wd:Q90 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q131149 rdfs:label "Henry David Thoreau"@en,
         "Henry David Thoreau"@nl ;
     p:P569 wds:q131149-C5DFB848-C3EC-4EE6-8D6C-775E308FB459 ;
     p:P570 wds:q131149-6BD3F227-3784-43ED-880A-86F0E4AD4B25 ;
     wdt:P19 wd:Q6948294 ;
-    wdt:P20 wd:Q523240 .
+    wdt:P20 wd:Q523240 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q131333 rdfs:label "George Eliot"@en,
         "George Eliot"@nl ;
@@ -56,14 +62,16 @@ wd:Q131333 rdfs:label "George Eliot"@en,
     p:P570 wds:Q131333-2452C5D9-5C31-4247-833F-3E44DFA4C0BE,
         wds:q131333-A38F60A7-E2E9-4525-BCF6-F81B08202C2E ;
     wdt:P19 wd:Q175632 ;
-    wdt:P20 wd:Q84 .
+    wdt:P20 wd:Q84 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q1375105 rdfs:label "François Hemsterhuis"@en,
         "Frans Hemsterhuis"@nl ;
     p:P569 wds:q1375105-858F01DE-0C83-42FF-809B-058A1CC1E491 ;
     p:P570 wds:q1375105-614DFCB5-826A-479D-9479-ABA0DCDE2472 ;
     wdt:P19 wd:Q41974 ;
-    wdt:P20 wd:Q36600 .
+    wdt:P20 wd:Q36600 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q1399 rdfs:label "Niccolò Machiavelli"@en ;
     p:P569 wds:Q1399-D51EBAC1-6D96-4169-8EB8-2F049E2DBFD0 ;
@@ -71,7 +79,8 @@ wd:Q1399 rdfs:label "Niccolò Machiavelli"@en ;
         wds:Q1399-c0305314-8252-4bc7-b47d-5c3695f536b0 ;
     wdt:P19 wd:Q2044 ;
     wdt:P20 wd:Q2044,
-        wd:Q2509922 .
+        wd:Q2509922 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q154959 rdfs:label "Hugo Grotius"@en,
         "Hugo de Groot"@nl ;
@@ -80,7 +89,8 @@ wd:Q154959 rdfs:label "Hugo Grotius"@en,
     p:P570 wds:Q154959-62ACA51B-CD7F-4A76-861B-A0DEA2E0369D,
         wds:q154959-F8A8366D-1696-432F-8C7E-2C49E7AE21EE ;
     wdt:P19 wd:Q690 ;
-    wdt:P20 wd:Q2861 .
+    wdt:P20 wd:Q2861 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q155547 rdfs:label "Johann Gottfried Herder"@en,
         "Johann Gottfried von Herder"@nl ;
@@ -89,13 +99,15 @@ wd:Q155547 rdfs:label "Johann Gottfried Herder"@en,
     p:P570 wds:Q155547-DDE0E7E0-EFEC-48FA-83C1-EECF794110D3,
         wds:q155547-96C1555D-7083-4596-8019-8893160E16ED ;
     wdt:P19 wd:Q139725 ;
-    wdt:P20 wd:Q3955 .
+    wdt:P20 wd:Q3955 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q15975 rdfs:label "Charles de Montesquieu"@nl ;
     p:P569 wds:q15975-193C5915-CB96-40AE-9DF9-DFB511069064 ;
     p:P570 wds:q15975-0C6F05FA-3F2B-45DA-8579-D2BEFFECD772 ;
     wdt:P19 wd:Q1859459 ;
-    wdt:P20 wd:Q90 .
+    wdt:P20 wd:Q90 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q181707 rdfs:label "Charles Fourier"@en,
         "Charles Fourier"@nl ;
@@ -104,14 +116,16 @@ wd:Q181707 rdfs:label "Charles Fourier"@en,
     p:P570 wds:Q181707-D0F57D35-95E8-4F36-82EF-563192347C66,
         wds:q181707-5AA71C5D-DA78-41B7-9BF2-5195C453F4E2 ;
     wdt:P19 wd:Q37776 ;
-    wdt:P20 wd:Q90 .
+    wdt:P20 wd:Q90 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q182128 rdfs:label "Giovanni Pico della Mirandola"@en,
         "Giovanni Pico della Mirandola"@nl ;
     p:P569 wds:q182128-00C58C5C-80A6-4A1C-B44F-BBC3FA124B57 ;
     p:P570 wds:q182128-3D43409D-2484-48FF-BABE-2F03FCFF4A44 ;
     wdt:P19 wd:Q100065 ;
-    wdt:P20 wd:Q2044 .
+    wdt:P20 wd:Q2044 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q183074 rdfs:label "Sor Juana Inés"@en,
         "Juana Inés de la Cruz"@nl ;
@@ -120,7 +134,8 @@ wd:Q183074 rdfs:label "Sor Juana Inés"@en,
         wds:Q183074-64900337-4a57-5666-95ac-3441713347bd ;
     p:P570 wds:Q183074-d3335c9d-4227-1359-ce3e-2656d15b4a77 ;
     wdt:P19 wd:Q3947701 ;
-    wdt:P20 wd:Q1489 .
+    wdt:P20 wd:Q1489 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q192315 rdfs:label "Pierre Gassendi"@en,
         "Pierre Gassendi"@nl ;
@@ -129,20 +144,23 @@ wd:Q192315 rdfs:label "Pierre Gassendi"@en,
     p:P570 wds:Q192315-E684ED88-D2AF-44EB-B4A7-C3F6F4509A42,
         wds:q192315-598F023A-CF3B-4293-A145-E24F08764BE6 ;
     wdt:P19 wd:Q865757 ;
-    wdt:P20 wd:Q90 .
+    wdt:P20 wd:Q90 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q19756233 rdfs:label "Josina Carolina van Lynden"@en,
         "Josina Carolina van Lynden"@nl ;
     p:P569 wds:Q19756233-141C8D90-046D-427F-9DE9-39DDD31B91CC ;
     p:P570 wds:Q19756233-310f517e-485a-1475-ed0a-9becc89e92c9 ;
-    wdt:P20 wd:Q727 .
+    wdt:P20 wd:Q727 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q206972 rdfs:label "Olympe de Gouges"@en,
         "Olympe de Gouges"@nl ;
     p:P569 wds:q206972-347433C8-4964-4B99-93A9-DB7D6CB8D31F ;
     p:P570 wds:q206972-EB6E08D3-19C3-4D1D-8F05-6092D3315431 ;
     wdt:P19 wd:Q172593 ;
-    wdt:P20 wd:Q90 .
+    wdt:P20 wd:Q90 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q214816 rdfs:label "Pierre Bayle"@en,
         "Pierre Bayle"@nl ;
@@ -151,47 +169,54 @@ wd:Q214816 rdfs:label "Pierre Bayle"@en,
     p:P570 wds:Q214816-58B92AC0-470B-4243-8388-DE6BE524B53A,
         wds:q214816-B97138FA-F7B7-405D-808C-76644E0EA0FB ;
     wdt:P19 wd:Q475374 ;
-    wdt:P20 wd:Q34370 .
+    wdt:P20 wd:Q34370 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q2196759 rdfs:label "Johannes Kinker"@en,
         "Johannes Kinker"@nl ;
     p:P569 wds:Q2196759-7F560900-932C-4C33-BDD2-705F3178EA8A ;
     p:P570 wds:Q2196759-DEC33465-3ABA-4D1D-9259-9F66A0B0CB09 ;
     wdt:P19 wd:Q2226170 ;
-    wdt:P20 wd:Q727 .
+    wdt:P20 wd:Q727 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q22670 rdfs:label "Friedrich Schiller"@en,
         "Friedrich Schiller"@nl ;
     p:P569 wds:q22670-271B02DE-780C-4B5F-9289-3058C6DD2EB0 ;
     p:P570 wds:q22670-6497D295-9DB8-415D-A489-31D149600BB2 ;
     wdt:P19 wd:Q61890 ;
-    wdt:P20 wd:Q3955 .
+    wdt:P20 wd:Q3955 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q2332520 p:P569 wds:Q2332520-EF13AFB3-C02E-436B-981B-8FD0D2A9D15E ;
     p:P570 wds:Q2332520-06BDE71F-9276-4B43-9778-B2DE0BD129D6 ;
     wdt:P19 wd:Q350 ;
-    wdt:P20 wd:Q84 .
+    wdt:P20 wd:Q84 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q234570 rdfs:label "Harriet Martineau"@en,
         "Harriet Martineau"@nl ;
     p:P569 wds:q234570-35BB6274-9384-4218-946A-2ADD02F21387 ;
     p:P570 wds:q234570-0B45C83C-B06A-4D74-B81E-30006422E5CA ;
     wdt:P19 wd:Q130191 ;
-    wdt:P20 wd:Q391805 .
+    wdt:P20 wd:Q391805 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q2359434 rdfs:label "Mary Astell"@en,
         "Mary Astell"@nl ;
     p:P569 wds:Q2359434-0CA9360D-F58D-45DA-B107-4985AB6A2E25 ;
     p:P570 wds:Q2359434-A130BDEF-07A2-4A9A-AF50-BE3AD62F9484 ;
     wdt:P19 wd:Q1425428 ;
-    wdt:P20 wd:Q84 .
+    wdt:P20 wd:Q84 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q240782 rdfs:label "Harriet Taylor Mill"@en,
-        "Harriet Taylor Mill dik bil"@nl ;
+        "Harriet Taylor Mill"@nl ;
     p:P569 wds:Q240782-A86F4D13-1EC1-4CDB-98BC-30CBA106BAA0 ;
     p:P570 wds:Q240782-819FFC64-F544-44F6-9628-8FA60F482FD4 ;
     wdt:P19 wd:Q84 ;
-    wdt:P20 wd:Q6397 .
+    wdt:P20 wd:Q6397 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q242640 rdfs:label "Margaret Cavendish, Duchess of Newcastle-upon-Tyne"@en,
         "Margaret Cavendish"@nl ;
@@ -199,49 +224,56 @@ wd:Q242640 rdfs:label "Margaret Cavendish, Duchess of Newcastle-upon-Tyne"@en,
         wds:Q242640-D63EA159-6FE6-4A54-BBE3-9CA1AA56D5F3 ;
     p:P570 wds:q242640-450C522C-A13B-4866-8F89-2B78D0B9F5CB ;
     wdt:P19 wd:Q184163 ;
-    wdt:P20 wd:Q179876 .
+    wdt:P20 wd:Q179876 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q254068 rdfs:label "Flora Tristan"@en,
         "Flora Tristan"@nl ;
     p:P569 wds:Q254068-336D1A56-BE54-474D-849F-4FA4520DA5E5 ;
     p:P570 wds:Q254068-E4ED64D8-8FDA-4EDF-BEA8-D7A482BC31AA ;
     wdt:P19 wd:Q90 ;
-    wdt:P20 wd:Q1479 .
+    wdt:P20 wd:Q1479 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q255261 rdfs:label "Anna Maria van Schurman"@en,
         "Anna Maria van Schurman"@nl ;
     p:P569 wds:Q255261-F2FB49FA-186B-4854-BE83-844BD7D45F55 ;
     p:P570 wds:Q255261-7890A69A-29BD-416E-BE34-89FC7E6B379E ;
     wdt:P19 wd:Q365 ;
-    wdt:P20 wd:Q2654295 .
+    wdt:P20 wd:Q2654295 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q260404 rdfs:label "Anne Conway"@en,
         "Anne Conway"@nl ;
     p:P569 wds:Q260404-367F0BC9-C7F4-4B68-955D-5B49F8157A31 ;
     p:P570 wds:Q260404-C838BC97-09DE-4949-AE6F-27DB03FC5491 ;
     wdt:P19 wd:Q84 ;
-    wdt:P20 wd:Q84 .
+    wdt:P20 wd:Q84 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q290227 rdfs:label "Étienne de La Boétie"@en,
         "Étienne de la Boétie"@nl ;
     p:P569 wds:Q290227-9583A5F6-3ECF-4E9C-B213-1806EBDE3DBC ;
     p:P570 wds:Q290227-7D5C823B-2596-4BE6-8D63-BD9E86D1E167 ;
     wdt:P19 wd:Q6381 ;
-    wdt:P20 wd:Q1004131 .
+    wdt:P20 wd:Q1004131 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q307 rdfs:label "Galileo Galilei"@en,
         "Galileo Galilei"@nl ;
     p:P569 wds:Q307-DE30DF75-9641-4286-9F32-4B3F5531A556 ;
     p:P570 wds:q307-D1A8AF17-F089-435B-AD89-B44CFFF37FE7 ;
     wdt:P19 wd:Q13375 ;
-    wdt:P20 wd:Q2031761 .
+    wdt:P20 wd:Q2031761 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q3198622 rdfs:label "Kondiaronk"@en,
         "Kondiaronk"@nl ;
     p:P569 wds:Q3198622-7A57F216-D868-4301-AAD6-3E36F7013774 ;
     p:P570 wds:Q3198622-FB6E6970-8CD1-4A8B-A6ED-A8B6C78069C6 ;
     wdt:P19 wd:Q370648 ;
-    wdt:P20 wd:Q340 .
+    wdt:P20 wd:Q340 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q37621 rdfs:label "Thomas Hobbes"@en,
         "Thomas Hobbes"@nl ;
@@ -250,28 +282,32 @@ wd:Q37621 rdfs:label "Thomas Hobbes"@en,
     p:P570 wds:Q37621-D083C94F-FAAC-4A5D-8660-9EBFDB145BE6,
         wds:q37621-28915B96-ECA2-49DC-B83D-C00DCDB1D7E8 ;
     wdt:P19 wd:Q745956 ;
-    wdt:P20 wd:Q2526406 .
+    wdt:P20 wd:Q2526406 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q378462 rdfs:label "Wang Yangming"@en,
         "Wang Yangming"@nl ;
     p:P569 wds:Q378462-74BDB78B-5E41-466A-BEDF-E986F5423FFB ;
     p:P570 wds:Q378462-66D10508-4BBE-49D3-9AD7-24A4185440BA ;
     wdt:P19 wd:Q1011201 ;
-    wdt:P20 wd:Q363166 .
+    wdt:P20 wd:Q363166 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q379912 rdfs:label "Bernard Mandeville"@en,
         "Bernard Mandeville"@nl ;
     p:P569 wds:Q379912-396A6ACB-28A7-48F8-9A4F-3C2E99E47E4F ;
     p:P570 wds:Q379912-D4DEAF91-2B76-4DE8-924E-2B06F8AB6908 ;
     wdt:P19 wd:Q34370 ;
-    wdt:P20 wd:Q58888182 .
+    wdt:P20 wd:Q58888182 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q38193 rdfs:label "Arthur Schopenhauer"@en,
         "Arthur Schopenhauer"@nl ;
     p:P569 wds:q38193-14DAA7E0-A69D-4F53-9541-44703E0E612C ;
     p:P570 wds:q38193-5C4EE1D4-874B-4F56-A4DA-9BE965A4BCEA ;
     wdt:P19 wd:Q1792 ;
-    wdt:P20 wd:Q1794 .
+    wdt:P20 wd:Q1794 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q41568 rdfs:label "Michel de Montaigne"@en,
         "Michel de Montaigne"@nl ;
@@ -279,7 +315,8 @@ wd:Q41568 rdfs:label "Michel de Montaigne"@en,
     p:P570 wds:Q41568-c69aa391-fa06-4b2f-9b46-16dbdec96cbc,
         wds:q41568-6C64640C-DC31-4D16-9F8A-8924DBB7D5F8 ;
     wdt:P19 wd:Q1333383 ;
-    wdt:P20 wd:Q1333383 .
+    wdt:P20 wd:Q1333383 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q43499 rdfs:label "Erasmus"@en,
         "Desiderius Erasmus"@nl ;
@@ -290,14 +327,16 @@ wd:Q43499 rdfs:label "Erasmus"@en,
         wds:Q43499-4DA8D16E-9F48-4C07-B904-FC3CDE09EA1C,
         wds:Q43499-b5edb212-40e4-c396-e8dd-2f40f62f0b8d ;
     wdt:P19 wd:Q34370 ;
-    wdt:P20 wd:Q78 .
+    wdt:P20 wd:Q78 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q444628 rdfs:label "Tullia d'Aragona"@en,
         "Tullia d'Aragona"@nl ;
     p:P569 wds:Q444628-9719ADD6-EA3D-4D5C-BFA3-9F2042D27CFF ;
     p:P570 wds:Q444628-0DBFE186-9569-4A6E-A40D-57261BB613C9 ;
     wdt:P19 wd:Q220 ;
-    wdt:P20 wd:Q220 .
+    wdt:P20 wd:Q220 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q465763 rdfs:label "Salomon Maimon"@en,
         "Salomon Maimon"@nl ;
@@ -305,12 +344,14 @@ wd:Q465763 rdfs:label "Salomon Maimon"@en,
     p:P570 wds:Q465763-CA19875D-3271-40A5-93C9-EF0C7CE8F534 ;
     wdt:P19 wd:Q2250761 ;
     wdt:P20 wd:Q2603120,
-        wd:Q692363 .
+        wd:Q692363 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q4718454 rdfs:label "Alexander Bryan Johnson"@en,
         "Alexander Bryan Johnson"@nl ;
     p:P569 wds:Q4718454-191BB42C-5772-4B9A-8ABC-3DBFBDD9D37B ;
-    p:P570 wds:Q4718454-5EC971EE-92CA-4C7F-99C0-BB29957A1E29 .
+    p:P570 wds:Q4718454-5EC971EE-92CA-4C7F-99C0-BB29957A1E29 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q50020 rdfs:label "John Stuart Mill"@en,
         "John Stuart Mill"@nl ;
@@ -318,7 +359,8 @@ wd:Q50020 rdfs:label "John Stuart Mill"@en,
     p:P570 wds:Q50020-7E4C92E5-49CD-4D76-B223-E7D3AB0C83BA,
         wds:q50020-11766012-1A2B-4526-AA4E-91A1A5CD2409 ;
     wdt:P19 wd:Q124237 ;
-    wdt:P20 wd:Q6397 .
+    wdt:P20 wd:Q6397 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q518623 rdfs:label "Jacob Moleschott"@en,
         "Jacob Moleschott"@nl ;
@@ -326,21 +368,24 @@ wd:Q518623 rdfs:label "Jacob Moleschott"@en,
     p:P570 wds:Q518623-E475314E-246D-4879-91A4-0CE308948D59 ;
     wdt:P19 wd:Q2766547,
         wd:Q39 ;
-    wdt:P20 wd:Q220 .
+    wdt:P20 wd:Q220 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q531606 rdfs:label "Edwin Abbott Abbott"@en,
         "Edwin Abbott Abbott"@nl ;
     p:P569 wds:q531606-5ABE888C-8D69-48F6-B3B5-236B20034304 ;
     p:P570 wds:q531606-EFCD8EE1-554E-432C-93E1-7CCB65FFE19D ;
     wdt:P19 wd:Q123634 ;
-    wdt:P20 wd:Q25610 .
+    wdt:P20 wd:Q25610 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q5749 rdfs:label "Pierre-Joseph Proudhon"@en,
         "Pierre-Joseph Proudhon"@nl ;
     p:P569 wds:q5749-36AF8627-D5DE-4E5A-830B-DD7A940DCCC5 ;
     p:P570 wds:q5749-CEED4951-DF9C-44C6-A2E0-2B72E8EC91A7 ;
     wdt:P19 wd:Q37776 ;
-    wdt:P20 wd:Q1241308 .
+    wdt:P20 wd:Q1241308 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q595486 rdfs:label "Anton Wilhelm Amo"@en,
         "Antonius Guilielmus Amo Afer"@nl ;
@@ -348,14 +393,16 @@ wd:Q595486 rdfs:label "Anton Wilhelm Amo"@en,
         wds:Q595486-D81CE225-C54F-4935-9C49-A90D566875BB ;
     p:P570 wds:Q595486-7FAC66D7-4190-4501-B7C6-67D0C84A8B5F ;
     wdt:P19 wd:Q792509 ;
-    wdt:P20 wd:Q23498721 .
+    wdt:P20 wd:Q23498721 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q60070 rdfs:label "Friedrich Wilhelm Joseph Schelling"@en,
         "Friedrich von Schelling"@nl ;
     p:P569 wds:q60070-E13211E8-8892-4C8E-BD29-80311A291FAF ;
     p:P570 wds:q60070-2907FE60-B6D8-4AD6-B69E-2C459B7D25AA ;
     wdt:P19 wd:Q7010 ;
-    wdt:P20 wd:Q95759 .
+    wdt:P20 wd:Q95759 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q60887 rdfs:label "Jeremy Bentham"@en,
         "Jeremy Bentham"@nl ;
@@ -365,7 +412,8 @@ wd:Q60887 rdfs:label "Jeremy Bentham"@en,
     p:P570 wds:q60887-B870472B-F811-4EFD-BB50-0D0049D36310 ;
     wdt:P19 wd:Q5913262,
         wd:Q84 ;
-    wdt:P20 wd:Q84 .
+    wdt:P20 wd:Q84 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q61389 rdfs:label "Elisabeth of the Palatinate"@en,
         "Elisabeth van de Palts"@nl ;
@@ -373,7 +421,8 @@ wd:Q61389 rdfs:label "Elisabeth of the Palatinate"@en,
     p:P570 wds:Q61389-7761B50C-3876-43F6-B6E5-B7B9CBB28C57,
         wds:q61389-84131338-E9C2-4CC4-AF6C-EA29164EBE8D ;
     wdt:P19 wd:Q2966 ;
-    wdt:P20 wd:Q316174 .
+    wdt:P20 wd:Q316174 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q62831 rdfs:label "Ludwig Büchner"@en,
         "Ludwig Büchner"@nl ;
@@ -382,20 +431,23 @@ wd:Q62831 rdfs:label "Ludwig Büchner"@en,
     p:P570 wds:Q62831-9C491CC1-8063-473B-A9EC-A3A8B320BCAB,
         wds:q62831-9383E9B0-9785-4638-A586-E4ACA3EF0B53 ;
     wdt:P19 wd:Q2973 ;
-    wdt:P20 wd:Q2973 .
+    wdt:P20 wd:Q2973 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q6512 rdfs:label "Søren Kierkegaard"@en,
         "Søren Kierkegaard"@nl ;
     p:P569 wds:q6512-E7B8E904-9DA7-47C9-8612-7B95DC85009B ;
     p:P570 wds:q6512-285487CC-BCDE-42E0-84E8-FB8E201C3464 ;
     wdt:P19 wd:Q1748 ;
-    wdt:P20 wd:Q1748 .
+    wdt:P20 wd:Q1748 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q6527 rdfs:label "Jean-Jacques Rousseau"@en ;
     p:P569 wds:q6527-3BEB59AF-58FC-48FA-AB81-09DF507C242D ;
     p:P570 wds:q6527-545B8F21-7CE7-43CA-82C7-94A7892A507C ;
     wdt:P19 wd:Q71 ;
-    wdt:P20 wd:Q391953 .
+    wdt:P20 wd:Q391953 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q7068 rdfs:label "Julien Offray de La Mettrie"@en,
         "Julien Offray de La Mettrie"@nl ;
@@ -403,7 +455,8 @@ wd:Q7068 rdfs:label "Julien Offray de La Mettrie"@en,
         wds:q7068-6D0D9E37-BAF4-4CCF-8D8B-4EA2D0E7BB7A ;
     p:P570 wds:q7068-E94DC318-5FAC-478A-98CF-884F446AA6BD ;
     wdt:P19 wd:Q163108 ;
-    wdt:P20 wd:Q1711 .
+    wdt:P20 wd:Q1711 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q7104 rdfs:label "Baron d'Holbach"@en,
         "Paul Henri Thiry d'Holbach"@nl ;
@@ -414,19 +467,22 @@ wd:Q7104 rdfs:label "Baron d'Holbach"@en,
         wds:Q7104-c5367527-470e-abc3-9084-90db855a5823,
         wds:q7104-70D7B955-95AF-4A5C-90CC-A0E8673E3DA6 ;
     wdt:P19 wd:Q23022 ;
-    wdt:P20 wd:Q90 .
+    wdt:P20 wd:Q90 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q7186 p:P569 wds:q7186-a5299bea-4071-6b8e-4430-aaf7be169a79 ;
     p:P570 wds:q7186-2b3fd16b-46a9-2069-60d4-ec24bece1264 ;
     wdt:P19 wd:Q270 ;
-    wdt:P20 wd:Q2364887 .
+    wdt:P20 wd:Q2364887 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q7286 rdfs:label "Émilie du Châtelet"@en,
         "Émilie du Châtelet"@nl ;
     p:P569 wds:q7286-131EF82E-D2ED-4390-874F-493F3672B91A ;
     p:P570 wds:q7286-491E055E-0997-469E-860B-32F705397600 ;
     wdt:P19 wd:Q90 ;
-    wdt:P20 wd:Q208794 .
+    wdt:P20 wd:Q208794 ;
+    wdt:P21 wd:Q6581072 .
 
 wd:Q76177 rdfs:label "Philipp Mainländer"@en,
         "Philipp Mainländer"@nl ;
@@ -434,7 +490,8 @@ wd:Q76177 rdfs:label "Philipp Mainländer"@en,
         wds:Q76177-F108F036-F7C1-43C5-B918-D9836E5D1617 ;
     p:P570 wds:q76177-50E75397-607E-4389-93CD-188E422E1E75 ;
     wdt:P19 wd:Q3042 ;
-    wdt:P20 wd:Q3042 .
+    wdt:P20 wd:Q3042 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q76568 rdfs:label "Heinrich Cornelius Agrippa"@en,
         "Heinrich Cornelius Agrippa von Nettesheim"@nl ;
@@ -442,7 +499,8 @@ wd:Q76568 rdfs:label "Heinrich Cornelius Agrippa"@en,
     p:P570 wds:Q76568-02D10F92-8533-4798-8F69-7145740A07BF,
         wds:Q76568-FAA8E294-F28E-4A8A-94A9-0C1C8B9DFABC ;
     wdt:P19 wd:Q365 ;
-    wdt:P20 wd:Q1289 .
+    wdt:P20 wd:Q1289 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q77017 rdfs:label "Jakob Böhme"@en,
         "Jakob Böhme"@nl ;
@@ -452,7 +510,8 @@ wd:Q77017 rdfs:label "Jakob Böhme"@en,
         wds:Q77017-5c7d7ce6-4305-0e34-5300-c0517be4f8cc,
         wds:q77017-6212EC14-F9CD-4B13-9840-F3D55C97C475 ;
     wdt:P19 wd:Q9344380 ;
-    wdt:P20 wd:Q4077 .
+    wdt:P20 wd:Q4077 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q78484 rdfs:label "Rudolf Steiner"@en,
         "Rudolf Steiner"@nl ;
@@ -461,7 +520,8 @@ wd:Q78484 rdfs:label "Rudolf Steiner"@en,
     p:P570 wds:q78484-C9FF4C2F-C94D-4729-A1FF-75B787C6F4BC ;
     wdt:P19 wd:Q109566736,
         wd:Q746303 ;
-    wdt:P20 wd:Q64694 .
+    wdt:P20 wd:Q64694 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q9381 rdfs:label "Adam Smith"@en ;
     p:P569 wds:Q9381-5E37AA0B-B63E-485A-8E53-C3BFC0DF279B,
@@ -469,7 +529,10 @@ wd:Q9381 rdfs:label "Adam Smith"@en ;
         wds:q9381-EC473F9F-60D7-4541-8EB4-3D665B7DD407 ;
     p:P570 wds:q9381-FAA1E5A0-AC95-4447-8544-CD1B147186A0 ;
     wdt:P19 wd:Q691685 ;
-    wdt:P20 wd:Q23436 .
+    wdt:P20 wd:Q23436 ;
+    wdt:P21 wd:Q6581097 .
+
+ns1:cache ns1:versie 2 .
 
 wd:Q100065 rdfs:label "Mirandola"@en,
         "Mirandola"@nl ;
