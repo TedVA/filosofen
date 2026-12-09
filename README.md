@@ -43,6 +43,31 @@ export WIKIDATA_USER_AGENT="filosofen-visualisatie/1.0 (https://github.com/jouw-
    **gemiddelde** genomen. Afgekeurde (deprecated) waarden tellen niet mee.
 
 
+## Grafieken op de pagina
+
+Alle grafieken volgen het keuzemenu (alle jaren of één jaar).
+
+| Grafiek | Wat je ziet | Gegevens |
+|---|---|---|
+| Kaart | geboorte- (blauw) en sterfplaatsen (rood) | Wikidata P19, P20, P625 |
+| Staafdiagram | hoe vaak elke filosoof voorkomt | `filosofen.csv` |
+| Tijdlijn | wanneer ze leefden; kleur = frequentie | Wikidata P569, P570 |
+| Gender | twee taartdiagrammen: verschillende filosofen en alle keuzes | Wikidata P21 |
+| Eeuwen | geboren per eeuw, per gender | Wikidata P569 |
+| Levensduur | leeftijd bij overlijden per gender (boxplot met alle punten) | Wikidata P569, P570 |
+| Stromingen | meest voorkomende filosofische stromingen | Wikidata P135 |
+| Invloedennetwerk | wie wie beïnvloedde of les gaf, alleen tussen de filosofen in de selectie | Wikidata P737, P1066, P184 |
+| Bekendheid tegenover keuzes | aantal Wikipedia-taalversies tegenover hoe vaak gekozen | Wikidata sitelinks |
+| Filosofen per jaar | alleen bij meerdere jaren: nieuw tegenover eerder voorgekomen | `filosofen.csv` |
+
+Wikidata is niet voor iedereen even compleet, vooral niet voor vrouwen en voor eeuwen geleden. Bij
+stromingen, invloeden en bekendheid staat daarom in de grafiek hoeveel filosofen geen gegevens
+hebben. Een filosoof zonder stroming of invloeden zegt dus iets over Wikidata, niet over de filosoof.
+
+`data/personen.csv` toont per filosoof wat het script heeft gevonden (jaren, gender, stromingen,
+aantal taalversies). Een oude `data/wikidata.ttl` wordt automatisch opnieuw opgehaald zodra de
+query meer gegevens vraagt (de cache heeft een versienummer).
+
 ## Gender
 
 Het geslacht komt uit Wikidata (eigenschap P21): `Vrouw`, `Man`, `Anders` (elke andere waarde in
