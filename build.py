@@ -36,6 +36,7 @@ CSV_FALLBACK = DATA / "fallback_handmatig.csv"
 CSV_IDS = DATA / "wikidata_ids.csv"
 TTL_CACHE = DATA / "wikidata.ttl"
 CSV_CONTROLE = DATA / "controle.csv"
+CSV_PERSONEN = DATA / "personen.csv"
 
 SPARQL_URL = "https://query.wikidata.org/sparql"
 API_URL = "https://www.wikidata.org/w/api.php"
@@ -697,7 +698,7 @@ def schrijf_html(selecties, extra, pad, bron_tekst):
 
 
 # --------------------------------------------------------------------------- #
-def toon_overzicht(ids_tabel, controle):
+def toon_overzicht(ids_tabel, controle, personen=None):
     """Schrijft op wat jij nog moet nakijken: in het logboek en in de samenvatting van de Action."""
     def link(q):
         return f"[{q}](https://www.wikidata.org/wiki/{q})" if q else ""
@@ -711,6 +712,16 @@ def toon_overzicht(ids_tabel, controle):
     afgewezen = controle[controle["Veld"].str.startswith("Wikidata-gegevens afgewezen")]
 
     blokken = []
+    if personen is not None:
+        geen_gender = personen[personen["Gender"] == "Onbekend"]
+        if len(geen_gender):
+            regels = ["### Gender onbekend", "",
+                      "Wikidata heeft geen gender en `fallback_handmatig.csv` ook niet. Vul "
+                      "`gender` (Vrouw/Man/Anders) in via een rij in `data/fallback_handmatig.csv`.",
+                      "", "| Filosoof | Wikidata |", "|---|---|"]
+            regels += [f"| {cel(r.Filosoof)} | {link(r.wikidata_id)} {cel(r.wikidata_label)} |"
+                       for r in geen_gender.itertuples()]
+            blokken.append("\n".join(regels))
     if len(zonder_koppeling):
         regels = ["### Geen koppeling gemaakt", "",
                   "Zet bij een juiste gok het Q-nummer in `wikidata_id` (data/wikidata_ids.csv), "
@@ -800,7 +811,12 @@ def main():
     controle = pd.concat([controle, pd.DataFrame(samengevoegd, columns=controle.columns)],
                          ignore_index=True)
     controle.to_csv(CSV_CONTROLE, index=False)
-    toon_overzicht(ids_tabel, controle)
+    toon_overzicht(ids_tabel, controle, personen)
+    overzicht = personen[["Filosoof", "wikidata_id", "wikidata_label", "Geboortejaar",
+                          "Sterfjaar", "Gender", "Geboorteplaats", "Sterfplaats",
+                          "bronnen"]].copy()
+    overzicht[["Geboortejaar", "Sterfjaar"]] = overzicht[["Geboortejaar", "Sterfjaar"]].astype("Int64")
+    overzicht.to_csv(CSV_PERSONEN, index=False, encoding="utf-8")
 
     uit_wikidata = (personen["bronnen"] == "wikidata").sum()
     print(f"{uit_wikidata}/{len(personen)} personen volledig uit Wikidata; "
@@ -812,7 +828,8 @@ def main():
 
     for naam in personen.loc[personen["Gender"] == "Onbekend", "Filosoof"]:
         print(f"WAARSCHUWING: geen gender bekend voor {naam} (staat als 'Onbekend' in de "
-              f"taartdiagrammen; vul aan in {CSV_FALLBACK.name}, kolom gender)", file=sys.stderr)
+              f"taartdiagrammen; vul aan in {CSV_FALLBACK.name}, kolom gender; "
+              f"overzicht in {CSV_PERSONEN.name})", file=sys.stderr)
 
     df = rijen.merge(personen.drop(columns=["bronnen"]), on="Filosoof", how="left")
 
