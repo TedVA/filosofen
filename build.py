@@ -57,15 +57,18 @@ P = Namespace("http://www.wikidata.org/prop/")
 PS = Namespace("http://www.wikidata.org/prop/statement/")
 WIKIBASE = Namespace("http://wikiba.se/ontology#")
 
-TAAL_VOORKEUR = ("nl", "en")
+# 'mul' = de 'meerdere talen'-label van Wikidata: namen die in alle talen gelijk zijn (zoals
+# 'Marie Curie') staan vaak alleen daar en niet meer apart bij 'nl' of 'en'.
+TAAL_VOORKEUR = ("nl", "en", "mul")
 ID_KOLOMMEN = ["Filosoof", "wikidata_id", "wikidata_label", "omschrijving",
                "gecontroleerd", "status", "kandidaat_id"]
 JAAR_MARGE = 5   # grotere afwijking in geboorte-/sterfjaar t.o.v. onze eigen gegevens = verdacht
 AMBIGU_VERHOUDING = 0.5  # tweede kandidaat met >= zoveel Wikipedia-artikelen als de eerste = ambigu
 # Versie van de RDF-cache. Verhogen als de CONSTRUCT-query meer gegevens ophaalt, zodat een
 # oude data/wikidata.ttl vanzelf opnieuw wordt opgehaald.
-# (2 = met geslacht/gender P21; 3 = met stroming P135, invloeden P737/P1066/P184, sitelinks)
-CACHE_VERSIE = 3
+# (2 = met geslacht/gender P21; 3 = met stroming P135, invloeden P737/P1066/P184, sitelinks;
+#  4 = ook labels in de taal 'mul')
+CACHE_VERSIE = 4
 CACHE_ONDERWERP = URIRef("urn:filosofen:cache")
 CACHE_EIGENSCHAP = URIRef("urn:filosofen:versie")
 GENDER_QID = {"Q6581072": "Vrouw", "Q6581097": "Man"}   # alles anders in P21 = 'Anders'
@@ -159,7 +162,7 @@ def haal_kandidaten_op(sessie, kandidaten_per_naam):
     SELECT ?item ?label ?omschr ?links ?geb ?ov ?filosoof WHERE {{
       VALUES ?item {{ {waarden} }}
       ?item wdt:P31 wd:Q5 ; wikibase:sitelinks ?links .
-      OPTIONAL {{ ?item rdfs:label ?label . FILTER(LANG(?label) IN ("nl","en")) }}
+      OPTIONAL {{ ?item rdfs:label ?label . FILTER(LANG(?label) IN ("nl","en","mul")) }}
       OPTIONAL {{ ?item schema:description ?omschr . FILTER(LANG(?omschr) IN ("nl","en")) }}
       OPTIONAL {{ ?item wdt:P569 ?geb }}
       OPTIONAL {{ ?item wdt:P570 ?ov }}
@@ -284,7 +287,7 @@ def bepaal_ids(namen, offline, verwacht=None):
 
 def construct_query(qids):
     waarden = " ".join(f"wd:{q}" for q in qids)
-    taal = '"nl","en"'
+    taal = ",".join(f'"{t}"' for t in TAAL_VOORKEUR)
     return f"""PREFIX wd: <{WD}> PREFIX wdt: <{WDT}> PREFIX p: <{P}> PREFIX ps: <{PS}>
 PREFIX wikibase: <{WIKIBASE}> PREFIX rdfs: <{RDFS}>
 CONSTRUCT {{
@@ -324,7 +327,7 @@ def haal_rdf(qids, refresh, offline):
     g = Graph()
     if TTL_CACHE.exists():
         g.parse(TTL_CACHE, format="turtle")
-    ontbreekt = [q for q in qids if (WD[q], RDFS.label, None) not in g]
+    ontbreekt = [q for q in qids if (WD[q], None, None) not in g]   # staat er iets over in de cache?
     verouderd = len(g) > 0 and (CACHE_ONDERWERP, CACHE_EIGENSCHAP, Literal(CACHE_VERSIE)) not in g
     if verouderd and offline:
         print("Let op: de cache is van een oudere versie (mist gegevens); draai eens zonder "
@@ -424,10 +427,16 @@ def _invloeden(g, persoon):
 
 
 def wikidata_gegevens(g, qid):
+    """Alle gegevens over één Wikidata-item, of None als de cache er niets over bevat.
+
+    Een ontbrekend label betekent niet dat er geen gegevens zijn: daarom wordt hier alleen
+    gekeken of er iets over het item bekend is."""
     pers = WD[qid]
+    if (pers, None, None) not in g:
+        return None
     gb, gb_opm = _jaren(g, pers, P.P569, PS.P569)
     st, st_opm = _jaren(g, pers, P.P570, PS.P570)
-    return {"label": _label(g, pers), "geboortejaar": gb, "sterfjaar": st,
+    return {"label": _label(g, pers) or "", "geboortejaar": gb, "sterfjaar": st,
             "gender": _gender(g, pers), "stromingen": _stromingen(g, pers),
             "links": _taalversies(g, pers), "invloed_van": _invloeden(g, pers),
             "geboorte": _plaats(g, pers, WDT.P19), "sterf": _plaats(g, pers, WDT.P20),
@@ -449,7 +458,6 @@ def stel_personen_samen(namen, ids, g, fallback, varianten=None, vertrouwd=froze
                           if v in fallback.index), None)
         fb = fallback.loc[bron_naam] if bron_naam else None
         wd = wikidata_gegevens(g, ids[naam]) if naam in ids else None
-        wd = wd if wd and wd["label"] else None
         # Tweede vangnet: lijken de levensjaren in Wikidata sterk op niets van wat wij weten,
         # dan is waarschijnlijk de verkeerde persoon gekoppeld. Alleen een door jou vastgezet
         # nummer (gecontroleerd = ja) wordt altijd vertrouwd.
@@ -546,6 +554,7 @@ def _netwerk_posities(G):
             a, b = sorted(groep)
             lokaal = {a: (-0.6, 0.0), b: (0.6, 0.0)}
         else:
+            # kamada_kawai heeft scipy nodig (staat in requirements.txt)
             lokaal = nx.kamada_kawai_layout(deel)
         if x + zijde > breedte and x > 0:
             x, y, rij_hoogte = 0.0, y - rij_hoogte - 1.0, 0.0
