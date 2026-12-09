@@ -19,10 +19,13 @@ import re
 import sys
 import time
 import unicodedata
+import zlib
+from collections import defaultdict
 from datetime import date
 from html import escape
 from pathlib import Path
 
+import networkx as nx
 import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
@@ -60,8 +63,9 @@ ID_KOLOMMEN = ["Filosoof", "wikidata_id", "wikidata_label", "omschrijving",
 JAAR_MARGE = 5   # grotere afwijking in geboorte-/sterfjaar t.o.v. onze eigen gegevens = verdacht
 AMBIGU_VERHOUDING = 0.5  # tweede kandidaat met >= zoveel Wikipedia-artikelen als de eerste = ambigu
 # Versie van de RDF-cache. Verhogen als de CONSTRUCT-query meer gegevens ophaalt, zodat een
-# oude data/wikidata.ttl vanzelf opnieuw wordt opgehaald. (2 = met geslacht/gender, P21)
-CACHE_VERSIE = 2
+# oude data/wikidata.ttl vanzelf opnieuw wordt opgehaald.
+# (2 = met geslacht/gender P21; 3 = met stroming P135, invloeden P737/P1066/P184, sitelinks)
+CACHE_VERSIE = 3
 CACHE_ONDERWERP = URIRef("urn:filosofen:cache")
 CACHE_EIGENSCHAP = URIRef("urn:filosofen:versie")
 GENDER_QID = {"Q6581072": "Vrouw", "Q6581097": "Man"}   # alles anders in P21 = 'Anders'
@@ -284,7 +288,10 @@ def construct_query(qids):
     return f"""PREFIX wd: <{WD}> PREFIX wdt: <{WDT}> PREFIX p: <{P}> PREFIX ps: <{PS}>
 PREFIX wikibase: <{WIKIBASE}> PREFIX rdfs: <{RDFS}>
 CONSTRUCT {{
-  ?p rdfs:label ?pl ; p:P569 ?gs ; p:P570 ?os ; wdt:P19 ?gp ; wdt:P20 ?sp ; wdt:P21 ?gender .
+  ?p rdfs:label ?pl ; p:P569 ?gs ; p:P570 ?os ; wdt:P19 ?gp ; wdt:P20 ?sp ; wdt:P21 ?gender ;
+     wikibase:sitelinks ?links ; wdt:P135 ?stroming ;
+     wdt:P737 ?inv1 ; wdt:P1066 ?inv2 ; wdt:P184 ?inv3 .
+  ?stroming rdfs:label ?strolabel .
   ?gs ps:P569 ?gsv ; wikibase:rank ?gsr .
   ?os ps:P570 ?osv ; wikibase:rank ?osr .
   ?plaats rdfs:label ?plaatslabel ; wdt:P625 ?coord ; wdt:P17 ?land .
@@ -297,6 +304,13 @@ CONSTRUCT {{
   UNION {{ ?p wdt:P19 ?gp . }}
   UNION {{ ?p wdt:P20 ?sp . }}
   UNION {{ ?p wdt:P21 ?gender . }}
+  UNION {{ ?p wikibase:sitelinks ?links . }}
+  UNION {{ ?p wdt:P135 ?stroming . }}
+  UNION {{ ?p wdt:P135 ?stroming .
+           ?stroming rdfs:label ?strolabel . FILTER(LANG(?strolabel) IN ({taal})) }}
+  UNION {{ ?p wdt:P737 ?inv1 . }}
+  UNION {{ ?p wdt:P1066 ?inv2 . }}
+  UNION {{ ?p wdt:P184 ?inv3 . }}
   UNION {{ ?p (wdt:P19|wdt:P20) ?plaats .
            ?plaats rdfs:label ?plaatslabel . FILTER(LANG(?plaatslabel) IN ({taal})) }}
   UNION {{ ?p (wdt:P19|wdt:P20) ?plaats . ?plaats wdt:P625 ?coord . }}
@@ -313,7 +327,7 @@ def haal_rdf(qids, refresh, offline):
     ontbreekt = [q for q in qids if (WD[q], RDFS.label, None) not in g]
     verouderd = len(g) > 0 and (CACHE_ONDERWERP, CACHE_EIGENSCHAP, Literal(CACHE_VERSIE)) not in g
     if verouderd and offline:
-        print("Let op: de cache is van een oudere versie (zonder gender); draai eens zonder "
+        print("Let op: de cache is van een oudere versie (mist gegevens); draai eens zonder "
               "--offline om hem te vernieuwen.")
     if (refresh or ontbreekt or verouderd) and not offline:
         print(f"Wikidata ophalen als RDF ({len(qids)} personen)...")
@@ -392,12 +406,30 @@ def _gender(g, persoon):
     return "Anders"
 
 
+def _stromingen(g, persoon):
+    return sorted({_label(g, o) for o in g.objects(persoon, WDT.P135) if _label(g, o)})
+
+
+def _taalversies(g, persoon):
+    """Aantal Wikipedia-taalversies van het artikel: een maat voor bekendheid."""
+    waarde = g.value(persoon, WIKIBASE.sitelinks)
+    return int(waarde) if waarde is not None else None
+
+
+def _invloeden(g, persoon):
+    """Q-nummers van wie deze persoon beïnvloedde of les gaf (invloed, leraar, promotor)."""
+    return sorted({str(o).rsplit("/", 1)[-1]
+                   for prop in (WDT.P737, WDT.P1066, WDT.P184)
+                   for o in g.objects(persoon, prop)})
+
+
 def wikidata_gegevens(g, qid):
     pers = WD[qid]
     gb, gb_opm = _jaren(g, pers, P.P569, PS.P569)
     st, st_opm = _jaren(g, pers, P.P570, PS.P570)
     return {"label": _label(g, pers), "geboortejaar": gb, "sterfjaar": st,
-            "gender": _gender(g, pers),
+            "gender": _gender(g, pers), "stromingen": _stromingen(g, pers),
+            "links": _taalversies(g, pers), "invloed_van": _invloeden(g, pers),
             "geboorte": _plaats(g, pers, WDT.P19), "sterf": _plaats(g, pers, WDT.P20),
             "opmerkingen": [o for o in (gb_opm and f"geboortejaar: {gb_opm}",
                                         st_opm and f"sterfjaar: {st_opm}") if o]}
@@ -471,6 +503,11 @@ def stel_personen_samen(namen, ids, g, fallback, varianten=None, vertrouwd=froze
         if w and h and w != h:
             controle.append([naam, "Gender", w, h, ""])
 
+        rij["Stromingen"] = " | ".join(wd["stromingen"]) if wd else ""
+        rij["Wikipedia_talen"] = wd["links"] if wd else None
+        rij["invloed_van"] = wd["invloed_van"] if wd else []
+        rij["wd_gebruikt"] = bool(wd)
+
         if fb is not None and fb["opmerking"]:
             rij["opmerking"] = " | ".join(x for x in (rij["opmerking"], fb["opmerking"]) if x)
         rij["bronnen"] = "; ".join(rij["bronnen"]) or ("wikidata" if wd else "geen")
@@ -492,7 +529,227 @@ def jaar_sleutel(j):
     return (0, int(j)) if str(j).isdigit() else (1, str(j))
 
 
-def maak_figuren(df, label, jaren, telling):
+def _netwerk_posities(G):
+    """Legt elke samenhangende groep apart uit en zet de groepen netjes naast elkaar.
+
+    Een gewone 'spring layout' schuift losse groepjes ver weg en propt de rest op elkaar;
+    zo blijft elke groep leesbaar en liggen alle groepen in beeld.
+    """
+    posities, x, y, rij_hoogte, breedte = {}, 0.0, 0.0, 0.0, 22.0
+    for groep in sorted(nx.connected_components(G), key=lambda c: (-len(c), sorted(c)[0])):
+        deel = G.subgraph(groep)
+        n = len(groep)
+        zijde = 3.0 + 1.9 * math.sqrt(n)
+        if n == 1:
+            lokaal = {next(iter(groep)): (0.0, 0.0)}
+        elif n == 2:
+            a, b = sorted(groep)
+            lokaal = {a: (-0.6, 0.0), b: (0.6, 0.0)}
+        else:
+            lokaal = nx.kamada_kawai_layout(deel)
+        if x + zijde > breedte and x > 0:
+            x, y, rij_hoogte = 0.0, y - rij_hoogte - 1.0, 0.0
+        for naam, (lx, ly) in lokaal.items():
+            posities[naam] = (x + zijde / 2 + lx * zijde / 2, y - zijde / 2 + ly * zijde / 2)
+        x += zijde + 1.0
+        rij_hoogte = max(rij_hoogte, zijde)
+    return posities
+
+
+def _leeg(titel, tekst, hoogte=300):
+    """Lege grafiek met een uitleg, voor selecties waarvoor Wikidata niets heeft."""
+    f = go.Figure()
+    f.update_layout(title=titel, height=hoogte, xaxis=dict(visible=False),
+                    yaxis=dict(visible=False), plot_bgcolor="white",
+                    annotations=[dict(text=tekst, showarrow=False, xref="paper", yref="paper",
+                                      x=0.5, y=0.5, font=dict(size=14, color="#555"))])
+    return f
+
+
+def maak_extra_figuren(uniek, suffix, kanten):
+    """Eeuwen, levensduur, stromingen, invloedennetwerk en bekendheid tegenover keuzes.
+
+    uniek: één rij per filosoof in de selectie; kanten: {(beïnvloeder, beïnvloede)} met namen.
+    """
+    uniek = uniek.copy()
+    uniek["Gender"] = uniek["Gender"].fillna("Onbekend")
+    figuren = []
+    marge = dict(l=10, r=10, t=70, b=50)
+
+    # 5. Eeuwen: in welke eeuw werden de filosofen geboren?
+    t = uniek.dropna(subset=["Geboortejaar"]).copy()
+    if t.empty:
+        figuren.append(_leeg("Geboren per eeuw" + suffix, "Geen geboortejaren bekend."))
+    else:
+        t["Eeuw"] = (t["Geboortejaar"].astype(int) - 1) // 100 + 1
+        eeuwen = sorted(t["Eeuw"].unique())
+        namen_eeuw = {e: f"{e}e eeuw" for e in eeuwen}
+        f = go.Figure()
+        for gen in GENDER_VOLGORDE:
+            d = t[t["Gender"] == gen]
+            if d.empty:
+                continue
+            per = d.groupby("Eeuw").agg(n=("Filosoof", "size"),
+                                        namen=("Filosoof", lambda s: "<br>".join(sorted(s))))
+            f.add_bar(x=[namen_eeuw[e] for e in per.index], y=per["n"], name=gen,
+                      marker_color=GENDER_KLEUR[gen], customdata=per[["namen"]].values,
+                      hovertemplate="<b>%{x}</b> (" + gen + "): %{y}<br>%{customdata[0]}"
+                                    "<extra></extra>")
+        f.update_layout(barmode="stack", title="Geboren per eeuw, per gender" + suffix,
+                        xaxis=dict(title="Eeuw van geboorte", categoryorder="array",
+                                   categoryarray=[namen_eeuw[e] for e in eeuwen]),
+                        yaxis=dict(title="Aantal verschillende filosofen", dtick=1),
+                        plot_bgcolor="white", height=450, margin=marge)
+        figuren.append(f)
+
+    # 6. Levensduur per gender
+    t = uniek.dropna(subset=["Geboortejaar", "Sterfjaar"]).copy()
+    if t.empty:
+        figuren.append(_leeg("Leeftijd bij overlijden" + suffix, "Geen levensjaren bekend."))
+    else:
+        t["Leeftijd"] = t["Sterfjaar"] - t["Geboortejaar"]
+        f = go.Figure()
+        for gen in GENDER_VOLGORDE:
+            d = t[t["Gender"] == gen]
+            if d.empty:
+                continue
+            f.add_box(y=d["Leeftijd"], name=f"{gen} (n = {len(d)})", boxpoints="all",
+                      jitter=0.5, pointpos=0, boxmean=True, marker_color=GENDER_KLEUR[gen],
+                      text=d["Filosoof"], hovertemplate="%{text}: %{y:.0f} jaar<extra></extra>")
+        f.update_layout(title="Leeftijd bij overlijden, per gender" + suffix, showlegend=False,
+                        yaxis=dict(title="Jaren (sterfjaar minus geboortejaar)",
+                                   gridcolor="#e5e5e5"),
+                        plot_bgcolor="white", height=480, margin=marge)
+        figuren.append(f)
+
+    # 7. Stromingen (Wikidata P135)
+    per_stroming, zonder = defaultdict(list), 0
+    for r in uniek.itertuples():
+        lijst = [x for x in (r.Stromingen.split(" | ") if isinstance(r.Stromingen, str) else [])
+                 if x]
+        zonder += not lijst
+        for x in lijst:
+            per_stroming[x].append(r.Filosoof)
+    top = sorted(per_stroming.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:15][::-1]
+    if not top:
+        figuren.append(_leeg("Filosofische stromingen" + suffix,
+                             "Wikidata noemt voor deze filosofen geen stroming."))
+    else:
+        f = go.Figure(go.Bar(
+            y=[k for k, _ in top], x=[len(v) for _, v in top], orientation="h",
+            text=[len(v) for _, v in top], textposition="outside", marker_color="#2c5f8a",
+            customdata=[["<br>".join(sorted(v))] for _, v in top],
+            hovertemplate="<b>%{y}</b>: %{x}<br>%{customdata[0]}<extra></extra>"))
+        f.update_layout(
+            title="Filosofische stromingen volgens Wikidata" + suffix,
+            xaxis=dict(title=f"Aantal verschillende filosofen (een filosoof kan bij meer dan één "
+                             f"stroming horen). {zonder} van {len(uniek)} hebben geen stroming "
+                             f"in Wikidata.", dtick=1),
+            plot_bgcolor="white", height=max(400, 30 * len(top) + 140),
+            margin=dict(l=10, r=40, t=70, b=90))
+        figuren.append(f)
+
+    # 8. Invloedennetwerk (Wikidata P737, P1066, P184): pijl = 'beïnvloedde'
+    namen = set(uniek["Filosoof"])
+    kn = sorted({(a, b) for a, b in kanten if a in namen and b in namen and a != b})
+    if not kn:
+        figuren.append(_leeg("Invloedennetwerk" + suffix,
+                             "Wikidata kent geen invloeden of leraar-leerlingrelaties tussen "
+                             "deze filosofen."))
+    else:
+        G = nx.Graph()
+        G.add_edges_from(kn)
+        pos = _netwerk_posities(G)
+        info = uniek.set_index("Filosoof")
+        voor, na = defaultdict(list), defaultdict(list)
+        for a, b in kn:
+            voor[b].append(a)
+            na[a].append(b)
+        f = go.Figure()
+        for gen in GENDER_VOLGORDE:
+            nodes = [x for x in G.nodes if info.loc[x, "Gender"] == gen]
+            if not nodes:
+                continue
+            f.add_scatter(
+                x=[pos[x][0] for x in nodes], y=[pos[x][1] for x in nodes],
+                mode="markers+text", text=nodes, name=gen, textfont=dict(size=10),
+                textposition=[("top center", "bottom center", "middle right", "middle left")[i % 4]
+                              for i in range(len(nodes))],
+                marker=dict(size=[12 + 5 * math.sqrt(info.loc[x, "Aantal"]) for x in nodes],
+                            color=GENDER_KLEUR[gen], line=dict(width=1, color="white")),
+                customdata=[["; ".join(voor[x]) or "–", "; ".join(na[x]) or "–"] for x in nodes],
+                hovertemplate="<b>%{text}</b><br>Beïnvloed door: %{customdata[0]}"
+                              "<br>Beïnvloedde: %{customdata[1]}<extra></extra>")
+        pijlen = []
+        for a, b in kn:
+            (x0, y0), (x1, y1) = pos[a], pos[b]
+            pijlen.append(dict(x=x0 + (x1 - x0) * 0.88, y=y0 + (y1 - y0) * 0.88, ax=x0, ay=y0,
+                               xref="x", yref="y", axref="x", ayref="y", text="",
+                               showarrow=True, arrowhead=2, arrowsize=1.1, arrowwidth=1,
+                               arrowcolor="#8a8a8a"))
+        xs, ys = [q[0] for q in pos.values()], [q[1] for q in pos.values()]
+        x_bereik = [min(xs) - 2.5, max(xs) + 2.5]
+        y_bereik = [min(ys) - 1.5, max(ys) + 1.5]
+        hoogte = int(min(900, max(340, 170 + 960 * (y_bereik[1] - y_bereik[0])
+                                  / (x_bereik[1] - x_bereik[0]))))
+        f.update_traces(cliponaxis=False)
+        losse = len(uniek) - G.number_of_nodes()
+        f.update_layout(
+            title=(f"Invloedennetwerk{suffix}<br><sup>Pijl = beïnvloedde of gaf les aan; "
+                   f"grootte = hoe vaak gekozen. {losse} van {len(uniek)} filosofen hebben geen "
+                   f"verbinding in Wikidata en staan er niet in.</sup>"),
+            annotations=pijlen, xaxis=dict(visible=False, range=x_bereik),
+            yaxis=dict(visible=False, range=y_bereik),
+            plot_bgcolor="white", height=hoogte, margin=dict(l=10, r=10, t=90, b=20))
+        figuren.append(f)
+
+    # 9. Bekendheid (taalversies Wikipedia) tegenover aantal keuzes
+    t = uniek.dropna(subset=["Wikipedia_talen"]).copy()
+    if t.empty:
+        figuren.append(_leeg("Bekendheid tegenover keuzes" + suffix,
+                             "Wikidata heeft geen gegevens over de bekendheid."))
+    else:
+        t["x"] = t["Wikipedia_talen"].astype(float)
+        t["y"] = t["Aantal"].astype(float)
+        t["afwijking"] = t["y"].rank() - t["x"].rank()
+        gelabeld = set(t.nlargest(4, "afwijking")["Filosoof"]) | set(
+            t.nsmallest(4, "afwijking")["Filosoof"])
+        x_per_naam = dict(zip(t["Filosoof"], t["x"]))
+        label_plek = {n: ("top center", "bottom center")[k % 2]
+                      for k, n in enumerate(sorted(gelabeld, key=lambda n: x_per_naam[n]))}
+        f = go.Figure()
+        for gen in GENDER_VOLGORDE:
+            d = t[t["Gender"] == gen]
+            if d.empty:
+                continue
+            # kleine, vaste verschuiving zodat punten met dezelfde waarden niet precies overlappen
+            sprei = [((zlib.crc32(n.encode()) % 1000) / 1000 - 0.5) * 0.3 for n in d["Filosoof"]]
+            f.add_scatter(
+                x=d["x"], y=d["y"] + sprei, mode="markers+text", name=gen,
+                text=[n if n in gelabeld else "" for n in d["Filosoof"]],
+                textposition=[label_plek.get(n, "top center") for n in d["Filosoof"]],
+                textfont=dict(size=11),
+                marker=dict(size=11, color=GENDER_KLEUR[gen], line=dict(width=1, color="white")),
+                customdata=[[n, int(a), int(b)] for n, a, b in zip(d["Filosoof"], d["x"], d["y"])],
+                hovertemplate="<b>%{customdata[0]}</b><br>%{customdata[1]} taalversies"
+                              "<br>%{customdata[2]}x gekozen<extra></extra>")
+        weg = len(uniek) - len(t)
+        f.update_layout(
+            title=(f"Bekendheid tegenover aantal keuzes{suffix}<br><sup>Linksboven: vaker "
+                   f"gekozen dan hun bekendheid doet verwachten. Rechtsonder: bekend, maar zelden "
+                   f"gekozen." + (f" {weg} filosofen zonder gegevens niet getoond." if weg else "")
+                   + "</sup>"),
+            xaxis=dict(title="Aantal taalversies van het Wikipedia-artikel (maat voor bekendheid)",
+                       type="log", gridcolor="#e5e5e5",
+                       tickmode="array", tickvals=[1, 2, 5, 10, 20, 50, 100, 200, 500],
+                       ticktext=["1", "2", "5", "10", "20", "50", "100", "200", "500"]),
+            yaxis=dict(title="Aantal keuzes", dtick=1, gridcolor="#e5e5e5"),
+            plot_bgcolor="white", height=560, margin=dict(l=10, r=10, t=90, b=60))
+        figuren.append(f)
+    return figuren
+
+
+def maak_figuren(df, label, jaren, telling, kanten=()):
     """Kaart, staafdiagram en tijdlijn voor één selectie (df = de regels van die selectie)."""
     df = df.copy()
     meerdere = len(jaren) > 1
@@ -603,7 +860,7 @@ def maak_figuren(df, label, jaren, telling):
                         margin=dict(l=10, r=10, t=90, b=20),
                         legend=dict(orientation="h", y=-0.02, x=0.5, xanchor="center"))
 
-    figuren = [kaart, staaf, tijd, taart]
+    figuren = [kaart, staaf, tijd, taart] + maak_extra_figuren(uniek, suffix, kanten)
     for f in figuren:
         f.update_layout(autosize=True, width=None)
     return figuren
@@ -813,9 +1070,10 @@ def main():
     controle.to_csv(CSV_CONTROLE, index=False)
     toon_overzicht(ids_tabel, controle, personen)
     overzicht = personen[["Filosoof", "wikidata_id", "wikidata_label", "Geboortejaar",
-                          "Sterfjaar", "Gender", "Geboorteplaats", "Sterfplaats",
-                          "bronnen"]].copy()
-    overzicht[["Geboortejaar", "Sterfjaar"]] = overzicht[["Geboortejaar", "Sterfjaar"]].astype("Int64")
+                          "Sterfjaar", "Gender", "Stromingen", "Wikipedia_talen",
+                          "Geboorteplaats", "Sterfplaats", "bronnen"]].copy()
+    kolommen = ["Geboortejaar", "Sterfjaar", "Wikipedia_talen"]
+    overzicht[kolommen] = overzicht[kolommen].astype("Int64")
     overzicht.to_csv(CSV_PERSONEN, index=False, encoding="utf-8")
 
     uit_wikidata = (personen["bronnen"] == "wikidata").sum()
@@ -831,12 +1089,20 @@ def main():
               f"taartdiagrammen; vul aan in {CSV_FALLBACK.name}, kolom gender; "
               f"overzicht in {CSV_PERSONEN.name})", file=sys.stderr)
 
-    df = rijen.merge(personen.drop(columns=["bronnen"]), on="Filosoof", how="left")
+    df = rijen.merge(personen.drop(columns=["bronnen", "invloed_van", "wd_gebruikt"]),
+                     on="Filosoof", how="left")
 
-    selecties = [(ALLE, maak_figuren(df, ALLE, jaren, args.telling))]
+    qid_naar_naam = {r.wikidata_id: r.Filosoof for r in personen.itertuples()
+                     if r.wd_gebruikt and r.wikidata_id}
+    kanten = {(qid_naar_naam[q], r.Filosoof) for r in personen.itertuples() if r.wd_gebruikt
+              for q in r.invloed_van if q in qid_naar_naam}
+    print(f"{len(kanten)} invloedsrelaties tussen de filosofen in Wikidata")
+
+    selecties = [(ALLE, maak_figuren(df, ALLE, jaren, args.telling, kanten))]
     if len(jaren) > 1:
         for j in sorted(jaren, key=jaar_sleutel, reverse=True):
-            selecties.append((j, maak_figuren(df[df["Jaar"] == j], j, jaren, args.telling)))
+            selecties.append((j, maak_figuren(df[df["Jaar"] == j], j, jaren, args.telling,
+                                               kanten)))
     extra = [maak_overzicht(df, jaren)] if len(jaren) > 1 else []
     schrijf_html(selecties, extra, args.uitvoer,
                  f"Gegevens: <a href='https://www.wikidata.org'>Wikidata</a> (CC0), "
