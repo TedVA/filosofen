@@ -74,6 +74,16 @@ CACHE_EIGENSCHAP = URIRef("urn:filosofen:versie")
 GENDER_QID = {"Q6581072": "Vrouw", "Q6581097": "Man"}   # alles anders in P21 = 'Anders'
 GENDER_VOLGORDE = ["Vrouw", "Man", "Anders", "Onbekend"]
 GENDER_KLEUR = {"Vrouw": "#E69F00", "Man": "#0072B2", "Anders": "#009E73", "Onbekend": "#999999"}
+# De 'canonieke' auteurs: die mogen niet gekozen worden, maar staan wel (in een eigen kleur)
+# in het invloedennetwerk. De jaren (geboorte, overlijden) dienen alleen om te controleren dat
+# het juiste Wikidata-item gekoppeld wordt.
+CANON = {"René Descartes": (1596, 1650), "Baruch Spinoza": (1632, 1677),
+         "Gottfried Wilhelm Leibniz": (1646, 1716), "John Locke": (1632, 1704),
+         "George Berkeley": (1685, 1753), "David Hume": (1711, 1776),
+         "Immanuel Kant": (1724, 1804), "Georg Wilhelm Friedrich Hegel": (1770, 1831),
+         "Karl Marx": (1818, 1883), "Friedrich Nietzsche": (1844, 1900)}
+CANON_KLEUR = "#D55E00"
+CANON_LABEL = "Canonieke auteur (niet te kiezen)"
 MAX_AFSTAND_KM = 100  # groter verschil met de handmatige gegevens komt in controle.csv
 
 
@@ -450,7 +460,8 @@ def afstand_km(lat1, lon1, lat2, lon2):
     return 12742 * math.asin(math.sqrt(a))
 
 
-def stel_personen_samen(namen, ids, g, fallback, varianten=None, vertrouwd=frozenset()):
+def stel_personen_samen(namen, ids, g, fallback, varianten=None, vertrouwd=frozenset(),
+                        stil=frozenset()):
     """Combineert Wikidata en fallback tot één rij per filosoof, plus een controlelijst."""
     rijen, controle = [], []
     for naam in namen:
@@ -493,7 +504,8 @@ def stel_personen_samen(namen, ids, g, fallback, varianten=None, vertrouwd=froze
                  if fb is not None else None)
             gekozen = w or h
             if gekozen is None:
-                print(f"WAARSCHUWING: geen {veld.lower()} voor {naam}", file=sys.stderr)
+                if naam not in stil:
+                    print(f"WAARSCHUWING: geen {veld.lower()} voor {naam}", file=sys.stderr)
                 gekozen = (None, None, None)
             elif not w:
                 rij["bronnen"].append(f"{veld}: handmatig")
@@ -575,10 +587,11 @@ def _leeg(titel, tekst, hoogte=300):
     return f
 
 
-def maak_extra_figuren(uniek, suffix, kanten):
-    """Eeuwen, levensduur, stromingen, invloedennetwerk en bekendheid tegenover keuzes.
+def maak_extra_figuren(uniek, suffix, kanten, canon=frozenset()):
+    """Eeuwen, levensduur, invloedennetwerk en bekendheid tegenover keuzes.
 
-    uniek: één rij per filosoof in de selectie; kanten: {(beïnvloeder, beïnvloede)} met namen.
+    uniek: één rij per filosoof in de selectie; kanten: {(beïnvloeder, beïnvloede)} met namen;
+    canon: namen van de canonieke auteurs die in het netwerk meedoen.
     """
     uniek = uniek.copy()
     uniek["Gender"] = uniek["Gender"].fillna("Onbekend")
@@ -631,36 +644,10 @@ def maak_extra_figuren(uniek, suffix, kanten):
                         plot_bgcolor="white", height=480, margin=marge)
         figuren.append(f)
 
-    # 7. Stromingen (Wikidata P135)
-    per_stroming, zonder = defaultdict(list), 0
-    for r in uniek.itertuples():
-        lijst = [x for x in (r.Stromingen.split(" | ") if isinstance(r.Stromingen, str) else [])
-                 if x]
-        zonder += not lijst
-        for x in lijst:
-            per_stroming[x].append(r.Filosoof)
-    top = sorted(per_stroming.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:15][::-1]
-    if not top:
-        figuren.append(_leeg("Filosofische stromingen" + suffix,
-                             "Wikidata noemt voor deze filosofen geen stroming."))
-    else:
-        f = go.Figure(go.Bar(
-            y=[k for k, _ in top], x=[len(v) for _, v in top], orientation="h",
-            text=[len(v) for _, v in top], textposition="outside", marker_color="#2c5f8a",
-            customdata=[["<br>".join(sorted(v))] for _, v in top],
-            hovertemplate="<b>%{y}</b>: %{x}<br>%{customdata[0]}<extra></extra>"))
-        f.update_layout(
-            title="Filosofische stromingen volgens Wikidata" + suffix,
-            xaxis=dict(title=f"Aantal verschillende filosofen (een filosoof kan bij meer dan één "
-                             f"stroming horen). {zonder} van {len(uniek)} hebben geen stroming "
-                             f"in Wikidata.", dtick=1),
-            plot_bgcolor="white", height=max(400, 30 * len(top) + 140),
-            margin=dict(l=10, r=40, t=70, b=90))
-        figuren.append(f)
-
-    # 8. Invloedennetwerk (Wikidata P737, P1066, P184): pijl = 'beïnvloedde'
+    # 7. Invloedennetwerk (Wikidata P737, P1066, P184): pijl = 'beïnvloedde'
     namen = set(uniek["Filosoof"])
-    kn = sorted({(a, b) for a, b in kanten if a in namen and b in namen and a != b})
+    alle = namen | set(canon)
+    kn = sorted({(a, b) for a, b in kanten if a in alle and b in alle and a != b})
     if not kn:
         figuren.append(_leeg("Invloedennetwerk" + suffix,
                              "Wikidata kent geen invloeden of leraar-leerlingrelaties tussen "
@@ -675,8 +662,22 @@ def maak_extra_figuren(uniek, suffix, kanten):
             voor[b].append(a)
             na[a].append(b)
         f = go.Figure()
+        canon_nodes = [x for x in G.nodes if x in canon and x not in namen]
+        if canon_nodes:
+            f.add_scatter(
+                x=[pos[x][0] for x in canon_nodes], y=[pos[x][1] for x in canon_nodes],
+                mode="markers+text", text=canon_nodes, name=CANON_LABEL,
+                textfont=dict(size=11, color=CANON_KLEUR),
+                textposition=[("top center", "bottom center", "middle right", "middle left")[i % 4]
+                              for i in range(len(canon_nodes))],
+                marker=dict(size=18, symbol="diamond", color=CANON_KLEUR,
+                            line=dict(width=1, color="white")),
+                customdata=[["; ".join(voor[x]) or "–", "; ".join(na[x]) or "–"]
+                            for x in canon_nodes],
+                hovertemplate="<b>%{text}</b> (canoniek)<br>Beïnvloed door: %{customdata[0]}"
+                              "<br>Beïnvloedde: %{customdata[1]}<extra></extra>")
         for gen in GENDER_VOLGORDE:
-            nodes = [x for x in G.nodes if info.loc[x, "Gender"] == gen]
+            nodes = [x for x in G.nodes if x in namen and info.loc[x, "Gender"] == gen]
             if not nodes:
                 continue
             f.add_scatter(
@@ -697,22 +698,22 @@ def maak_extra_figuren(uniek, suffix, kanten):
                                showarrow=True, arrowhead=2, arrowsize=1.1, arrowwidth=1,
                                arrowcolor="#8a8a8a"))
         xs, ys = [q[0] for q in pos.values()], [q[1] for q in pos.values()]
-        x_bereik = [min(xs) - 2.5, max(xs) + 2.5]
+        x_bereik = [min(xs) - 4.0, max(xs) + 4.0]
         y_bereik = [min(ys) - 1.5, max(ys) + 1.5]
         hoogte = int(min(900, max(340, 170 + 960 * (y_bereik[1] - y_bereik[0])
                                   / (x_bereik[1] - x_bereik[0]))))
         f.update_traces(cliponaxis=False)
-        losse = len(uniek) - G.number_of_nodes()
+        losse = len(uniek) - sum(1 for x in G.nodes if x in namen)
         f.update_layout(
             title=(f"Invloedennetwerk{suffix}<br><sup>Pijl = beïnvloedde of gaf les aan; "
-                   f"grootte = hoe vaak gekozen. {losse} van {len(uniek)} filosofen hebben geen "
+                   f"grootte = hoe vaak gekozen; ruit = canonieke auteur. {losse} van {len(uniek)} filosofen hebben geen "
                    f"verbinding in Wikidata en staan er niet in.</sup>"),
             annotations=pijlen, xaxis=dict(visible=False, range=x_bereik),
             yaxis=dict(visible=False, range=y_bereik),
             plot_bgcolor="white", height=hoogte, margin=dict(l=10, r=10, t=90, b=20))
         figuren.append(f)
 
-    # 9. Bekendheid (taalversies Wikipedia) tegenover aantal keuzes
+    # 8. Bekendheid (taalversies Wikipedia) tegenover aantal keuzes
     t = uniek.dropna(subset=["Wikipedia_talen"]).copy()
     if t.empty:
         figuren.append(_leeg("Bekendheid tegenover keuzes" + suffix,
@@ -758,7 +759,7 @@ def maak_extra_figuren(uniek, suffix, kanten):
     return figuren
 
 
-def maak_figuren(df, label, jaren, telling, kanten=()):
+def maak_figuren(df, label, jaren, telling, kanten=(), canon=frozenset()):
     """Kaart, staafdiagram en tijdlijn voor één selectie (df = de regels van die selectie)."""
     df = df.copy()
     meerdere = len(jaren) > 1
@@ -869,7 +870,7 @@ def maak_figuren(df, label, jaren, telling, kanten=()):
                         margin=dict(l=10, r=10, t=90, b=20),
                         legend=dict(orientation="h", y=-0.02, x=0.5, xanchor="center"))
 
-    figuren = [kaart, staaf, tijd, taart] + maak_extra_figuren(uniek, suffix, kanten)
+    figuren = [kaart, staaf, tijd, taart] + maak_extra_figuren(uniek, suffix, kanten, canon)
     for f in figuren:
         f.update_layout(autosize=True, width=None)
     return figuren
@@ -1052,7 +1053,9 @@ def main():
 
     verwacht = {n: (int(fallback.loc[n, "geboortejaar"]), int(fallback.loc[n, "sterfjaar"]))
                 for n in namen if n in fallback.index}
-    ids, ids_tabel = bepaal_ids(namen, args.offline, verwacht)
+    canon_namen = [n for n in CANON if n not in namen]
+    verwacht.update({n: CANON[n] for n in canon_namen})
+    ids, ids_tabel = bepaal_ids(namen + canon_namen, args.offline, verwacht)
     vertrouwd = set(ids_tabel.loc[ids_tabel["gecontroleerd"] == "ja", "Filosoof"])
 
     # Naamvarianten die naar hetzelfde Wikidata-item wijzen samenvoegen.
@@ -1063,17 +1066,29 @@ def main():
     varianten = {}
     for n, c in canon.items():
         varianten.setdefault(c, []).append(n)
+    # Een canonieke auteur die toch in de lijst blijkt te staan, is gewoon een gekozen filosoof.
+    gekozen_qids = {ids[n] for n in namen if n in ids}
+    canon_namen = [n for n in canon_namen if ids.get(n) not in gekozen_qids]
     samengevoegd = [[c, "Naamvariant samengevoegd", ids[n], n, ""]
                     for n, c in canon.items() if n != c]
     for rij in samengevoegd:
         print(f"  Samengevoegd: '{rij[3]}' -> '{rij[0]}'")
     rijen["Filosoof"] = rijen["Filosoof"].map(canon)
     uniek_namen = list(dict.fromkeys(canon.values()))
-    ids_canon = {c: ids[c] for c in uniek_namen if c in ids}
+    ids_canon = {c: ids[c] for c in uniek_namen + canon_namen if c in ids}
 
-    g = haal_rdf(set(ids.values()), args.refresh, args.offline) if ids else Graph()
-    personen, controle = stel_personen_samen(uniek_namen, ids_canon, g, fallback, varianten,
-                                                   vertrouwd)
+    g = haal_rdf(set(ids_canon.values()), args.refresh, args.offline) if ids_canon else Graph()
+    alle_personen, controle = stel_personen_samen(uniek_namen + canon_namen, ids_canon, g,
+                                                  fallback, varianten, vertrouwd,
+                                                  stil=frozenset(canon_namen))
+    personen = alle_personen[alle_personen["Filosoof"].isin(uniek_namen)].reset_index(drop=True)
+    canon_in_netwerk = frozenset(
+        alle_personen.loc[alle_personen["Filosoof"].isin(canon_namen) & alle_personen["wd_gebruikt"],
+                          "Filosoof"])
+    for n in canon_namen:
+        if n not in canon_in_netwerk:
+            print(f"WAARSCHUWING: geen Wikidata-gegevens voor canonieke auteur {n}; "
+                  f"hij staat niet in het netwerk (zie {CSV_IDS.name})", file=sys.stderr)
     controle = pd.concat([controle, pd.DataFrame(samengevoegd, columns=controle.columns)],
                          ignore_index=True)
     controle.to_csv(CSV_CONTROLE, index=False)
@@ -1101,17 +1116,18 @@ def main():
     df = rijen.merge(personen.drop(columns=["bronnen", "invloed_van", "wd_gebruikt"]),
                      on="Filosoof", how="left")
 
-    qid_naar_naam = {r.wikidata_id: r.Filosoof for r in personen.itertuples()
+    qid_naar_naam = {r.wikidata_id: r.Filosoof for r in alle_personen.itertuples()
                      if r.wd_gebruikt and r.wikidata_id}
-    kanten = {(qid_naar_naam[q], r.Filosoof) for r in personen.itertuples() if r.wd_gebruikt
+    kanten = {(qid_naar_naam[q], r.Filosoof) for r in alle_personen.itertuples() if r.wd_gebruikt
               for q in r.invloed_van if q in qid_naar_naam}
     print(f"{len(kanten)} invloedsrelaties tussen de filosofen in Wikidata")
 
-    selecties = [(ALLE, maak_figuren(df, ALLE, jaren, args.telling, kanten))]
+    selecties = [(ALLE, maak_figuren(df, ALLE, jaren, args.telling, kanten,
+                                       canon_in_netwerk))]
     if len(jaren) > 1:
         for j in sorted(jaren, key=jaar_sleutel, reverse=True):
             selecties.append((j, maak_figuren(df[df["Jaar"] == j], j, jaren, args.telling,
-                                               kanten)))
+                                               kanten, canon_in_netwerk)))
     extra = [maak_overzicht(df, jaren)] if len(jaren) > 1 else []
     schrijf_html(selecties, extra, args.uitvoer,
                  f"Gegevens: <a href='https://www.wikidata.org'>Wikidata</a> (CC0), "
