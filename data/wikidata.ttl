@@ -54,22 +54,6 @@ wd:Q1246390 rdfs:label "John Witherspoon"@en,
         wd:Q316367,
         wd:Q915031 .
 
-wd:Q1290 rdfs:label "Blaise Pascal"@en,
-        "Blaise Pascal"@mul,
-        "Blaise Pascal"@nl ;
-    wikibase:sitelinks 197 ;
-    p:P569 wds:q1290-2A467274-CD69-4741-A63A-E33FBF847D7C ;
-    p:P570 wds:q1290-2D4EE287-BB50-415C-AB43-DEAEAE239DDF ;
-    wdt:P184 wd:Q188663 ;
-    wdt:P19 wd:Q111362759 ;
-    wdt:P20 wd:Q90 ;
-    wdt:P21 wd:Q6581097 ;
-    wdt:P737 wd:Q183144,
-        wd:Q318943,
-        wd:Q41568,
-        wd:Q8018,
-        wd:Q9191 .
-
 wd:Q131149 rdfs:label "Henry David Thoreau"@en,
         "Henry David Thoreau"@mul,
         "Henry David Thoreau"@nl ;
@@ -117,27 +101,6 @@ wd:Q1375105 rdfs:label "François Hemsterhuis"@en,
     wdt:P20 wd:Q36600 ;
     wdt:P21 wd:Q6581097 .
 
-wd:Q1399 rdfs:label "Niccolò Machiavelli"@en,
-        "Niccolò Machiavelli"@mul ;
-    wikibase:sitelinks 231 ;
-    p:P569 wds:Q1399-D51EBAC1-6D96-4169-8EB8-2F049E2DBFD0 ;
-    p:P570 wds:Q1399-E426A9CD-4969-4010-A9A3-EA1D0589316E,
-        wds:Q1399-c0305314-8252-4bc7-b47d-5c3695f536b0 ;
-    wdt:P135 wd:Q1474884 ;
-    wdt:P19 wd:Q2044 ;
-    wdt:P20 wd:Q2044,
-        wd:Q2509922 ;
-    wdt:P21 wd:Q6581097 .
-
-wd:Q15975 rdfs:label "Montesquieu"@mul,
-        "Charles de Montesquieu"@nl ;
-    wikibase:sitelinks 164 ;
-    p:P569 wds:q15975-193C5915-CB96-40AE-9DF9-DFB511069064 ;
-    p:P570 wds:q15975-0C6F05FA-3F2B-45DA-8579-D2BEFFECD772 ;
-    wdt:P19 wd:Q1859459 ;
-    wdt:P20 wd:Q90 ;
-    wdt:P21 wd:Q6581097 .
-
 wd:Q183074 rdfs:label "Sor Juana Inés"@en,
         "Sor Juana Inés de la Cruz"@mul,
         "Juana Inés de la Cruz"@nl ;
@@ -150,20 +113,6 @@ wd:Q183074 rdfs:label "Sor Juana Inés"@en,
     wdt:P19 wd:Q3947701 ;
     wdt:P20 wd:Q1489 ;
     wdt:P21 wd:Q6581072 .
-
-wd:Q192315 rdfs:label "Pierre Gassendi"@en,
-        "Pierre Gassendi"@mul,
-        "Pierre Gassendi"@nl ;
-    wikibase:sitelinks 60 ;
-    p:P569 wds:Q192315-31C088CC-89DA-486E-9194-12F068A9F670,
-        wds:q192315-6BC3E72E-864F-4CDB-95AE-B2A260562A95 ;
-    p:P570 wds:Q192315-E684ED88-D2AF-44EB-B4A7-C3F6F4509A42,
-        wds:q192315-598F023A-CF3B-4293-A145-E24F08764BE6 ;
-    wdt:P1066 wd:Q55553912 ;
-    wdt:P19 wd:Q865757 ;
-    wdt:P20 wd:Q90 ;
-    wdt:P21 wd:Q6581097 ;
-    wdt:P737 wd:Q43216 .
 
 wd:Q19756233 rdfs:label "Josina Carolina van Lynden"@en,
         "Josina Carolina van Lynden"@nl ;
@@ -203,20 +152,6 @@ wd:Q2196759 rdfs:label "Johannes Kinker"@en,
     wdt:P19 wd:Q2226170 ;
     wdt:P20 wd:Q727 ;
     wdt:P21 wd:Q6581097 .
-
-wd:Q2332520 rdfs:label "Damaris Cudworth Masham"@mul ;
-    wikibase:sitelinks 22 ;
-    p:P569 wds:Q2332520-EF13AFB3-C02E-436B-981B-8FD0D2A9D15E ;
-    p:P570 wds:Q2332520-06BDE71F-9276-4B43-9778-B2DE0BD129D6 ;
-    wdt:P19 wd:Q350 ;
-    wdt:P20 wd:Q84 ;
-    wdt:P21 wd:Q6581072 ;
-    wdt:P737 wd:Q134189,
-        wd:Q154751,
-        wd:Q528261,
-        wd:Q8018,
-        wd:Q859,
-        wd:Q868 .
 
 wd:Q234570 rdfs:label "Harriet Martineau"@en,
         "Harriet Martineau"@mul,
@@ -318,25 +253,6 @@ wd:Q3198622 rdfs:label "Kondiaronk"@en,
     wdt:P20 wd:Q340 ;
     wdt:P21 wd:Q6581097 .
 
-wd:Q37621 rdfs:label "Thomas Hobbes"@en,
-        "Thomas Hobbes"@mul,
-        "Thomas Hobbes"@nl ;
-    wikibase:sitelinks 161 ;
-    p:P569 wds:Q37621-4C4D5AE6-EDE7-45F8-9315-F47608CE2965,
-        wds:q37621-A23515E5-E4E8-41EF-85D0-249E6738F688 ;
-    p:P570 wds:Q37621-D083C94F-FAAC-4A5D-8660-9EBFDB145BE6,
-        wds:q37621-28915B96-ECA2-49DC-B83D-C00DCDB1D7E8 ;
-    wdt:P135 wd:Q131133,
-        wd:Q644971,
-        wd:Q83368 ;
-    wdt:P19 wd:Q745956 ;
-    wdt:P20 wd:Q2526406 ;
-    wdt:P21 wd:Q6581097 ;
-    wdt:P737 wd:Q154959,
-        wd:Q37388,
-        wd:Q859,
-        wd:Q868 .
-
 wd:Q378462 rdfs:label "Wang Yangming"@en,
         "Wang Yangming"@nl ;
     wikibase:sitelinks 49 ;
@@ -346,16 +262,6 @@ wd:Q378462 rdfs:label "Wang Yangming"@en,
         wd:Q825754 ;
     wdt:P19 wd:Q1011201 ;
     wdt:P20 wd:Q363166 ;
-    wdt:P21 wd:Q6581097 .
-
-wd:Q379912 rdfs:label "Bernard Mandeville"@en,
-        "Bernard Mandeville"@nl ;
-    wikibase:sitelinks 46 ;
-    p:P569 wds:Q379912-396A6ACB-28A7-48F8-9A4F-3C2E99E47E4F ;
-    p:P570 wds:Q379912-D4DEAF91-2B76-4DE8-924E-2B06F8AB6908 ;
-    wdt:P184 wd:Q1710035 ;
-    wdt:P19 wd:Q34370 ;
-    wdt:P20 wd:Q58888182 ;
     wdt:P21 wd:Q6581097 .
 
 wd:Q43499 rdfs:label "Erasmus"@en,
@@ -597,10 +503,12 @@ wd:Q76177 rdfs:label "Philipp Mainländer"@en,
     wdt:P19 wd:Q3042 ;
     wdt:P20 wd:Q3042 ;
     wdt:P21 wd:Q6581097 ;
-    wdt:P737 wd:Q38193 .
+    wdt:P737 wd:Q38193,
+        wd:Q51666,
+        wd:Q9312,
+        wd:Q9441 .
 
-wd:Q76568 rdfs:label "Heinrich Cornelius Agrippa"@en,
-        "Heinrich Cornelius Agrippa"@mul,
+wd:Q76568 rdfs:label "Heinrich Cornelius Agrippa"@mul,
         "Heinrich Cornelius Agrippa von Nettesheim"@nl ;
     wikibase:sitelinks 61 ;
     p:P569 wds:q76568-9540FDDF-79C7-4ED1-ACC5-B993B8A318DB ;
@@ -665,6 +573,12 @@ wd:Q1011201 rdfs:label "Yuyao City"@en,
     wdt:P17 wd:Q148 ;
     wdt:P625 "Point(121.15463 30.037195)"^^geo:wktLiteral .
 
+wd:Q1022 rdfs:label "Stuttgart"@en,
+        "Stuttgart"@mul,
+        "Stuttgart"@nl ;
+    wdt:P17 wd:Q183 ;
+    wdt:P625 "Point(9.18 48.7775)"^^geo:wktLiteral .
+
 wd:Q109566736 rdfs:label "Kraljevec"@en,
         "Kraljevec"@nl ;
     wdt:P17 wd:Q224 ;
@@ -684,6 +598,7 @@ wd:Q1206012 rdfs:label "German Reich"@en,
         "Duitse Rijk"@nl .
 
 wd:Q123219 rdfs:label "Spitalfields"@en,
+        "Spitalfields"@mul,
         "Spitalfields"@nl ;
     wdt:P17 wd:Q145 ;
     wdt:P625 "Point(-0.075 51.5166)"^^geo:wktLiteral .
@@ -703,9 +618,6 @@ wd:Q124237 rdfs:label "Pentonville"@en,
         "Pentonville"@nl ;
     wdt:P17 wd:Q145 ;
     wdt:P625 "Point(-0.1031 51.535)"^^geo:wktLiteral .
-
-wd:Q12539 rdfs:label "Age of Enlightenment"@en,
-        "De Verlichting"@nl .
 
 wd:Q12548 rdfs:label "Holy Roman Empire"@en,
         "Heilige Roomse Rijk"@nl .
@@ -728,6 +640,8 @@ wd:Q13375 rdfs:label "Pisa"@en,
         "Pisa"@nl ;
     wdt:P17 wd:Q38 ;
     wdt:P625 "Point(10.4 43.716666666)"^^geo:wktLiteral .
+
+wd:Q1361365 rdfs:label "immaterialism"@en .
 
 wd:Q1395219 rdfs:label "skepticism"@en,
         "scepticisme"@nl .
@@ -768,6 +682,14 @@ wd:Q151624 rdfs:label "German Confederation"@en,
         "Deutscher Bund"@mul,
         "Duitse Bond"@nl .
 
+wd:Q15180 rdfs:label "Soviet Union"@en,
+        "Sovjet-Unie"@nl .
+
+wd:Q15215556 rdfs:label "Dysart Castle"@en,
+        "Dysart Castle"@mul ;
+    wdt:P17 wd:Q27 ;
+    wdt:P625 "Point(-7.1215444 52.5020111)"^^geo:wktLiteral .
+
 wd:Q153080 rdfs:label "East Francia"@en,
         "Oost-Frankische Rijk"@nl .
 
@@ -790,6 +712,15 @@ wd:Q155547 rdfs:label "Johann Gottfried Herder"@en,
         wd:Q9047,
         wd:Q9312 .
 
+wd:Q15975 rdfs:label "Montesquieu"@mul,
+        "Charles de Montesquieu"@nl ;
+    wikibase:sitelinks 164 ;
+    p:P569 wds:q15975-193C5915-CB96-40AE-9DF9-DFB511069064 ;
+    p:P570 wds:q15975-0C6F05FA-3F2B-45DA-8579-D2BEFFECD772 ;
+    wdt:P19 wd:Q1859459 ;
+    wdt:P20 wd:Q90 ;
+    wdt:P21 wd:Q6581097 .
+
 wd:Q16 rdfs:label "Canada"@en,
         "Canada"@nl .
 
@@ -804,11 +735,23 @@ wd:Q1711 rdfs:label "Potsdam"@en,
     wdt:P17 wd:Q183 ;
     wdt:P625 "Point(13.0591397 52.4009309)"^^geo:wktLiteral .
 
+wd:Q1715 rdfs:label "Hanover"@en,
+        "Hannover"@mul,
+        "Hannover"@nl ;
+    wdt:P17 wd:Q183 ;
+    wdt:P625 "Point(9.738611111 52.374444444)"^^geo:wktLiteral .
+
 wd:Q172593 rdfs:label "Montauban"@en,
         "Montauban"@mul,
         "Montauban"@nl ;
     wdt:P17 wd:Q142 ;
     wdt:P625 "Point(1.355 44.017222222)"^^geo:wktLiteral .
+
+wd:Q1754 rdfs:label "Stockholm"@en,
+        "Stockholm"@mul,
+        "Stockholm"@nl ;
+    wdt:P17 wd:Q34 ;
+    wdt:P625 "Point(18.068611111 59.329444444)"^^geo:wktLiteral .
 
 wd:Q175632 rdfs:label "Nuneaton"@en,
         "Nuneaton"@nl ;
@@ -856,18 +799,10 @@ wd:Q181707 rdfs:label "Charles Fourier"@en,
     wdt:P21 wd:Q6581097 ;
     wdt:P737 wd:Q732729 .
 
-wd:Q182128 rdfs:label "Giovanni Pico della Mirandola"@en,
-        "Giovanni Pico della Mirandola"@mul,
-        "Giovanni Pico della Mirandola"@nl ;
-    wikibase:sitelinks 78 ;
-    p:P569 wds:q182128-00C58C5C-80A6-4A1C-B44F-BBC3FA124B57 ;
-    p:P570 wds:q182128-3D43409D-2484-48FF-BABE-2F03FCFF4A44 ;
-    wdt:P1066 wd:Q463405 ;
-    wdt:P135 wd:Q4692 ;
-    wdt:P19 wd:Q100065 ;
-    wdt:P20 wd:Q2044 ;
-    wdt:P21 wd:Q6581097 ;
-    wdt:P737 wd:Q162145 .
+wd:Q1825419 rdfs:label "Wrington"@en,
+        "Wrington"@nl ;
+    wdt:P17 wd:Q145 ;
+    wdt:P625 "Point(-2.7606 51.3617)"^^geo:wktLiteral .
 
 wd:Q184 rdfs:label "Belarus"@en,
         "Wit-Rusland"@nl .
@@ -889,8 +824,25 @@ wd:Q1859459 rdfs:label "Château de la Brède"@en,
 wd:Q188958 rdfs:label "egalitarianism"@en,
         "egalitarisme"@nl .
 
+wd:Q192315 rdfs:label "Pierre Gassendi"@en,
+        "Pierre Gassendi"@mul,
+        "Pierre Gassendi"@nl ;
+    wikibase:sitelinks 60 ;
+    p:P569 wds:Q192315-31C088CC-89DA-486E-9194-12F068A9F670,
+        wds:q192315-6BC3E72E-864F-4CDB-95AE-B2A260562A95 ;
+    p:P570 wds:Q192315-E684ED88-D2AF-44EB-B4A7-C3F6F4509A42,
+        wds:q192315-598F023A-CF3B-4293-A145-E24F08764BE6 ;
+    wdt:P1066 wd:Q55553912 ;
+    wdt:P19 wd:Q865757 ;
+    wdt:P20 wd:Q90 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q43216 .
+
 wd:Q192447 rdfs:label "utopian socialism"@en,
         "Vroege socialisme"@nl .
+
+wd:Q1998646 rdfs:label "philosophical skepticism"@en,
+        "filosofisch scepticisme"@nl .
 
 wd:Q20011474 rdfs:label "Tusculum"@en ;
     wdt:P17 wd:Q30 ;
@@ -903,6 +855,12 @@ wd:Q2031761 rdfs:label "Arcetri"@en,
 
 wd:Q207741 rdfs:label "Sturm und Drang"@en,
         "Sturm und Drang"@nl .
+
+wd:Q2079 rdfs:label "Leipzig"@en,
+        "Leipzig"@mul,
+        "Leipzig"@nl ;
+    wdt:P17 wd:Q183 ;
+    wdt:P625 "Point(12.3747329 51.3406321)"^^geo:wktLiteral .
 
 wd:Q208794 rdfs:label "Lunéville"@en,
         "Lunéville"@mul,
@@ -917,6 +875,11 @@ wd:Q2226170 rdfs:label "Nieuwer-Amstel"@en,
         "Nieuwer-Amstel"@nl ;
     wdt:P17 wd:Q55 ;
     wdt:P625 "Point(4.906944 52.353333)"^^geo:wktLiteral .
+
+wd:Q2233631 rdfs:label "High Laver"@en,
+        "High Laver"@nl ;
+    wdt:P17 wd:Q145 ;
+    wdt:P625 "Point(0.212 51.756)"^^geo:wktLiteral .
 
 wd:Q2250761 rdfs:label "Žukaŭ Barok"@en,
         "Žukaŭ Barok"@mul,
@@ -947,11 +910,19 @@ wd:Q23022 rdfs:label "Edesheim"@en,
     wdt:P17 wd:Q183 ;
     wdt:P625 "Point(8.134444444 49.264166666)"^^geo:wktLiteral .
 
-wd:Q23436 rdfs:label "Edinburgh"@en,
-        "Edinburgh"@mul,
-        "Edinburgh"@nl ;
-    wdt:P17 wd:Q145 ;
-    wdt:P625 "Point(-3.189166666 55.953333333)"^^geo:wktLiteral .
+wd:Q2332520 rdfs:label "Damaris Cudworth Masham"@mul ;
+    wikibase:sitelinks 22 ;
+    p:P569 wds:Q2332520-EF13AFB3-C02E-436B-981B-8FD0D2A9D15E ;
+    p:P570 wds:Q2332520-06BDE71F-9276-4B43-9778-B2DE0BD129D6 ;
+    wdt:P19 wd:Q350 ;
+    wdt:P20 wd:Q84 ;
+    wdt:P21 wd:Q6581072 ;
+    wdt:P737 wd:Q134189,
+        wd:Q154751,
+        wd:Q528261,
+        wd:Q8018,
+        wd:Q859,
+        wd:Q868 .
 
 wd:Q23498721 rdfs:label "Gold Coast"@en,
         "Goudkust"@nl ;
@@ -997,16 +968,15 @@ wd:Q2654295 rdfs:label "Wiuwert"@en,
     wdt:P17 wd:Q55 ;
     wdt:P625 "Point(5.69 53.1089)"^^geo:wktLiteral .
 
+wd:Q27 rdfs:label "Ireland"@en,
+        "Ierland"@nl .
+
 wd:Q270 rdfs:label "Warsaw"@en,
         "Warschau"@nl ;
     wdt:P17 wd:Q36 ;
     wdt:P625 "Point(21.011111111 52.23)"^^geo:wktLiteral .
 
 wd:Q27301872 rdfs:label "Romanticism in France"@en .
-
-wd:Q27306 rdfs:label "Kingdom of Prussia"@en,
-        "Königreich Preußen"@mul,
-        "Koninkrijk Pruisen"@nl .
 
 wd:Q2766547 rdfs:label "'s-Hertogenbosch"@mul,
         "'s-Hertogenbosch"@nl ;
@@ -1025,15 +995,38 @@ wd:Q2966 rdfs:label "Heidelberg"@en,
     wdt:P17 wd:Q183 ;
     wdt:P625 "Point(8.694724 49.4093582)"^^geo:wktLiteral .
 
+wd:Q3138 rdfs:label "Trier"@en,
+        "Trier"@nl ;
+    wdt:P17 wd:Q183 ;
+    wdt:P625 "Point(6.63935 49.75565)"^^geo:wktLiteral .
+
 wd:Q316174 rdfs:label "Herford Abbey"@en,
         "Sticht Herford"@nl ;
     wdt:P17 wd:Q183 ;
     wdt:P625 "Point(8.67028 52.1131)"^^geo:wktLiteral .
 
+wd:Q320299 rdfs:label "Descartes"@en,
+        "Descartes"@mul,
+        "Descartes"@nl ;
+    wdt:P17 wd:Q142 ;
+    wdt:P625 "Point(0.697777777 46.973611111)"^^geo:wktLiteral .
+
+wd:Q34 rdfs:label "Sweden"@en,
+        "Zweden"@nl .
+
 wd:Q340 rdfs:label "Montreal"@en,
         "Montréal"@nl ;
     wdt:P17 wd:Q16 ;
     wdt:P625 "Point(-73.5868411 45.5033426)"^^geo:wktLiteral .
+
+wd:Q34217 rdfs:label "Oxford"@en,
+        "Oxford"@mul,
+        "Oxford"@nl ;
+    wdt:P17 wd:Q145 ;
+    wdt:P625 "Point(-1.257777777 51.751944444)"^^geo:wktLiteral .
+
+wd:Q34266 rdfs:label "Russian Empire"@en,
+        "Keizerrijk Rusland"@nl .
 
 wd:Q35 rdfs:label "Denmark"@en,
         "Denemarken"@nl .
@@ -1049,11 +1042,6 @@ wd:Q363166 rdfs:label "Ganzhou"@en,
     wdt:P17 wd:Q148 ;
     wdt:P625 "Point(114.933611111 25.829166666)"^^geo:wktLiteral .
 
-wd:Q36600 rdfs:label "The Hague"@en,
-        "Den Haag"@nl ;
-    wdt:P17 wd:Q55 ;
-    wdt:P625 "Point(4.31 52.08)"^^geo:wktLiteral .
-
 wd:Q370648 rdfs:label "Fort Michilimackinac"@en,
         "Fort Michilimackinac"@mul,
         "Fort Michilimackinac"@nl ;
@@ -1063,25 +1051,18 @@ wd:Q370648 rdfs:label "Fort Michilimackinac"@en,
 wd:Q37853 rdfs:label "Baroque"@en,
         "barok"@nl .
 
+wd:Q379912 rdfs:label "Bernard Mandeville"@en,
+        "Bernard Mandeville"@nl ;
+    wikibase:sitelinks 46 ;
+    p:P569 wds:Q379912-396A6ACB-28A7-48F8-9A4F-3C2E99E47E4F ;
+    p:P570 wds:Q379912-D4DEAF91-2B76-4DE8-924E-2B06F8AB6908 ;
+    wdt:P184 wd:Q1710035 ;
+    wdt:P19 wd:Q34370 ;
+    wdt:P20 wd:Q58888182 ;
+    wdt:P21 wd:Q6581097 .
+
 wd:Q38066 rdfs:label "existentialism"@en,
         "existentialisme"@nl .
-
-wd:Q38193 rdfs:label "Arthur Schopenhauer"@en,
-        "Arthur Schopenhauer"@mul,
-        "Arthur Schopenhauer"@nl ;
-    wikibase:sitelinks 177 ;
-    p:P569 wds:q38193-14DAA7E0-A69D-4F53-9541-44703E0E612C ;
-    p:P570 wds:q38193-5C4EE1D4-874B-4F56-A4DA-9BE965A4BCEA ;
-    wdt:P135 wd:Q7481907 ;
-    wdt:P19 wd:Q1792 ;
-    wdt:P20 wd:Q1794 ;
-    wdt:P21 wd:Q6581097 ;
-    wdt:P737 wd:Q35802,
-        wd:Q37160,
-        wd:Q5879,
-        wd:Q859,
-        wd:Q9312,
-        wd:Q9353 .
 
 wd:Q391805 rdfs:label "Ambleside"@en,
         "Ambleside"@mul,
@@ -1111,23 +1092,17 @@ wd:Q41304 rdfs:label "Weimar Republic"@en,
         "Weimarer Republik"@mul,
         "Weimarrepubliek"@nl .
 
-wd:Q41568 rdfs:label "Michel de Montaigne"@en,
-        "Michel de Montaigne"@mul,
-        "Michel de Montaigne"@nl ;
-    wikibase:sitelinks 141 ;
-    p:P569 wds:Q41568-071901b1-463d-bf34-d9f0-0a7ebd716c38 ;
-    p:P570 wds:Q41568-c69aa391-fa06-4b2f-9b46-16dbdec96cbc,
-        wds:q41568-6C64640C-DC31-4D16-9F8A-8924DBB7D5F8 ;
-    wdt:P1066 wd:Q1345657,
-        wd:Q715169 ;
-    wdt:P19 wd:Q1333383 ;
-    wdt:P20 wd:Q1333383 ;
-    wdt:P21 wd:Q6581097 .
-
 wd:Q41974 rdfs:label "Franeker"@en,
         "Franeker"@nl ;
     wdt:P17 wd:Q55 ;
     wdt:P625 "Point(5.54 53.1875)"^^geo:wktLiteral .
+
+wd:Q43287 rdfs:label "German Empire"@en,
+        "Deutsches Kaiserreich"@mul,
+        "Duitse Keizerrijk"@nl .
+
+wd:Q460501 rdfs:label "historicism"@en,
+        "historicisme"@nl .
 
 wd:Q4692 rdfs:label "Renaissance"@en,
         "renaissance"@nl .
@@ -1143,10 +1118,18 @@ wd:Q523240 rdfs:label "Concord"@en,
     wdt:P17 wd:Q30 ;
     wdt:P625 "Point(-71.349444444 42.460277777)"^^geo:wktLiteral .
 
+wd:Q529879 rdfs:label "Röcken"@en,
+        "Röcken"@nl ;
+    wdt:P17 wd:Q183 ;
+    wdt:P625 "Point(12.116111111 51.240833333)"^^geo:wktLiteral .
+
 wd:Q5559899 rdfs:label "Gifford"@en,
         "Gifford"@nl ;
     wdt:P17 wd:Q145 ;
     wdt:P625 "Point(-2.745 55.903)"^^geo:wktLiteral .
+
+wd:Q56000 rdfs:label "naturalism"@en,
+        "naturalisme"@nl .
 
 wd:Q58888182 rdfs:label "Hackney"@en ;
     wdt:P17 wd:Q145 ;
@@ -1185,6 +1168,11 @@ wd:Q6381 rdfs:label "Sarlat-la-Canéda"@en,
     wdt:P17 wd:Q142 ;
     wdt:P625 "Point(1.216666666 44.89)"^^geo:wktLiteral .
 
+wd:Q64 rdfs:label "Berlin"@en,
+        "Berlijn"@nl ;
+    wdt:P17 wd:Q183 ;
+    wdt:P625 "Point(13.383333333 52.516666666)"^^geo:wktLiteral .
+
 wd:Q644971 rdfs:label "legal positivism"@en,
         "rechtspositivisme"@nl .
 
@@ -1194,22 +1182,8 @@ wd:Q64694 rdfs:label "Dornach"@en,
     wdt:P17 wd:Q39 ;
     wdt:P625 "Point(7.618055555 47.478888888)"^^geo:wktLiteral .
 
-wd:Q6527 rdfs:label "Jean-Jacques Rousseau"@en,
-        "Jean-Jacques Rousseau"@mul ;
-    wikibase:sitelinks 237 ;
-    p:P569 wds:q6527-3BEB59AF-58FC-48FA-AB81-09DF507C242D ;
-    p:P570 wds:q6527-545B8F21-7CE7-43CA-82C7-94A7892A507C ;
-    wdt:P135 wd:Q10710179,
-        wd:Q8361 ;
-    wdt:P19 wd:Q71 ;
-    wdt:P20 wd:Q391953 ;
-    wdt:P21 wd:Q6581097 .
-
 wd:Q667661 rdfs:label "literary realism"@en,
         "realisme"@nl .
-
-wd:Q679842 rdfs:label "German idealism"@en,
-        "Duits idealisme"@nl .
 
 wd:Q690 rdfs:label "Delft"@en,
         "Delft"@mul,
@@ -1255,9 +1229,6 @@ wd:Q71 rdfs:label "Geneva"@en,
 wd:Q7252 rdfs:label "feminism"@en,
         "feminisme"@nl .
 
-wd:Q7318 rdfs:label "Nazi Germany"@en,
-        "nazi-Duitsland"@nl .
-
 wd:Q745956 rdfs:label "Westport"@en,
         "Westport, Wiltshire"@nl ;
     wdt:P17 wd:Q145 ;
@@ -1269,19 +1240,6 @@ wd:Q746303 rdfs:label "Donji Kraljevec"@en,
     wdt:P625 "Point(16.65 46.37)"^^geo:wktLiteral .
 
 wd:Q7481907 rdfs:label "irrationalism"@en .
-
-wd:Q77017 rdfs:label "Jakob Böhme"@en,
-        "Jakob Böhme"@mul,
-        "Jakob Böhme"@nl ;
-    wikibase:sitelinks 59 ;
-    p:P569 wds:Q77017-4B661C8D-A7F5-4965-A025-914C4182BAEE,
-        wds:q77017-42B5F494-7A32-4E2B-8EA8-BA8BF8CD1BC1 ;
-    p:P570 wds:Q77017-4C58DB17-A214-46EE-A74C-4D37A5591EA7,
-        wds:Q77017-5c7d7ce6-4305-0e34-5300-c0517be4f8cc,
-        wds:q77017-6212EC14-F9CD-4B13-9840-F3D55C97C475 ;
-    wdt:P19 wd:Q9344380 ;
-    wdt:P20 wd:Q4077 ;
-    wdt:P21 wd:Q6581097 .
 
 wd:Q78 rdfs:label "Basel"@en,
         "Bazel"@nl ;
@@ -1297,14 +1255,8 @@ wd:Q792509 rdfs:label "Axim"@en,
 wd:Q825754 rdfs:label "Neo-Confucianism"@en,
         "Neoconfucianisme"@nl .
 
-wd:Q83368 rdfs:label "empiricism"@en,
-        "empirisme"@nl .
-
 wd:Q8361 rdfs:label "Baroque music"@en,
         "barokmuziek"@nl .
-
-wd:Q842333 rdfs:label "Western philosophy"@en,
-        "westerse filosofie"@nl .
 
 wd:Q865757 rdfs:label "Champtercier"@en,
         "Champtercier"@mul,
@@ -1315,12 +1267,111 @@ wd:Q865757 rdfs:label "Champtercier"@en,
 wd:Q8680 rdfs:label "British Empire"@en,
         "Britse Rijk"@nl .
 
+wd:Q9061 rdfs:label "Karl Marx"@en,
+        "Karl Marx"@mul ;
+    wikibase:sitelinks 314 ;
+    p:P569 wds:q9061-8F9FA880-3B5B-4F6B-8556-900117CCB266 ;
+    p:P570 wds:q9061-E6D63B17-E3B6-4D13-A831-00A0F02CA1E6 ;
+    wdt:P1066 wd:Q69028 ;
+    wdt:P184 wd:Q76878 ;
+    wdt:P19 wd:Q3138 ;
+    wdt:P20 wd:Q84 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q1170769,
+        wd:Q76422,
+        wd:Q76725,
+        wd:Q9235 .
+
+wd:Q906313 rdfs:label "Hegelianism"@en .
+
 wd:Q917440 rdfs:label "Renaissance philosophy"@en,
         "Renaissancefilosofie"@nl .
 
 wd:Q9344380 rdfs:label "Stary Zawidów"@en ;
     wdt:P17 wd:Q36 ;
     wdt:P625 "Point(15.082294722 51.024331388)"^^geo:wktLiteral .
+
+wd:Q9358 rdfs:label "Friedrich Nietzsche"@en,
+        "Friedrich Nietzsche"@mul ;
+    wikibase:sitelinks 257 ;
+    p:P569 wds:q9358-441DCE30-B8B2-4145-AD23-4A9398882127 ;
+    p:P570 wds:q9358-E4CFA246-67FD-472E-A421-E75C98589889 ;
+    wdt:P1066 wd:Q59945,
+        wd:Q64632 ;
+    wdt:P19 wd:Q529879 ;
+    wdt:P20 wd:Q3955 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q1035,
+        wd:Q1048,
+        wd:Q125551,
+        wd:Q12718,
+        wd:Q1290,
+        wd:Q13894,
+        wd:Q1399,
+        wd:Q1511,
+        wd:Q168542,
+        wd:Q16867,
+        wd:Q169243,
+        wd:Q172599,
+        wd:Q178744,
+        wd:Q187998,
+        wd:Q198644,
+        wd:Q201221,
+        wd:Q236594,
+        wd:Q273708,
+        wd:Q297726,
+        wd:Q310757,
+        wd:Q314189,
+        wd:Q336115,
+        wd:Q35802,
+        wd:Q35811,
+        wd:Q360512,
+        wd:Q379912,
+        wd:Q38193,
+        wd:Q385790,
+        wd:Q38873,
+        wd:Q40213,
+        wd:Q40939,
+        wd:Q41155,
+        wd:Q41568,
+        wd:Q41680,
+        wd:Q41683,
+        wd:Q41980,
+        wd:Q43216,
+        wd:Q44403,
+        wd:Q48226,
+        wd:Q502,
+        wd:Q517,
+        wd:Q57112,
+        wd:Q57187,
+        wd:Q57280,
+        wd:Q57554,
+        wd:Q5879,
+        wd:Q60104,
+        wd:Q61674,
+        wd:Q62596,
+        wd:Q64632,
+        wd:Q6527,
+        wd:Q6691,
+        wd:Q692,
+        wd:Q707490,
+        wd:Q75889,
+        wd:Q76521,
+        wd:Q76725,
+        wd:Q77127,
+        wd:Q78491,
+        wd:Q79822,
+        wd:Q83375,
+        wd:Q8409,
+        wd:Q859,
+        wd:Q868,
+        wd:Q9047,
+        wd:Q9068,
+        wd:Q913,
+        wd:Q9235,
+        wd:Q9312,
+        wd:Q991,
+        wd:Q999259 .
 
 wd:Q95759 rdfs:label "Bad Ragaz"@en,
         "Bad Ragaz"@mul,
@@ -1469,6 +1520,21 @@ wds:Q3198622-7A57F216-D868-4301-AAD6-3E36F7013774 wikibase:rank wikibase:NormalR
 wds:Q3198622-FB6E6970-8CD1-4A8B-A6ED-A8B6C78069C6 wikibase:rank wikibase:NormalRank ;
     ps:P570 "1701-08-02T00:00:00+00:00"^^xsd:dateTime .
 
+wds:Q37160-46E1AEB2-DB91-4149-B670-87886DD8585F wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1711-04-26T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q37160-4DCC58B4-8A50-46A8-9E8F-F5AD4D19970C wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1711-05-07T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q37160-860bc99c-4602-3b22-73f2-1f52523699a0 wikibase:rank wikibase:PreferredRank ;
+    ps:P569 "1711-05-07T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q37160-C3C60E00-CEEA-4AA4-8A14-FCEABE4AEF0D wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1711-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q37160-D33A1FF6-B335-4450-B50D-F7AC1CE03308 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1776-01-01T00:00:00+00:00"^^xsd:dateTime .
+
 wds:Q37621-4C4D5AE6-EDE7-45F8-9315-F47608CE2965 wikibase:rank wikibase:NormalRank ;
     ps:P569 "1588-01-01T00:00:00+00:00"^^xsd:dateTime .
 
@@ -1601,6 +1667,39 @@ wds:Q77017-5c7d7ce6-4305-0e34-5300-c0517be4f8cc wikibase:rank wikibase:NormalRan
 wds:Q78484-E779E78D-D32D-4B64-BE26-DC0BB5E8990F wikibase:rank wikibase:PreferredRank ;
     ps:P569 "1861-02-27T00:00:00+00:00"^^xsd:dateTime .
 
+wds:Q82049-721429F8-D4B2-48D9-A999-7FC0C9E34160 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1753-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q82049-912CEE5D-CDA3-4836-AC0D-EA9F8DD45DCA wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1731-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q82049-D4C595C1-766E-420D-8053-E7223073D760 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1684-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q9047-5471E173-28F1-45AC-B420-0F4140DF3347 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1646-07-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q9191-7CC40ED2-3EDF-42D7-ABFC-151AB1DFAD10 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1596-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q9191-9186B942-721A-42F7-9DAD-459CCFE7D269 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1650-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q9235-08FCFE9E-062E-453C-966E-3E369FEE844A wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1831-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q9235-9819CB2C-F883-4183-84E2-A81549989FE1 wikibase:rank wikibase:PreferredRank ;
+    ps:P569 "1770-08-27T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q9235-DF21C9F3-2FA1-4888-B2D8-ABECA2F7CAD2 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1770-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q9353-5fd60855-40b8-102e-db6e-0540ded9d288 wikibase:rank wikibase:PreferredRank ;
+    ps:P569 "1632-09-08T00:00:00+00:00"^^xsd:dateTime .
+
+wds:Q9353-9fb1f94a-433d-6ceb-5f29-13b7bf15bfb1 wikibase:rank wikibase:PreferredRank ;
+    ps:P570 "1704-11-08T00:00:00+00:00"^^xsd:dateTime .
+
 wds:Q9381-5E37AA0B-B63E-485A-8E53-C3BFC0DF279B wikibase:rank wikibase:PreferredRank ;
     ps:P569 "1723-06-01T00:00:00+00:00"^^xsd:dateTime .
 
@@ -1711,6 +1810,15 @@ wds:q242640-450C522C-A13B-4866-8F89-2B78D0B9F5CB wikibase:rank wikibase:NormalRa
 
 wds:q307-D1A8AF17-F089-435B-AD89-B44CFFF37FE7 wikibase:rank wikibase:NormalRank ;
     ps:P570 "1642-01-08T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q35802-166B9BD1-5577-49E3-8CC0-1C0203C8E6F3 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1677-02-21T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q35802-644A4EB4-9EBA-4A9C-8314-B57E85909622 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1632-11-24T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q37160-D06645F0-DF4F-4E93-A387-CDE9E17A02C4 wikibase:rank wikibase:PreferredRank ;
+    ps:P570 "1776-08-25T00:00:00+00:00"^^xsd:dateTime .
 
 wds:q37621-28915B96-ECA2-49DC-B83D-C00DCDB1D7E8 wikibase:rank wikibase:PreferredRank ;
     ps:P570 "1679-12-04T00:00:00+00:00"^^xsd:dateTime .
@@ -1823,6 +1931,48 @@ wds:q78484-26AEFC89-7FBA-4073-9889-E85F901AF53C wikibase:rank wikibase:NormalRan
 wds:q78484-C9FF4C2F-C94D-4729-A1FF-75B787C6F4BC wikibase:rank wikibase:NormalRank ;
     ps:P570 "1925-03-30T00:00:00+00:00"^^xsd:dateTime .
 
+wds:q82049-6075EA62-384B-487D-AD67-72A325409103 wikibase:rank wikibase:PreferredRank ;
+    ps:P570 "1753-01-14T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q82049-E5AC742C-F88E-42D2-9A1D-215AE6D76E15 wikibase:rank wikibase:PreferredRank ;
+    ps:P569 "1685-03-12T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q9047-DA4EE4AA-5AAA-4D98-B104-DBCD64582630 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1716-11-14T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q9061-8F9FA880-3B5B-4F6B-8556-900117CCB266 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1818-05-05T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q9061-E6D63B17-E3B6-4D13-A831-00A0F02CA1E6 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1883-03-14T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q9191-263E4148-86A2-40BF-90D8-42E6777D0F96 wikibase:rank wikibase:PreferredRank ;
+    ps:P570 "1650-02-11T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q9191-4B517FD6-3E48-44C3-BF51-A57026E55B7C wikibase:rank wikibase:PreferredRank ;
+    ps:P569 "1596-03-31T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q9235-AFF2C609-3197-4129-BD8E-5571F7500DE0 wikibase:rank wikibase:PreferredRank ;
+    ps:P570 "1831-11-14T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q9312-00E7B2EC-9A0A-4878-9BFF-A828FF8D6965 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1804-02-12T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q9312-7B26DE92-C66D-4EF9-9409-00869A5D8F2A wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1724-04-22T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q9353-6BBDEC82-1C8E-4DA3-9B95-48A3DFC4CCE2 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1704-10-28T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q9353-8994A993-6F71-4665-BF37-FCD8C2F193F1 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1632-08-29T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q9358-441DCE30-B8B2-4145-AD23-4A9398882127 wikibase:rank wikibase:NormalRank ;
+    ps:P569 "1844-10-15T00:00:00+00:00"^^xsd:dateTime .
+
+wds:q9358-E4CFA246-67FD-472E-A421-E75C98589889 wikibase:rank wikibase:NormalRank ;
+    ps:P570 "1900-08-25T00:00:00+00:00"^^xsd:dateTime .
+
 wds:q9381-EC473F9F-60D7-4541-8EB4-3D665B7DD407 wikibase:rank wikibase:NormalRank ;
     ps:P569 "1723-06-16T00:00:00+00:00"^^xsd:dateTime .
 
@@ -1833,26 +1983,41 @@ wd:Q10327307 rdfs:label "scientific materialism"@en .
 
 wd:Q10710179 rdfs:label "Enlightenment philosophy"@en .
 
+wd:Q1290 rdfs:label "Blaise Pascal"@en,
+        "Blaise Pascal"@mul,
+        "Blaise Pascal"@nl ;
+    wikibase:sitelinks 197 ;
+    p:P569 wds:q1290-2A467274-CD69-4741-A63A-E33FBF847D7C ;
+    p:P570 wds:q1290-2D4EE287-BB50-415C-AB43-DEAEAE239DDF ;
+    wdt:P184 wd:Q188663 ;
+    wdt:P19 wd:Q111362759 ;
+    wdt:P20 wd:Q90 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q183144,
+        wd:Q318943,
+        wd:Q41568,
+        wd:Q8018,
+        wd:Q9191 .
+
 wd:Q1333383 rdfs:label "Château de Montaigne"@en,
         "Château de Montaigne"@nl ;
     wdt:P17 wd:Q142 ;
     wdt:P625 "Point(0.03 44.878333333)"^^geo:wktLiteral .
 
+wd:Q1399 rdfs:label "Niccolò Machiavelli"@en,
+        "Niccolò Machiavelli"@mul ;
+    wikibase:sitelinks 231 ;
+    p:P569 wds:Q1399-D51EBAC1-6D96-4169-8EB8-2F049E2DBFD0 ;
+    p:P570 wds:Q1399-E426A9CD-4969-4010-A9A3-EA1D0589316E,
+        wds:Q1399-c0305314-8252-4bc7-b47d-5c3695f536b0 ;
+    wdt:P135 wd:Q1474884 ;
+    wdt:P19 wd:Q2044 ;
+    wdt:P20 wd:Q2044,
+        wd:Q2509922 ;
+    wdt:P21 wd:Q6581097 .
+
 wd:Q148 rdfs:label "People's Republic of China"@en,
         "Volksrepubliek China"@nl .
-
-wd:Q154959 rdfs:label "Hugo Grotius"@en,
-        "Hugo Grotius"@mul,
-        "Hugo de Groot"@nl ;
-    wikibase:sitelinks 94 ;
-    p:P569 wds:Q154959-FEA47EEB-D83D-4F5D-902D-FE6DD5432A2F,
-        wds:q154959-6343D0C5-014A-46A2-97DA-43A78BD21116 ;
-    p:P570 wds:Q154959-62ACA51B-CD7F-4A76-861B-A0DEA2E0369D,
-        wds:q154959-F8A8366D-1696-432F-8C7E-2C49E7AE21EE ;
-    wdt:P1066 wd:Q47526365 ;
-    wdt:P19 wd:Q690 ;
-    wdt:P20 wd:Q2861 ;
-    wdt:P21 wd:Q6581097 .
 
 wd:Q160590 rdfs:label "utilitarianism"@en,
         "utilitarisme"@nl .
@@ -1862,8 +2027,25 @@ wd:Q1748 rdfs:label "Copenhagen"@en,
     wdt:P17 wd:Q35 ;
     wdt:P625 "Point(12.568888888 55.676111111)"^^geo:wktLiteral .
 
+wd:Q182128 rdfs:label "Giovanni Pico della Mirandola"@en,
+        "Giovanni Pico della Mirandola"@mul,
+        "Giovanni Pico della Mirandola"@nl ;
+    wikibase:sitelinks 78 ;
+    p:P569 wds:q182128-00C58C5C-80A6-4A1C-B44F-BBC3FA124B57 ;
+    p:P570 wds:q182128-3D43409D-2484-48FF-BABE-2F03FCFF4A44 ;
+    wdt:P1066 wd:Q463405 ;
+    wdt:P135 wd:Q4692 ;
+    wdt:P19 wd:Q100065 ;
+    wdt:P20 wd:Q2044 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q162145 .
+
 wd:Q224 rdfs:label "Croatia"@en,
         "Kroatië"@nl .
+
+wd:Q27306 rdfs:label "Kingdom of Prussia"@en,
+        "Königreich Preußen"@mul,
+        "Koninkrijk Pruisen"@nl .
 
 wd:Q2973 rdfs:label "Darmstadt"@en,
         "Darmstadt"@mul,
@@ -1883,17 +2065,205 @@ wd:Q365 rdfs:label "Cologne"@en,
     wdt:P17 wd:Q183 ;
     wdt:P625 "Point(6.957777777 50.942222222)"^^geo:wktLiteral .
 
+wd:Q36600 rdfs:label "The Hague"@en,
+        "Den Haag"@nl ;
+    wdt:P17 wd:Q55 ;
+    wdt:P625 "Point(4.31 52.08)"^^geo:wktLiteral .
+
 wd:Q37776 rdfs:label "Besançon"@en,
         "Besançon"@mul,
         "Besançon"@nl ;
     wdt:P17 wd:Q142 ;
     wdt:P625 "Point(6.021388888 47.242222222)"^^geo:wktLiteral .
 
+wd:Q38193 rdfs:label "Arthur Schopenhauer"@en,
+        "Arthur Schopenhauer"@mul,
+        "Arthur Schopenhauer"@nl ;
+    wikibase:sitelinks 177 ;
+    p:P569 wds:q38193-14DAA7E0-A69D-4F53-9541-44703E0E612C ;
+    p:P570 wds:q38193-5C4EE1D4-874B-4F56-A4DA-9BE965A4BCEA ;
+    wdt:P135 wd:Q7481907 ;
+    wdt:P19 wd:Q1792 ;
+    wdt:P20 wd:Q1794 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q35802,
+        wd:Q37160,
+        wd:Q5879,
+        wd:Q859,
+        wd:Q9312,
+        wd:Q9353 .
+
+wd:Q4120832 rdfs:label "Königsberg"@en,
+        "Königsberg"@mul,
+        "Koningsbergen"@nl ;
+    wdt:P17 wd:Q15180,
+        wd:Q27306,
+        wd:Q34266,
+        wd:Q43287,
+        wd:Q7318 ;
+    wdt:P625 "Point(20.509305555 54.711472222)"^^geo:wktLiteral .
+
+wd:Q6397 rdfs:label "Avignon"@en,
+        "Avignon"@mul,
+        "Avignon"@nl ;
+    wdt:P17 wd:Q142 ;
+    wdt:P625 "Point(4.808333333 43.948611111)"^^geo:wktLiteral .
+
+wd:Q7081 rdfs:label "materialism"@en,
+        "materialisme"@nl .
+
+wd:Q7318 rdfs:label "Nazi Germany"@en,
+        "nazi-Duitsland"@nl .
+
+wd:Q77017 rdfs:label "Jakob Böhme"@en,
+        "Jakob Böhme"@mul,
+        "Jakob Böhme"@nl ;
+    wikibase:sitelinks 59 ;
+    p:P569 wds:Q77017-4B661C8D-A7F5-4965-A025-914C4182BAEE,
+        wds:q77017-42B5F494-7A32-4E2B-8EA8-BA8BF8CD1BC1 ;
+    p:P570 wds:Q77017-4C58DB17-A214-46EE-A74C-4D37A5591EA7,
+        wds:Q77017-5c7d7ce6-4305-0e34-5300-c0517be4f8cc,
+        wds:q77017-6212EC14-F9CD-4B13-9840-F3D55C97C475 ;
+    wdt:P19 wd:Q9344380 ;
+    wdt:P20 wd:Q4077 ;
+    wdt:P21 wd:Q6581097 .
+
+wd:Q82049 rdfs:label "George Berkeley"@en,
+        "George Berkeley"@mul,
+        "George Berkeley"@nl ;
+    wikibase:sitelinks 113 ;
+    p:P569 wds:Q82049-D4C595C1-766E-420D-8053-E7223073D760,
+        wds:q82049-E5AC742C-F88E-42D2-9A1D-215AE6D76E15 ;
+    p:P570 wds:Q82049-721429F8-D4B2-48D9-A999-7FC0C9E34160,
+        wds:Q82049-912CEE5D-CDA3-4836-AC0D-EA9F8DD45DCA,
+        wds:q82049-6075EA62-384B-487D-AD67-72A325409103 ;
+    wdt:P135 wd:Q1361365,
+        wd:Q83368 ;
+    wdt:P19 wd:Q15215556 ;
+    wdt:P20 wd:Q34217 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q309818,
+        wd:Q9353 .
+
+wd:Q842333 rdfs:label "Western philosophy"@en,
+        "westerse filosofie"@nl .
+
+wd:Q96 rdfs:label "Mexico"@en,
+        "Mexico"@nl .
+
+wd:Q12539 rdfs:label "Age of Enlightenment"@en,
+        "De Verlichting"@nl .
+
+wd:Q154959 rdfs:label "Hugo Grotius"@en,
+        "Hugo Grotius"@mul,
+        "Hugo de Groot"@nl ;
+    wikibase:sitelinks 94 ;
+    p:P569 wds:Q154959-FEA47EEB-D83D-4F5D-902D-FE6DD5432A2F,
+        wds:q154959-6343D0C5-014A-46A2-97DA-43A78BD21116 ;
+    p:P570 wds:Q154959-62ACA51B-CD7F-4A76-861B-A0DEA2E0369D,
+        wds:q154959-F8A8366D-1696-432F-8C7E-2C49E7AE21EE ;
+    wdt:P1066 wd:Q47526365 ;
+    wdt:P19 wd:Q690 ;
+    wdt:P20 wd:Q2861 ;
+    wdt:P21 wd:Q6581097 .
+
+wd:Q2044 rdfs:label "Florence"@en,
+        "Firenze"@mul,
+        "Florence"@nl ;
+    wdt:P17 wd:Q38 ;
+    wdt:P625 "Point(11.254166666 43.771388888)"^^geo:wktLiteral .
+
+wd:Q220 rdfs:label "Rome"@en,
+        "Rome"@nl ;
+    wdt:P17 wd:Q38 ;
+    wdt:P625 "Point(12.482777777 41.893055555)"^^geo:wktLiteral .
+
+wd:Q23436 rdfs:label "Edinburgh"@en,
+        "Edinburgh"@mul,
+        "Edinburgh"@nl ;
+    wdt:P17 wd:Q145 ;
+    wdt:P625 "Point(-3.189166666 55.953333333)"^^geo:wktLiteral .
+
+wd:Q34370 rdfs:label "Rotterdam"@en,
+        "Rotterdam"@mul,
+        "Rotterdam"@nl ;
+    wdt:P17 wd:Q55 ;
+    wdt:P625 "Point(4.48 51.92)"^^geo:wktLiteral .
+
+wd:Q37160 rdfs:label "David Hume"@en,
+        "David Hume"@mul,
+        "David Hume"@nl ;
+    wikibase:sitelinks 159 ;
+    p:P569 wds:Q37160-46E1AEB2-DB91-4149-B670-87886DD8585F,
+        wds:Q37160-4DCC58B4-8A50-46A8-9E8F-F5AD4D19970C,
+        wds:Q37160-860bc99c-4602-3b22-73f2-1f52523699a0,
+        wds:Q37160-C3C60E00-CEEA-4AA4-8A14-FCEABE4AEF0D ;
+    p:P570 wds:Q37160-D33A1FF6-B335-4450-B50D-F7AC1CE03308,
+        wds:q37160-D06645F0-DF4F-4E93-A387-CDE9E17A02C4 ;
+    wdt:P135 wd:Q12539,
+        wd:Q1998646,
+        wd:Q56000,
+        wd:Q83368 ;
+    wdt:P19 wd:Q23436 ;
+    wdt:P20 wd:Q23436 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q316367,
+        wd:Q82049,
+        wd:Q935,
+        wd:Q9353 .
+
+wd:Q37621 rdfs:label "Thomas Hobbes"@en,
+        "Thomas Hobbes"@mul,
+        "Thomas Hobbes"@nl ;
+    wikibase:sitelinks 161 ;
+    p:P569 wds:Q37621-4C4D5AE6-EDE7-45F8-9315-F47608CE2965,
+        wds:q37621-A23515E5-E4E8-41EF-85D0-249E6738F688 ;
+    p:P570 wds:Q37621-D083C94F-FAAC-4A5D-8660-9EBFDB145BE6,
+        wds:q37621-28915B96-ECA2-49DC-B83D-C00DCDB1D7E8 ;
+    wdt:P135 wd:Q131133,
+        wd:Q644971,
+        wd:Q83368 ;
+    wdt:P19 wd:Q745956 ;
+    wdt:P20 wd:Q2526406 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q154959,
+        wd:Q37388,
+        wd:Q859,
+        wd:Q868 .
+
 wd:Q3955 rdfs:label "Weimar"@en,
         "Weimar"@mul,
         "Weimar"@nl ;
     wdt:P17 wd:Q183 ;
     wdt:P625 "Point(11.329444444 50.981111111)"^^geo:wktLiteral .
+
+wd:Q41568 rdfs:label "Michel de Montaigne"@en,
+        "Michel de Montaigne"@mul,
+        "Michel de Montaigne"@nl ;
+    wikibase:sitelinks 141 ;
+    p:P569 wds:Q41568-071901b1-463d-bf34-d9f0-0a7ebd716c38 ;
+    p:P570 wds:Q41568-c69aa391-fa06-4b2f-9b46-16dbdec96cbc,
+        wds:q41568-6C64640C-DC31-4D16-9F8A-8924DBB7D5F8 ;
+    wdt:P1066 wd:Q1345657,
+        wd:Q715169 ;
+    wdt:P19 wd:Q1333383 ;
+    wdt:P20 wd:Q1333383 ;
+    wdt:P21 wd:Q6581097 .
+
+wd:Q483024 rdfs:label "rationalism"@en,
+        "rationalisme"@nl .
+
+wd:Q679842 rdfs:label "German idealism"@en,
+        "Duits idealisme"@nl .
+
+wd:Q727 rdfs:label "Amsterdam"@en,
+        "Amsterdam"@mul,
+        "Amsterdam"@nl ;
+    wdt:P17 wd:Q55 ;
+    wdt:P625 "Point(4.883333333 52.366666666)"^^geo:wktLiteral .
+
+wd:Q30 rdfs:label "United States"@en,
+        "Verenigde Staten"@nl .
 
 wd:Q60070 rdfs:label "Friedrich Wilhelm Joseph Schelling"@en,
         "Friedrich Wilhelm Joseph Schelling"@mul,
@@ -1924,46 +2294,73 @@ wd:Q60070 rdfs:label "Friedrich Wilhelm Joseph Schelling"@en,
         wd:Q9047,
         wd:Q9312 .
 
-wd:Q6397 rdfs:label "Avignon"@en,
-        "Avignon"@mul,
-        "Avignon"@nl ;
-    wdt:P17 wd:Q142 ;
-    wdt:P625 "Point(4.808333333 43.948611111)"^^geo:wktLiteral .
-
-wd:Q7081 rdfs:label "materialism"@en,
-        "materialisme"@nl .
-
-wd:Q727 rdfs:label "Amsterdam"@en,
-        "Amsterdam"@mul,
-        "Amsterdam"@nl ;
-    wdt:P17 wd:Q55 ;
-    wdt:P625 "Point(4.883333333 52.366666666)"^^geo:wktLiteral .
-
-wd:Q96 rdfs:label "Mexico"@en,
-        "Mexico"@nl .
-
-wd:Q2044 rdfs:label "Florence"@en,
-        "Firenze"@mul,
-        "Florence"@nl ;
-    wdt:P17 wd:Q38 ;
-    wdt:P625 "Point(11.254166666 43.771388888)"^^geo:wktLiteral .
-
-wd:Q220 rdfs:label "Rome"@en,
-        "Rome"@nl ;
-    wdt:P17 wd:Q38 ;
-    wdt:P625 "Point(12.482777777 41.893055555)"^^geo:wktLiteral .
-
-wd:Q34370 rdfs:label "Rotterdam"@en,
-        "Rotterdam"@mul,
-        "Rotterdam"@nl ;
-    wdt:P17 wd:Q55 ;
-    wdt:P625 "Point(4.48 51.92)"^^geo:wktLiteral .
-
-wd:Q30 rdfs:label "United States"@en,
-        "Verenigde Staten"@nl .
+wd:Q6527 rdfs:label "Jean-Jacques Rousseau"@en,
+        "Jean-Jacques Rousseau"@mul ;
+    wikibase:sitelinks 237 ;
+    p:P569 wds:q6527-3BEB59AF-58FC-48FA-AB81-09DF507C242D ;
+    p:P570 wds:q6527-545B8F21-7CE7-43CA-82C7-94A7892A507C ;
+    wdt:P135 wd:Q10710179,
+        wd:Q8361 ;
+    wdt:P19 wd:Q71 ;
+    wdt:P20 wd:Q391953 ;
+    wdt:P21 wd:Q6581097 .
 
 wd:Q7066 rdfs:label "atheism"@en,
         "atheïsme"@nl .
+
+wd:Q83368 rdfs:label "empiricism"@en,
+        "empirisme"@nl .
+
+wd:Q9235 rdfs:label "Georg Wilhelm Friedrich Hegel"@en,
+        "Georg Wilhelm Friedrich Hegel"@mul ;
+    wikibase:sitelinks 197 ;
+    p:P569 wds:Q9235-9819CB2C-F883-4183-84E2-A81549989FE1,
+        wds:Q9235-DF21C9F3-2FA1-4888-B2D8-ABECA2F7CAD2 ;
+    p:P570 wds:Q9235-08FCFE9E-062E-453C-966E-3E369FEE844A,
+        wds:q9235-AFF2C609-3197-4129-BD8E-5571F7500DE0 ;
+    wdt:P135 wd:Q460501,
+        wd:Q679842,
+        wd:Q906313 ;
+    wdt:P184 wd:Q60070 ;
+    wdt:P19 wd:Q1022 ;
+    wdt:P20 wd:Q64 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q102585,
+        wd:Q134189,
+        wd:Q154751,
+        wd:Q15975,
+        wd:Q271809,
+        wd:Q35802,
+        wd:Q41155,
+        wd:Q43939,
+        wd:Q60070,
+        wd:Q6527,
+        wd:Q76576,
+        wd:Q77017,
+        wd:Q859,
+        wd:Q868,
+        wd:Q9191,
+        wd:Q9312 .
+
+wd:Q9353 rdfs:label "John Locke"@en,
+        "John Locke"@mul ;
+    wikibase:sitelinks 212 ;
+    p:P569 wds:Q9353-5fd60855-40b8-102e-db6e-0540ded9d288,
+        wds:q9353-8994A993-6F71-4665-BF37-FCD8C2F193F1 ;
+    p:P570 wds:Q9353-9fb1f94a-433d-6ceb-5f29-13b7bf15bfb1,
+        wds:q9353-6BBDEC82-1C8E-4DA3-9B95-48A3DFC4CCE2 ;
+    wdt:P135 wd:Q83368 ;
+    wdt:P19 wd:Q1825419 ;
+    wdt:P20 wd:Q2233631 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q154959,
+        wd:Q2332520,
+        wd:Q336002,
+        wd:Q37621,
+        wd:Q559213,
+        wd:Q57186,
+        wd:Q707787,
+        wd:Q9191 .
 
 wd:Q39 rdfs:label "Switzerland"@en,
         "Zwitserland"@nl ;
@@ -1975,24 +2372,151 @@ wd:Q36 rdfs:label "Poland"@en,
 wd:Q38 rdfs:label "Italy"@en,
         "Italië"@nl .
 
+wd:Q9047 rdfs:label "Gottfried Wilhelm Leibniz"@en,
+        "Gottfried Wilhelm Leibniz"@mul,
+        "Gottfried Wilhelm Leibniz"@nl ;
+    wikibase:sitelinks 208 ;
+    p:P569 wds:Q9047-5471E173-28F1-45AC-B420-0F4140DF3347 ;
+    p:P570 wds:q9047-DA4EE4AA-5AAA-4D98-B104-DBCD64582630 ;
+    wdt:P1066 wd:Q3934098,
+        wd:Q39599,
+        wd:Q67323,
+        wd:Q73014,
+        wd:Q809368 ;
+    wdt:P135 wd:Q483024 ;
+    wdt:P184 wd:Q39599,
+        wd:Q67323,
+        wd:Q73014,
+        wd:Q809368 ;
+    wdt:P19 wd:Q2079 ;
+    wdt:P20 wd:Q1715 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q11903,
+        wd:Q122392,
+        wd:Q12735,
+        wd:Q127398,
+        wd:Q1290,
+        wd:Q134189,
+        wd:Q151722,
+        wd:Q154751,
+        wd:Q182128,
+        wd:Q190089,
+        wd:Q192315,
+        wd:Q193660,
+        wd:Q251259,
+        wd:Q294100,
+        wd:Q309818,
+        wd:Q316339,
+        wd:Q35802,
+        wd:Q36330,
+        wd:Q37621,
+        wd:Q39599,
+        wd:Q43939,
+        wd:Q4604,
+        wd:Q67323,
+        wd:Q73014,
+        wd:Q8018,
+        wd:Q859,
+        wd:Q868,
+        wd:Q9191,
+        wd:Q9438 .
+
+wd:Q9191 rdfs:label "René Descartes"@en,
+        "René Descartes"@mul ;
+    wikibase:sitelinks 257 ;
+    p:P569 wds:Q9191-7CC40ED2-3EDF-42D7-ABFC-151AB1DFAD10,
+        wds:q9191-4B517FD6-3E48-44C3-BF51-A57026E55B7C ;
+    p:P570 wds:Q9191-9186B942-721A-42F7-9DAD-459CCFE7D269,
+        wds:q9191-263E4148-86A2-40BF-90D8-42E6777D0F96 ;
+    wdt:P135 wd:Q483024 ;
+    wdt:P184 wd:Q1368345,
+        wd:Q783040 ;
+    wdt:P19 wd:Q320299 ;
+    wdt:P20 wd:Q1754 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q188663,
+        wd:Q316339,
+        wd:Q43936,
+        wd:Q43939,
+        wd:Q859,
+        wd:Q868,
+        wd:Q9438 .
+
+wd:Q35802 rdfs:label "Benedictus de Spinoza"@en,
+        "Benedictus de Spinoza"@nl ;
+    wikibase:sitelinks 179 ;
+    p:P569 wds:q35802-644A4EB4-9EBA-4A9C-8314-B57E85909622 ;
+    p:P570 wds:q35802-166B9BD1-5577-49E3-8CC0-1C0203C8E6F3 ;
+    wdt:P1066 wd:Q596911 ;
+    wdt:P135 wd:Q483024,
+        wd:Q842333 ;
+    wdt:P19 wd:Q727 ;
+    wdt:P20 wd:Q36600 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q125551,
+        wd:Q127398,
+        wd:Q131671,
+        wd:Q1399,
+        wd:Q251259,
+        wd:Q309818,
+        wd:Q36330,
+        wd:Q37388,
+        wd:Q37621,
+        wd:Q39837,
+        wd:Q41980,
+        wd:Q43216,
+        wd:Q47154,
+        wd:Q528415,
+        wd:Q8011,
+        wd:Q859,
+        wd:Q868,
+        wd:Q9191 .
+
 wd:Q55 rdfs:label "Netherlands"@en,
         "Nederland"@nl .
 
-wd:Q84 rdfs:label "London"@en,
-        "Londen"@nl ;
-    wdt:P17 wd:Q145 ;
-    wdt:P625 "Point(-0.1275 51.507222222)"^^geo:wktLiteral .
+wd:Q9312 rdfs:label "Immanuel Kant"@en,
+        "Immanuel Kant"@mul ;
+    wikibase:sitelinks 257 ;
+    p:P569 wds:q9312-7B26DE92-C66D-4EF9-9409-00869A5D8F2A ;
+    p:P570 wds:q9312-00E7B2EC-9A0A-4878-9BFF-A828FF8D6965 ;
+    wdt:P1066 wd:Q1694154,
+        wd:Q70793 ;
+    wdt:P135 wd:Q12539,
+        wd:Q679842 ;
+    wdt:P19 wd:Q4120832 ;
+    wdt:P20 wd:Q4120832 ;
+    wdt:P21 wd:Q6581097 ;
+    wdt:P737 wd:Q309818,
+        wd:Q316367,
+        wd:Q35802,
+        wd:Q37160,
+        wd:Q41568,
+        wd:Q63081,
+        wd:Q6527,
+        wd:Q76510,
+        wd:Q82049,
+        wd:Q859,
+        wd:Q9047,
+        wd:Q9191,
+        wd:Q935,
+        wd:Q9353 .
 
 wd:Q90 rdfs:label "Paris"@en,
         "Parijs"@nl ;
     wdt:P17 wd:Q142 ;
     wdt:P625 "Point(2.352222222 48.856666666)"^^geo:wktLiteral .
 
-wd:Q183 rdfs:label "Germany"@en,
-        "Duitsland"@nl .
+wd:Q84 rdfs:label "London"@en,
+        "Londen"@nl ;
+    wdt:P17 wd:Q145 ;
+    wdt:P625 "Point(-0.1275 51.507222222)"^^geo:wktLiteral .
 
 wd:Q142 rdfs:label "France"@en,
         "Frankrijk"@nl .
+
+wd:Q183 rdfs:label "Germany"@en,
+        "Duitsland"@nl .
 
 wd:Q145 rdfs:label "United Kingdom"@en,
         "Verenigd Koninkrijk"@nl .
