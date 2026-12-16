@@ -40,6 +40,7 @@ CSV_IDS = DATA / "wikidata_ids.csv"
 TTL_CACHE = DATA / "wikidata.ttl"
 CSV_CONTROLE = DATA / "controle.csv"
 CSV_PERSONEN = DATA / "personen.csv"
+CSV_UITGESLOTEN = DATA / "niet_te_kiezen.csv"
 
 SPARQL_URL = "https://query.wikidata.org/sparql"
 API_URL = "https://www.wikidata.org/w/api.php"
@@ -851,9 +852,9 @@ def maak_figuren(df, label, jaren, telling, kanten=(), canon=frozenset()):
         n = serie.fillna("Onbekend").value_counts()
         return [(k, int(n[k])) for k in GENDER_VOLGORDE if k in n.index]
 
-    tweede = ("Alle keuzes (elke regel)" if telling == "regels"
-              else "Alle keuzes (per jaar één keer)")
-    reeksen = [("Verschillende filosofen", verdeling(uniek["Gender"])),
+    tweede = ("Elke keuze apart geteld" if telling == "regels"
+              else "Elke keuze, per jaar één keer geteld")
+    reeksen = [("Elke filosoof één keer geteld", verdeling(uniek["Gender"])),
                (tweede, verdeling(tel["Gender"]))]
     taart = make_subplots(rows=1, cols=2, specs=[[{"type": "domain"}, {"type": "domain"}]],
                           subplot_titles=[f"{naam} (n = {sum(v for _, v in data)})"
@@ -870,7 +871,7 @@ def maak_figuren(df, label, jaren, telling, kanten=(), canon=frozenset()):
                         margin=dict(l=10, r=10, t=90, b=20),
                         legend=dict(orientation="h", y=-0.02, x=0.5, xanchor="center"))
 
-    figuren = [kaart, staaf, tijd, taart] + maak_extra_figuren(uniek, suffix, kanten, canon)
+    figuren = [staaf, kaart, tijd, taart] + maak_extra_figuren(uniek, suffix, kanten, canon)
     for f in figuren:
         f.update_layout(autosize=True, width=None)
     return figuren
@@ -897,35 +898,128 @@ def maak_overzicht(df, jaren):
     return f
 
 
-def schrijf_html(selecties, extra, pad, bron_tekst):
+# (anker, kop, vaste ondertitel) per grafiek, in de volgorde waarin maak_figuren ze teruggeeft
+KOPPEN = [
+    ("gekozen", "Hoe vaak werd een filosoof gekozen?", ""),
+    ("kaart", "Waar kwamen de filosofen vandaan?",
+     "Blauw: geboorteplaats. Rood: sterfplaats. Een grotere bol betekent dat die plaats vaker "
+     "voorkomt."),
+    ("tijdlijn", "Wanneer leefden de filosofen?",
+     "De kleur geeft aan hoe vaak een filosoof gekozen werd."),
+    ("gender", "Hoe verdeelt het gender van de gekozen filosofen zich?",
+     "Links telt elke filosoof één keer, rechts telt elke keuze mee, dus ook als dezelfde "
+     "filosoof vaker gekozen werd."),
+    ("eeuwen", "In welke eeuw werden de filosofen geboren?", ""),
+    ("leeftijd", "Hoe oud werden de filosofen?", "Leeftijd bij overlijden, per gender."),
+    ("netwerk", "Wie beïnvloedde wie?", ""),
+    ("bekendheid", "Hoe bekend zijn de gekozen filosofen?", ""),
+]
+KOP_OVERZICHT = ("overzicht", "Hoeveel nieuwe filosofen komen er elk jaar bij?")
+KOP_UITGESLOTEN = ("uitgesloten", "Wie mocht niet gekozen worden?")
+
+
+def _sectie(f, anker, kop, onder, met_id, plotlyjs, config):
+    """Eén grafiek met een eigen kop; de titel binnen de grafiek zelf vervalt."""
+    tekst = (f.layout.title.text or "") if f.layout.title else ""
+    m = re.search(r"<sup>(.*)</sup>", tekst, flags=re.S)
+    delen = [x for x in (onder, m.group(1) if m else "") if x]
+    f.update_layout(title=None)
+    f.update_layout(margin=dict(t=50 if f.layout.annotations or f.layout.xaxis.visible is False
+                                else 20))
+    id_attr = f' id="{anker}"' if met_id else ""
+    onder_html = f'<p class="onder">{" ".join(delen)}</p>' if delen else ""
+    return (f'<section data-anker="{anker}"{id_attr}><h2>{escape(kop)}</h2>{onder_html}'
+            + f.to_html(full_html=False, include_plotlyjs=plotlyjs, config=config)
+            + "</section>")
+
+
+PAGINA_TITEL = "Vergeten filosofen"
+PAGINA_BESCHRIJVING = (
+    "Welke filosofen uit de moderne filosofie (1450 - 1900) mogen niet vergeten worden? Met die "
+    "vraag in het achterhoofd maken studenten van de cursus Geschiedenis van de Moderne Filosofie "
+    "aan de Radboud Universiteit elk jaar een videopresentatie. In de video presenteren ze het "
+    "leven en denken van een filosoof die niet in de cursus besproken is, maar niet vergeten mag "
+    "worden. Op deze pagina zijn de verschillende keuzes door de jaren heen te zien.")
+
+
+def maak_uitgesloten_html(jaren):
+    """Overzicht van de filosofen die per jaar niet gekozen mochten worden (data/niet_te_kiezen.csv).
+
+    Kolommen: Filosoof, Geboortejaar (voor de volgorde) en per jaar een kolom met 'x' als de
+    filosoof dat jaar niet gekozen mocht worden."""
+    if not CSV_UITGESLOTEN.exists():
+        return ""
+    t = lees_csv(CSV_UITGESLOTEN)
+    t = t[t["Filosoof"].str.strip() != ""].copy()
+    jaarkolommen = sorted([c for c in t.columns if c not in ("Filosoof", "Geboortejaar")],
+                          key=jaar_sleutel)
+    if t.empty or not jaarkolommen:
+        return ""
+    t["_g"] = pd.to_numeric(t.get("Geboortejaar", ""), errors="coerce").fillna(9999)
+    t = t.sort_values(["_g", "Filosoof"])
+    kleur = {j: KLEUREN_JAAR[i % len(KLEUREN_JAAR)] for i, j in enumerate(jaren)}
+    kop = "".join(f"<th scope='col'>{escape(j)}</th>" for j in jaarkolommen)
+    rijen = []
+    for r in t.itertuples(index=False):
+        cellen = []
+        for j in jaarkolommen:
+            waarde = str(t.loc[t["Filosoof"] == r.Filosoof, j].iloc[0]).strip().lower()
+            aan = waarde in ("x", "ja", "1", "true")
+            cellen.append(
+                f"<td class='ja' title='Niet te kiezen in {escape(j)}'>"
+                f"<span class='stip' style='background:{kleur.get(j, '#2c5f8a')}'></span>"
+                f"<span class='sr'>ja</span></td>" if aan else "<td class='nee'></td>")
+        rijen.append(f"<tr><th scope='row'>{escape(r.Filosoof)}</th>{''.join(cellen)}</tr>")
+    totaal = "".join(
+        f"<td>{(t[j].astype(str).str.strip().str.lower().isin(['x', 'ja', '1', 'true'])).sum()}</td>"
+        for j in jaarkolommen)
+    return (
+        "<section class='uitgesloten' id='uitgesloten'><h2>Wie mocht niet gekozen worden?</h2>"
+        "<p>De filosofen die al in de cursus besproken worden, kunnen niet gekozen worden. "
+        "Per jaar verschilt de lijst een beetje.</p>"
+        f"<table><thead><tr><th></th>{kop}</tr></thead><tbody>{''.join(rijen)}</tbody>"
+        f"<tfoot><tr><th scope='row'>Aantal</th>{totaal}</tr></tfoot></table></section>")
+
+
+def schrijf_html(selecties, extra, pad, bron_tekst, uitgesloten=""):
     """selecties: [(label, [figuren])]; extra: losse figuren onder de selecties."""
     config = {"responsive": True, "displaylogo": False}
     eerste = True
     blokken = []
     for i, (label, figuren) in enumerate(selecties):
         delen = []
-        for f in figuren:
-            delen.append("<section>" + f.to_html(
-                full_html=False, include_plotlyjs="cdn" if eerste else False,
-                config=config) + "</section>")
+        for f, (anker, kop, onder) in zip(figuren, KOPPEN):
+            # alleen de eerste (zichtbare) selectie krijgt een id, zodat ids uniek blijven
+            delen.append(_sectie(f, anker, kop, onder, i == 0,
+                                 "cdn" if eerste else False, config))
             eerste = False
         actief = " actief" if i == 0 else ""
         blokken.append(f'<div class="selectie{actief}" data-index="{i}">{"".join(delen)}</div>')
-    extra_html = "".join("<section>" + f.to_html(
-        full_html=False, include_plotlyjs="cdn" if eerste else False, config=config)
-        + "</section>" for f in extra)
+    extra_html = "".join(
+        _sectie(f, KOP_OVERZICHT[0], KOP_OVERZICHT[1], "", True,
+                "cdn" if eerste else False, config) for f in extra)
+    inhoud = []
+    if uitgesloten:
+        inhoud.append(KOP_UITGESLOTEN)
+    inhoud += [(a, k) for a, k, _ in KOPPEN]
+    if extra:
+        inhoud.append(KOP_OVERZICHT)
+    inhoud_html = ('<nav class="inhoud" aria-label="Inhoudsopgave"><h2>Inhoud</h2><ol>'
+                   + "".join(f'<li><a href="#{a}" data-anker="{a}">{escape(k)}</a></li>'
+                             for a, k in inhoud) + "</ol></nav>")
     keuze = ""
     if len(selecties) > 1:
         opties = "".join(f'<option value="{i}">{escape(l)}</option>'
                          for i, (l, _) in enumerate(selecties))
-        keuze = f'<p class="keuze"><label>Toon: <select id="jaar">{opties}</select></label></p>'
+        keuze = (f'<p class="keuze"><label>Toon de grafieken voor: '
+                 f'<select id="jaar">{opties}</select></label></p>')
     pad.parent.mkdir(parents=True, exist_ok=True)
     pad.write_text(f"""<!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Filosofen</title>
+<title>{PAGINA_TITEL}</title>
 <style>
   body {{ font-family: Arial, Helvetica, sans-serif; margin: 0 auto; max-width: 1100px;
          padding: 16px; color: #222; background: #fff; }}
@@ -935,16 +1029,47 @@ def schrijf_html(selecties, extra, pad, bron_tekst):
   .selectie {{ position: absolute; top: 0; left: 0; width: 100%; height: 0;
               overflow: hidden; visibility: hidden; }}
   .selectie.actief {{ position: static; height: auto; overflow: visible; visibility: visible; }}
+  h1 {{ font-size: 2.2rem; margin: 24px 0 12px; }}
+  h2 {{ font-size: 1.4rem; margin: 0 0 8px; }}
+  .intro {{ font-size: 1.1rem; line-height: 1.6; max-width: 70ch; margin: 0 0 32px; }}
+  .inhoud {{ margin: 0 0 40px; }}
+  .inhoud ol {{ margin: 0; padding-left: 1.4em; line-height: 1.8; }}
+  .inhoud a {{ color: #2c5f8a; }}
+  section {{ scroll-margin-top: 16px; }}
+  .onder {{ max-width: 80ch; color: #444; line-height: 1.5; margin: 0 0 8px; }}
+  .uitgesloten p {{ max-width: 70ch; line-height: 1.5; margin: 0 0 12px; }}
+  .uitgesloten table {{ border-collapse: collapse; }}
+  .uitgesloten th, .uitgesloten td {{ padding: 6px 14px; border-bottom: 1px solid #e5e5e5;
+                                      text-align: center; }}
+  .uitgesloten tbody th {{ text-align: left; font-weight: normal; }}
+  .uitgesloten thead th {{ border-bottom: 2px solid #999; }}
+  .uitgesloten tfoot th, .uitgesloten tfoot td {{ border-bottom: 0; color: #555; font-size: 0.9rem; }}
+  .stip {{ display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: middle; }}
+  .sr {{ position: absolute; left: -9999px; }}
+  .uitgesloten {{ overflow-x: auto; }}
   footer {{ font-size: 0.85rem; color: #555; margin: 24px 0; }}
 </style>
 </head>
 <body>
+<h1>{PAGINA_TITEL}</h1>
+<p class="intro">{PAGINA_BESCHRIJVING}</p>
+{inhoud_html}
+{uitgesloten}
 {keuze}
 <div class="selecties">{"".join(blokken)}</div>
 {extra_html}
 <footer>{bron_tekst}</footer>
 <script>
 (function () {{
+  // Inhoudsopgave: spring naar de grafiek in de geselecteerde periode
+  document.querySelectorAll('.inhoud a').forEach(function (a) {{
+    a.addEventListener('click', function (e) {{
+      var k = a.getAttribute('data-anker');
+      var doel = document.querySelector('.selectie.actief section[data-anker="' + k + '"]')
+              || document.getElementById(k);
+      if (doel) {{ e.preventDefault(); doel.scrollIntoView({{behavior: 'smooth'}}); }}
+    }});
+  }});
   var sel = document.getElementById('jaar');
   if (!sel) return;
   sel.addEventListener('change', function () {{
@@ -1131,7 +1256,8 @@ def main():
     extra = [maak_overzicht(df, jaren)] if len(jaren) > 1 else []
     schrijf_html(selecties, extra, args.uitvoer,
                  f"Gegevens: <a href='https://www.wikidata.org'>Wikidata</a> (CC0), "
-                 f"waar nodig aangevuld met handmatige gegevens. Gebouwd op {date.today():%d-%m-%Y}.")
+                 f"waar nodig aangevuld met handmatige gegevens. Gebouwd op {date.today():%d-%m-%Y}.",
+                 maak_uitgesloten_html(jaren))
     print(f"Geschreven: {args.uitvoer}")
 
 

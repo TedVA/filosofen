@@ -43,6 +43,14 @@ export WIKIDATA_USER_AGENT="filosofen-visualisatie/1.0 (https://github.com/jouw-
    **gemiddelde** genomen. Afgekeurde (deprecated) waarden tellen niet mee.
 
 
+## Kop, beschrijving en 'niet te kiezen'
+
+De kop en de beschrijving bovenaan de pagina staan in `build.py` (`PAGINA_TITEL` en
+`PAGINA_BESCHRIJVING`). Eronder staat een overzicht van de filosofen die per jaar niet gekozen mochten
+worden. Dat komt uit `data/niet_te_kiezen.csv`: kolommen `Filosoof`, `Geboortejaar` (voor de
+volgorde) en een kolom per jaar met een `x` als de filosoof dat jaar niet gekozen mocht worden. Een
+nieuw jaar is gewoon een nieuwe kolom.
+
 ## Grafieken op de pagina
 
 Alle grafieken volgen het keuzemenu (alle jaren of één jaar).
